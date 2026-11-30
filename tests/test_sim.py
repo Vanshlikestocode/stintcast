@@ -3,7 +3,6 @@
 import time
 
 import numpy as np
-
 from stintcast.sim import GREEN, Params, RaceState, simulate
 
 
@@ -28,16 +27,16 @@ def state(d=3, lap=10, total=40, gaps=None, compound=1, used_two=True):
 
 def calm(d=3, pace=None, **kw):
     """No incidents, no rain, no pit stops, no noise: only pace and traffic."""
-    base = dict(
-        pace=np.array(pace if pace is not None else [90.0] * d),
-        pace_sd=np.zeros(d),
-        noise_sd=np.zeros(d),
-        crash_hazard=0.0,
-        mech_hazard=0.0,
-        background_sc=0.0,
-        background_vsc=0.0,
-        pit_logit=(-50.0, 0.0, 0.0, 0.0),
-    )
+    base = {
+        "pace": np.array(pace if pace is not None else [90.0] * d),
+        "pace_sd": np.zeros(d),
+        "noise_sd": np.zeros(d),
+        "crash_hazard": 0.0,
+        "mech_hazard": 0.0,
+        "background_sc": 0.0,
+        "background_vsc": 0.0,
+        "pit_logit": (-50.0, 0.0, 0.0, 0.0),
+    }
     base.update(kw)
     return Params(**base)
 

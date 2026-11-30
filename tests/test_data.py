@@ -1,6 +1,5 @@
 import pandas as pd
 import pytest
-
 from stintcast.data import classify_status, openf1_laps, parse_laptime, track_from_laptimes, track_from_race_control
 
 

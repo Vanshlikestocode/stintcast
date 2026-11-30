@@ -175,7 +175,10 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
             want |= wrong_tyre & (rng.random((n, D)) < 0.7)
             want |= needs_rule & (laps_left <= 1)
             for di, at in force.get("pit", {}).items():
-                want[:, di] = lap == at
+                if lap < at:
+                    want[:, di] = False  # stays out until the chosen lap
+                elif lap == at:
+                    want[:, di] = True  # afterwards the normal behaviour resumes
             pit = want & alive & (laps_left >= 1)
         else:
             pit = np.zeros((n, D), bool)

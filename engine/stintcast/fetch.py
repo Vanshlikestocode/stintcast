@@ -110,7 +110,7 @@ def finished_rounds(api: Polite, year: int) -> list[dict]:
 
 
 def phase_core(api: Polite) -> None:
-    for year in SEASONS:
+    for year in sorted(SEASONS, reverse=True):  # newest first: the backtest needs 2023+ soonest
         for r in finished_rounds(api, year):
             base, rnd = CACHE / f"jolpica/{year}/{int(r['round']):02d}", r["round"]
             cached(base / "results.json", api.get, f"{JOLPICA}/{year}/{rnd}/results.json?limit=100")
