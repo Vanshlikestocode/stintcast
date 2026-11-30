@@ -28,5 +28,75 @@
   "name": "Monaco Grand Prix",
   "date": "2026-06-07",
   "laps": 78
+ },
+ "2026-07": {
+  "name": "Barcelona Grand Prix",
+  "date": "2026-06-14",
+  "laps": 66
+ },
+ "2026-08": {
+  "name": "Austrian Grand Prix",
+  "date": "2026-06-28",
+  "laps": 71
+ },
+ "2026-09": {
+  "name": "British Grand Prix",
+  "date": "2026-07-05",
+  "laps": 52
+ },
+ "2026-10": {
+  "name": "Belgian Grand Prix",
+  "date": "2026-07-19",
+  "laps": 44
+ },
+ "2026-11": {
+  "name": "Hungarian Grand Prix",
+  "date": "2026-07-26",
+  "laps": 70
+ },
+ "2026-12": {
+  "name": "Dutch Grand Prix",
+  "date": "2026-08-23",
+  "laps": 72
+ },
+ "2026-13": {
+  "name": "Italian Grand Prix",
+  "date": "2026-09-06",
+  "laps": 53
+ },
+ "2026-14": {
+  "name": "Spanish Grand Prix",
+  "date": "2026-09-13",
+  "laps": 57
+ },
+ "2026-15": {
+  "name": "Azerbaijan Grand Prix",
+  "date": "2026-09-26",
+  "laps": 51
+ },
+ "2026-16": {
+  "name": "Bahrain Grand Prix in Malaysia",
+  "date": "2026-10-04",
+  "laps": 55
+ },
+ "2026-17": {
+  "name": "Singapore Grand Prix",
+  "date": "2026-10-11",
+  "laps": 62
+ },
+ "2026-18": {
+  "name": "United States Grand Prix",
+  "date": "2026-10-25",
+  "laps": 56
+ },
+ "2026-19": {
+  "name": "Mexico City Grand Prix",
+  "date": "2026-11-01",
+  "laps": 71
+ },
+ "2026-20": {
+  "name": "Brazilian Grand Prix",
+  "date": "2026-11-08",
+  "laps": 71
  }
 }
