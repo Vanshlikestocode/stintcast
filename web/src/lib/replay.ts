@@ -1,3 +1,5 @@
+import type { SimParams, SimState } from "./sim";
+
 export type Driver = {
   id: string;
   code: string;
@@ -22,6 +24,7 @@ export type Frame = {
   storylines: { p: number; text: string }[];
   tyres: string[]; // S M H I W
   track: "green" | "sc" | "vsc";
+  sim?: { state: SimState; params: SimParams };
 };
 
 export type Replay = {

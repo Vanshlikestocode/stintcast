@@ -1,18 +1,9 @@
 import Link from "next/link";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { loadPublicJson as load } from "@/lib/data";
 import { HeroReplay } from "@/components/HeroReplay";
 
 type Row = { checkpoint: number; event: string; engine_brier: number; history_brier: number; order_brier: number; engine_logloss: number; history_logloss: number };
 type Scorecard = { n_races: number; by_checkpoint: Row[]; generated: string };
-
-async function load<T>(file: string): Promise<T | null> {
-  try {
-    return JSON.parse(await readFile(path.join(process.cwd(), "public", file), "utf8")) as T;
-  } catch {
-    return null;
-  }
-}
 
 const HERO_RACE = "2026-01";
 

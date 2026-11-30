@@ -18,7 +18,7 @@ from .backtest import load_facts, running_order
 from .data import Race, all_races, build_race
 from .explain import storylines, swings
 from .fit import Knowledge, estimate
-from .sim import COMPOUNDS, simulate
+from .sim import COMPOUNDS, simulate, to_json
 
 WEB = Path(__file__).resolve().parents[2] / "web" / "public" / "replays"
 
@@ -69,6 +69,7 @@ def build(race: Race, k: Knowledge, every: int = 1, n: int = 3000) -> dict:
                 "storylines": [{"p": _r(s["probability"]), "text": s["text"]} for s in storylines(f, top=4)],
                 "tyres": [COMPOUNDS[c][0] for c in state.compound],
                 "track": ["green", "sc", "vsc"][state.track],
+                "sim": to_json(state, params),  # lets the browser engine answer what-if questions
             }
         )
     return {

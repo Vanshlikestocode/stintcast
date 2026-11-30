@@ -45,13 +45,25 @@ def _neutral_periods(track: pd.Series) -> list[tuple[str, int]]:
     return out
 
 
+MIN_COMPOUND_LAPS = 40
+MIN_AGE_RANGE = 8
+
+
 def _deg_fit(laps: pd.DataFrame) -> dict | None:
-    """lap_time ~ driver + compound offset + compound-specific wear x age + fuel x lap, on clean dry laps."""
+    """lap_time ~ driver + compound offset + compound-specific wear x age + fuel x lap, on clean dry laps.
+
+    A compound is only estimated when it has enough laps over a real range of tyre ages; a small ridge
+    penalty keeps near-collinear races (one compound, one stint length) from producing absurd values,
+    and fits outside physical bounds are dropped rather than clipped.
+    """
     df = laps[laps["clean"] & laps["compound"].isin(COMPOUNDS[:DRY]) & laps["tyre_age"].notna()]
-    if len(df) < 200 or df["compound"].nunique() < 2:
+    support = df.groupby("compound")["tyre_age"].agg(["size", lambda a: a.max() - a.min()])
+    support.columns = ["n", "span"]
+    comps = [c for c in COMPOUNDS[:DRY] if c in support.index and support.loc[c, "n"] >= MIN_COMPOUND_LAPS and support.loc[c, "span"] >= MIN_AGE_RANGE]
+    df = df[df["compound"].isin(comps)]
+    if len(df) < 200 or len(comps) < 2:
         return None
     drivers = sorted(df["driver"].unique())
-    comps = [c for c in COMPOUNDS[:DRY] if c in set(df["compound"])]
     X = [pd.get_dummies(df["driver"]).reindex(columns=drivers, fill_value=0).to_numpy(float)]
     for c in comps[1:]:
         X.append((df["compound"] == c).to_numpy(float)[:, None])
@@ -60,16 +72,19 @@ def _deg_fit(laps: pd.DataFrame) -> dict | None:
     X.append(df["lap"].to_numpy(float)[:, None])
     X = np.hstack(X)
     y = df["lap_time"].to_numpy(float)
-    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
-    resid = y - X @ beta
     k = len(drivers)
+    ridge = np.full(X.shape[1], 1.0)
+    ridge[:k] = 1e-3  # driver levels are free; tyre and fuel terms are shrunk slightly toward 0
+    beta = np.linalg.solve(X.T @ X + np.diag(ridge), X.T @ y)
+    resid = y - X @ beta
     off = {comps[0]: 0.0} | {c: float(beta[k + i]) for i, c in enumerate(comps[1:])}
     j = k + len(comps) - 1
     deg = {c: float(beta[j + i]) for i, c in enumerate(comps)}
     fuel = float(beta[-1])
-    # offsets relative to SOFT where available
     base = off.get("SOFT", 0.0)
     off = {c: v - base for c, v in off.items()}
+    if any(not -0.05 <= v <= 0.3 for v in deg.values()) or any(abs(v) > 2.5 for v in off.values()) or not -0.2 <= fuel <= 0.05:
+        return None  # physically implausible: this race can't separate tyre wear from everything else
     return {"deg": deg, "offset": off, "fuel": fuel, "sd": float(resid.std()), "n": len(df)}
 
 
@@ -381,8 +396,8 @@ def _fit_overtake(rows: list[tuple[float, int]], scale: float | None = None) -> 
 # ---------------------------------------------------------------- race in progress -> simulator inputs
 
 
-PRIOR_SD = 0.6  # s/lap: how far a driver's true pace may sit from the grid-based prior
-GRID_STEP = 0.06  # s/lap per grid slot in the prior
+PRIOR_SD = 0.25  # s/lap spread of true pace around the grid prior (tuned on 2023-24, validated on 2025-26: tune.py)
+GRID_STEP = 0.12  # s/lap per grid slot in the prior (tuned, see tune.py)
 VAR_POOL = 10  # pseudo-laps of the historical lap-time scatter mixed into each driver's own
 
 
@@ -401,10 +416,22 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
     if lap == 0:
         grid = res["grid"].fillna(D).to_numpy(float)
         gap = (grid - grid.min()) * 0.25
+    elif "end" in laps and laps["end"].notna().any():
+        # timing-line crossings: robust to missing lap durations (pit laps often lack one)
+        ends = laps.pivot_table(index="lap", columns="driver", values="end", aggfunc="first")
+        typical = float(np.nanmedian(race.laps["lap_time"]))
+        gap = []
+        for d in drivers:
+            if d not in ends or ends[d].dropna().empty:
+                gap.append(np.nan)
+                continue
+            m = int(ends[d].dropna().index.max())
+            gap.append(ends.loc[m, d] - ends.loc[m].min() + (lap - m) * typical)
+        gap = np.array(gap, float)
     else:
         lead = cum[done >= lap].min() if (done >= lap).any() else cum.min()
         gap = np.array([cum.get(d, np.nan) - lead + max(0, lap - done.get(d, lap)) * 95.0 for d in drivers])
-        gap = np.nan_to_num(gap, nan=999.0)
+        gap = np.where(alive, np.nan_to_num(gap, nan=999.0), 999.0)  # retired cars: out of the running order
 
     # tyres
     last = laps.sort_values("lap").groupby("driver").tail(1).set_index("driver")
@@ -423,21 +450,29 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
                 used[i, CIDX[c]] = True
     stops = np.array([int(((race.pits["driver"] == d) & (race.pits["lap"] <= lap)).sum()) for d in drivers])
 
-    # pace: Bayesian update of a grid-based prior with this race's free-air laps so far
-    clean = laps[laps["free_air"] if "free_air" in laps else laps["clean"]].copy()
-    fresh_base = float(np.median(clean["lap_time"])) if len(clean) > 20 else float(np.nanmedian(race.laps["lap_time"]))
+    # pace: Bayesian update of a grid-based prior, from free-air laps measured against the field on the
+    # same lap (cancels fuel, track evolution and any lap where everyone was slowed)
     grid = res["grid"].fillna(D).to_numpy(float)
     prior = (grid - np.median(grid)) * GRID_STEP
-    noise = np.full(D, max(deg["sd"], 0.3))
+    noise = np.full(D, max(deg["sd"], 0.5))
     post_mu, post_sd = prior.copy(), np.full(D, PRIOR_SD)
-    if len(clean):
-        ci = clean["compound"].map(CIDX).fillna(1).astype(int).to_numpy()
-        adj = clean["lap_time"].to_numpy() - deg["offset"][ci] - deg["deg"][ci] * clean["tyre_age"].fillna(5).to_numpy() - deg["fuel"] * clean["lap"].to_numpy()
-        clean = clean.assign(adj=adj)
-        ref = float(np.median(adj))
+    usable = laps[laps["free_air"] if "free_air" in laps else laps["clean"]].copy()
+    if len(usable):
+        field = laps.dropna(subset=["lap_time"]).groupby("lap")["lap_time"].median()
+        green_norm = float(field.median())
+        usable = usable[usable["lap"].map(field) < green_norm * 1.07]  # whole field slowed: not a pace lap
+    base_now = float(np.nanmedian(race.laps["lap_time"]))
+    if len(usable) >= 4:
+        ci = usable["compound"].map(CIDX).fillna(1).astype(int).to_numpy()
+        adj = usable["lap_time"].to_numpy() - deg["offset"][ci] - deg["deg"][ci] * usable["tyre_age"].fillna(5).to_numpy()
+        usable = usable.assign(adj=adj)
+        usable["rel"] = usable["adj"] - usable.groupby("lap")["adj"].transform("median")
+        usable = usable[usable.groupby("lap")["adj"].transform("size") >= 3]  # need a field to compare with
+        recent = usable[usable["lap"] > lap - 6]
+        base_now = float(np.median((recent if len(recent) >= 3 else usable)["adj"])) + deg["fuel"] * 0.5
         pooled_var = max(deg["sd"], 0.5) ** 2
         for i, d in enumerate(drivers):
-            x = clean.loc[clean["driver"] == d, "adj"].to_numpy() - ref
+            x = usable.loc[usable["driver"] == d, "rel"].to_numpy()
             if len(x) >= 2:
                 # robust centre and spread; spread pooled toward the historical norm until there are enough laps
                 centre = float(np.median(x))
@@ -447,9 +482,6 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
                 prec = 1 / PRIOR_SD**2 + len(x) / s2
                 post_mu[i] = (prior[i] / PRIOR_SD**2 + len(x) * centre / s2) / prec
                 post_sd[i] = np.sqrt(1 / prec)
-        base_now = ref + deg["fuel"] * lap
-    else:
-        base_now = fresh_base
     pace = base_now + post_mu
 
     track_now = race.track.get(lap, "green") if lap > 0 else "green"

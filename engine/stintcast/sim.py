@@ -248,3 +248,28 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
     key = np.where(alive, cum, 1e9 - dnf_lap * 1e3)
     finish = np.argsort(np.argsort(key, axis=1), axis=1) + 1
     return Futures(state.drivers, finish, ~alive, dnf_cause, first_neutral, first_sc, rain_lap, pit_laps, L0, np.array(bands) if bands else None)
+
+
+def to_json(state: RaceState, p: Params) -> dict:
+    """State and parameters in the shape the browser engine (web/src/lib/sim.ts) expects."""
+    r = lambda a, k=4: [round(float(x), k) for x in np.ravel(a)]
+    D = len(state.drivers)
+    return {
+        "state": {
+            "drivers": state.drivers, "lap": state.lap, "totalLaps": state.total_laps, "gap": r(state.gap, 3),
+            "compound": [int(x) for x in state.compound], "tyreAge": r(state.tyre_age, 1), "stops": [int(x) for x in state.stops],
+            "used": [[bool(x) for x in row] for row in state.used], "alive": [bool(x) for x in state.alive],
+            "track": int(state.track), "trackLapsLeft": int(state.track_laps_left), "raining": bool(state.raining),
+        },
+        "params": {
+            "pace": r(p.pace, 3), "paceSd": r(p.pace_sd), "noiseSd": r(p.noise_sd), "deg": r(p.deg), "compoundOffset": r(p.compound_offset),
+            "fuelPerLap": round(p.fuel_per_lap, 4), "pitLoss": round(p.pit_loss, 2), "pitLossSd": p.pit_loss_sd, "pitFactorSc": p.pit_factor_sc,
+            "pitFactorVsc": p.pit_factor_vsc, "scSlowdown": p.sc_slowdown, "vscSlowdown": p.vsc_slowdown, "scGap": p.sc_gap,
+            "scLaps": r(p.sc_laps, 2), "vscLaps": r(p.vsc_laps, 2), "backgroundSc": round(p.background_sc, 6), "backgroundVsc": round(p.background_vsc, 6),
+            "crashHazard": round(p.crash_hazard, 6), "lap1CrashFactor": round(p.lap1_crash_factor, 3),
+            "mechHazard": r(np.broadcast_to(np.asarray(p.mech_hazard, dtype=float), (D,)), 6), "crashToSc": p.crash_to_sc, "crashToVsc": p.crash_to_vsc,
+            "rainHazard": round(p.rain_hazard, 6), "rainStopHazard": p.rain_stop_hazard, "rainSlickPenalty": p.rain_slick_penalty,
+            "interDryPenalty": p.inter_dry_penalty, "stintLife": r(p.stint_life, 2), "pitLogit": r(p.pit_logit), "overtakeD0": round(p.overtake_d0, 4),
+            "overtakeScale": round(p.overtake_scale, 4), "minGap": p.min_gap, "dirtyAir": p.dirty_air,
+        },
+    }

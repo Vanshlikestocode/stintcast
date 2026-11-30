@@ -150,7 +150,7 @@ def openf1_laps(raw: list, num_to_driver: dict[int, str]) -> pd.DataFrame:
     df["end"] = df["end"].fillna(df["start"] + df["lap_time"])
     df["lap_time"] = df["lap_time"].fillna(df["end"] - df["start"])
     df["position"] = df.groupby("lap")["end"].rank(method="first").astype("Int64")
-    return df.drop(columns=["start", "end"])
+    return df.drop(columns=["start"])  # "end": when the car crossed the line (absolute seconds)
 
 
 def stints_to_compounds(raw: list | None, num_to_driver: dict[int, str]) -> pd.DataFrame:

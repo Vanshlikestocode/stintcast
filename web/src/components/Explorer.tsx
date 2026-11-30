@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
 import { FanChart } from "./FanChart";
+import { WhatIf } from "./WhatIf";
 import { TYRE, frameAt, pct, type Frame, type Replay, type ReplayIndex } from "@/lib/replay";
 
 function useReducedMotion() {
@@ -290,10 +291,10 @@ export function Explorer({ replay }: { replay: Replay }) {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[340px_minmax(0,1fr)_340px]">
-        <div className="order-2 xl:order-1">
+        <div className="order-2 self-start xl:sticky xl:top-4 xl:order-1">
           <RunningOrder replay={replay} frame={frame} focus={focus} setFocus={setChosen} finished={finished} />
         </div>
-        <section className="sheet order-1 min-w-0 xl:order-2" aria-labelledby="chart-title">
+        <section className="sheet order-1 min-w-0 self-start xl:sticky xl:top-4 xl:order-2" aria-labelledby="chart-title">
           <div className="sheet-head">
             <h2 id="chart-title">Lap chart</h2>
             <span className="ml-auto font-normal text-pencil">following {replay.drivers[focus].code}</span>
@@ -306,8 +307,9 @@ export function Explorer({ replay }: { replay: Replay }) {
             futures. Darker yellow is the middle half of outcomes, lighter is 80%; the dashed line is the median.
           </p>
         </section>
-        <div className="order-3">
+        <div className="order-3 space-y-4">
           <DriverPanel replay={replay} frame={frame} focus={focus} />
+          <WhatIf replay={replay} frame={frame} focus={focus} />
         </div>
       </div>
 
