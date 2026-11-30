@@ -30,7 +30,10 @@ def test_race_control_windows():
         rc(5, 40, "Flag", "RED FLAG", flag="RED"),
         rc(6, 41, "Flag", "TRACK CLEAR", flag="GREEN"),
     ]
+    msgs.append(rc(7, 45, "SafetyCar", "VSC DEPLOYED"))  # 2026 wording
+    msgs.append(rc(8, 46, "SafetyCar", "VSC ENDING"))
     t = track_from_race_control(msgs, 50)
+    assert t.loc[45] == "vsc" and t.loc[47] == "green"
     assert list(t.loc[4:9]) == ["green", "sc", "sc", "sc", "sc", "green"]
     assert list(t.loc[19:22]) == ["green", "vsc", "vsc", "green"]
     assert t.loc[40] == "red" and t.loc[42] == "green"

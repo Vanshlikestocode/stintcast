@@ -100,3 +100,13 @@ def test_fast_enough_for_live_use():
     f = simulate(s, p, n=10_000, seed=8)
     assert time.perf_counter() - t < 6.0
     assert abs(f.win().sum() - 1) < 1e-9 and (np.sort(f.finish, axis=1) == np.arange(1, d + 1)).all()
+
+
+def test_position_bands_follow_the_race():
+    s = state(d=2, gaps=[0.0, 3.0], total=20)
+    f = simulate(s, calm(d=2, pace=[91.0, 89.0], overtake_d0=0.5), n=400, seed=9, track_positions=True)
+    b = f.position_bands
+    assert b.shape == (10, 2, 5)
+    assert b[0, 0, 2] == 1  # leader still leads right away
+    assert b[-1, 1, 2] == 1  # the faster car leads at the flag in the median future
+    assert (np.diff(b, axis=2) >= 0).all()  # percentiles are ordered

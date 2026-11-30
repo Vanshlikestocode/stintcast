@@ -176,7 +176,7 @@ def track_from_race_control(raw: list | None, total_laps: int) -> pd.Series:
         msg, lap = (m.get("message") or "").upper(), m.get("lap_number") or since
         new = None
         if m.get("category") == "SafetyCar":
-            if "VIRTUAL" in msg:
+            if "VIRTUAL" in msg or "VSC" in msg:  # 2026 messages abbreviate: "VSC DEPLOYED"
                 new = "vsc" if "DEPLOYED" in msg else ("green" if "ENDING" in msg or "ENDED" in msg else None)
             elif "DEPLOYED" in msg:
                 new = "sc"

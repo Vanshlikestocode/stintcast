@@ -226,11 +226,15 @@ class Knowledge:
         # retirements: unspecified "other" retirements are split like the specified ones
         crash_n = sum(len(f["crash_laps"]) for f in hist)
         mech_n = sum(len(f["mech"]) for f in hist)
-        share_crash = crash_n / max(crash_n + mech_n, 1)
+        # recent seasons often give no cause ("Retired"): a prior split keeps both hazards alive
+        share_crash = (crash_n + 0.45 * 10) / (crash_n + mech_n + 10)
         lap1 = sum(1 for f in hist for x in f["crash_laps"] if x <= 1)
         exposure = sum(f["driver_laps"] for f in hist)
         field_per_lap = exposure / max(tot_laps, 1)
-        later_crashes = crash_n - lap1 + share_crash * sum(len(f["other_dnf"]) for f in hist)
+        other_n = sum(len(f["other_dnf"]) for f in hist)
+        other_lap1 = sum(1 for f in hist for _, x in f["other_dnf"] if x <= 1)
+        lap1 += share_crash * other_lap1
+        later_crashes = crash_n - sum(1 for f in hist for x in f["crash_laps"] if x <= 1) + share_crash * (other_n - other_lap1)
         k.crash_global = later_crashes / max(exposure, 1)
         k.lap1_factor = max(1.0, (lap1 / max(len(hist) * field_per_lap, 1)) / max(k.crash_global, 1e-6))
         for c, fs in by_c.items():

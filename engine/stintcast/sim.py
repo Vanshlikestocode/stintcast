@@ -87,6 +87,7 @@ class Futures:
     rain_lap: np.ndarray  # (N,) lap rain started (0 = none)
     pit_laps: np.ndarray  # (N, D, 4) laps of first four stops (0 = none)
     start_lap: int
+    position_bands: np.ndarray | None = None  # (laps ahead, D, 5): 10/25/50/75/90th percentile running position
 
     def win(self) -> np.ndarray:
         return (self.finish == 1).mean(0)
@@ -99,7 +100,10 @@ def _sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
 
 
-def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = None, force: dict | None = None) -> Futures:
+BANDS = (10, 25, 50, 75, 90)
+
+
+def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = None, force: dict | None = None, track_positions: bool = False) -> Futures:
     """Simulate `n` futures. `force` pins events for what-if questions:
     {"sc_lap": 30} a safety car starts on lap 30; {"rain_lap": 40}; {"pit": {driver_index: lap}}."""
     rng = np.random.default_rng(seed)
@@ -122,8 +126,8 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
     rain_lap = np.zeros(n, dtype=int)
     pit_laps = np.zeros((n, D, 4), dtype=int)
     mech = np.broadcast_to(np.asarray(p.mech_hazard, dtype=float), (D,))
+    bands = []
     rows = np.arange(n)[:, None]
-    idx = np.arange(n)
     cols = np.arange(D)
 
     for lap in range(L0 + 1, T + 1):
@@ -185,7 +189,7 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
 
         # 5. lap times
         lap_time = pace + p.fuel_per_lap * (lap - L0) + p.compound_offset[comp] + p.deg[comp] * age
-        lap_time = lap_time + p.noise_sd * rng.standard_normal((n, D))
+        lap_time = lap_time + p.noise_sd * rng.standard_normal((n, D), dtype=np.float32)
         wet_slicks = rain[:, None] & (comp < DRY)
         lap_time += wet_slicks * p.rain_slick_penalty + (~rain[:, None] & (comp >= DRY)) * p.inter_dry_penalty
         base = np.median(pace, axis=1, keepdims=True)
@@ -210,31 +214,32 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
 
         new_cum = cum + np.where(alive, lap_time, 0.0)
 
-        # 6. traffic and overtaking on green laps (in running order, car by car)
-        order = np.argsort(np.where(alive, cum, np.inf), axis=1)
+        # 6-7. traffic, overtaking and safety-car bunching, walked car by car in running order.
+        # Arrays are gathered into order once and transposed so each position is a contiguous row.
         g = track == GREEN
-        if g.any():
-            for k in range(1, D):
-                me, ahead = order[:, k], order[:, k - 1]
-                ok = g & alive[idx, me] & alive[idx, ahead]
-                t_me, t_ahead = new_cum[idx, me], new_cum[idx, ahead]
-                close = ok & (t_me < t_ahead + p.min_gap)
-                adv = lap_time[idx, ahead] - lap_time[idx, me]
-                passes = rng.random(n) < _sigmoid((adv - p.overtake_d0) / p.overtake_scale)
-                stuck = close & ~passes & ~pit[idx, me]
-                new_cum[idx, me] = np.where(stuck, t_ahead + p.min_gap + p.dirty_air * rng.random(n), t_me)
-
-        # 7. safety car bunches the field
         bunch = track == SC
-        if bunch.any():
-            order = np.argsort(np.where(alive, new_cum, np.inf), axis=1)
+        if g.any() or bunch.any():
+            order = np.argsort(np.where(alive, cum, np.inf), axis=1)
+            o_cum = np.take_along_axis(new_cum, order, 1).T.copy()
+            o_lt = np.take_along_axis(lap_time, order, 1).T
+            o_alive = np.take_along_axis(alive, order, 1).T
+            o_pit = np.take_along_axis(pit, order, 1).T
+            u = rng.random((D, n))
+            jitter = rng.random((D, n))
             for k in range(1, D):
-                me, ahead = order[:, k], order[:, k - 1]
-                ok = bunch & alive[idx, me] & alive[idx, ahead]
-                t_me, t_ahead = new_cum[idx, me], new_cum[idx, ahead]
-                new_cum[idx, me] = np.where(ok, np.minimum(t_me, t_ahead + p.sc_gap), t_me)
+                ok = o_alive[k] & o_alive[k - 1]
+                t_me, t_ahead = o_cum[k], o_cum[k - 1]
+                close = ok & g & (t_me < t_ahead + p.min_gap)
+                passes = u[k] < _sigmoid((o_lt[k - 1] - o_lt[k] - p.overtake_d0) / p.overtake_scale)
+                stuck = close & ~passes & ~o_pit[k]
+                t_me = np.where(stuck, t_ahead + p.min_gap + p.dirty_air * jitter[k], t_me)
+                o_cum[k] = np.where(ok & bunch, np.minimum(t_me, t_ahead + p.sc_gap), t_me)
+            np.put_along_axis(new_cum, order, o_cum.T, axis=1)
 
         cum = new_cum
+        if track_positions:
+            pos = np.argsort(np.argsort(np.where(alive, cum, 1e9 - dnf_lap * 1e3), axis=1), axis=1) + 1
+            bands.append(np.percentile(pos, BANDS, axis=0).T)  # (D, 5)
         age = age + 1
         left = left - (track != GREEN)
         track = np.where(left <= 0, GREEN, track)
@@ -242,4 +247,4 @@ def simulate(state: RaceState, p: Params, n: int = 10_000, seed: int | None = No
     # classification: finishers by time, then retirements by how far they got
     key = np.where(alive, cum, 1e9 - dnf_lap * 1e3)
     finish = np.argsort(np.argsort(key, axis=1), axis=1) + 1
-    return Futures(state.drivers, finish, ~alive, dnf_cause, first_neutral, first_sc, rain_lap, pit_laps, L0)
+    return Futures(state.drivers, finish, ~alive, dnf_cause, first_neutral, first_sc, rain_lap, pit_laps, L0, np.array(bands) if bands else None)

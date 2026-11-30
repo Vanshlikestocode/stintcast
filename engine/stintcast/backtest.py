@@ -36,7 +36,7 @@ def running_order(race: Race, lap: int) -> pd.Series:
     res = race.results.set_index("driver")
     if lap == 0:
         return res["grid"].fillna(99).rank(method="first").astype(int)
-    pos = race.laps[race.laps["lap"] == lap].set_index("driver")["position"]
+    pos = race.laps[race.laps["lap"] == lap].set_index("driver")["position"].astype(float).dropna()
     out = pd.Series(len(res), index=res.index, dtype=float)
     out.loc[pos.index.intersection(out.index)] = pos
     return out.rank(method="first").astype(int)
