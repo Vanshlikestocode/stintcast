@@ -126,9 +126,18 @@ def summarise(df: pd.DataFrame) -> dict:
         b = np.clip(np.digitize(df[m], bins) - 1, 0, 9)
         cal = df.assign(b=b).groupby("b").agg(pred=(m, "mean"), obs=("y", "mean"), n=("y", "size")).reset_index()
         out["calibration"][m] = cal.to_dict("records")
+    out["races"] = sorted(df["race"].unique().tolist())
+    out["generated"] = time.strftime("%Y-%m-%d %H:%M")
+    # biggest surprises: confident engine calls (win) that went the other way
+    wins = df[(df["event"] == "win") & (df["checkpoint"] >= 0.5)]
+    miss = wins.assign(err=(wins["engine"] - wins["y"]).abs()).sort_values("err", ascending=False).head(8)
+    out["misses"] = miss[["race", "name", "checkpoint", "driver", "engine", "y"]].to_dict("records")
     OUT.mkdir(exist_ok=True)
     df.to_csv(OUT / "backtest_predictions.csv", index=False)
     (OUT / "backtest_summary.json").write_text(json.dumps(out, indent=2))
+    web = OUT.parent / "web" / "public"
+    if web.exists():
+        (web / "scorecard.json").write_text(json.dumps(out))
     return out
 
 

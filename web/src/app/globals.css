@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * Stintcast tokens (DESIGN.md). Source: engineering paper, graphite, the sport's tyre code.
+ * Compound colours only ever mean tyres. Events are drawn as patterns, never colours.
+ * Contrast checked with intelligent-design-system/scripts/contrast.py.
+ */
+@theme {
+  --color-paper: #eef0eb;
+  --color-sheet: #f8f9f6;
+  --color-rule: #c9cec6; /* decorative grid + hairlines only */
+  --color-edge: #7c857f; /* control borders, axes: 3.3:1 on paper */
+  --color-ink: #15191c;
+  --color-graphite: #4a5359;
+  --color-pencil: #5f686e;
+  --color-highlighter: #f2e35e;
+  --color-soft: #b81d33;
+  --color-medium: #a87e00;
+  --color-medium-text: #7a5b00;
+  --color-inter: #1e7a3c;
+  --color-wet: #1a5fb4;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-chip: 2px;
+  --radius-input: 4px;
+  --radius-panel: 6px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  /* engineering paper: a 24px grid with a heavier rule every 5 squares */
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-rule) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-rule) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-highlighter);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Archivo's width axis carries the type system: wide titles, normal UI, condensed timing. */
+  .w-wide {
+    font-stretch: 118%;
+  }
+  .w-cond {
+    font-stretch: 78%;
+  }
+
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-panel);
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* Ruled timing table */
+  .timing th {
+    font-weight: 500;
+    color: var(--color-pencil);
+    font-size: 0.75rem;
+    text-align: right;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--color-edge);
+  }
+  .timing td {
+    padding: 0.4rem 0.6rem;
+    text-align: right;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .timing th:first-child,
+  .timing td:first-child {
+    text-align: left;
+  }
+
+  /* Events are patterns: safety car = hatch, VSC = dashes */
+  .hatch-sc {
+    background-image: repeating-linear-gradient(135deg, var(--color-ink) 0 1.5px, transparent 1.5px 6px);
+  }
+  .hatch-vsc {
+    background-image: repeating-linear-gradient(90deg, var(--color-ink) 0 3px, transparent 3px 7px);
+    background-size: 100% 2px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

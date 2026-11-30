@@ -144,8 +144,18 @@ def facts(race: Race) -> dict:
         "pit_rows": _pit_rows(race) if race.source == "openf1" else None,
         "overtakes": _overtake_rows(race),
         "rain": bool(race.meta.get("rain_minutes", 0) > 5) or bool(laps["wet"].any()),
+        "wet_start": bool(laps.loc[laps["lap"] <= 2, "wet"].any()),
+        "rain_onset": _rain_onset(laps),
         "has_compounds": race.source == "openf1",
     }
+
+
+def _rain_onset(laps: pd.DataFrame) -> int | None:
+    """First lap a car switched to wet-weather tyres in a race that started dry (None if it never did)."""
+    if laps.loc[laps["lap"] <= 2, "wet"].any():
+        return None
+    wet = laps.loc[laps["wet"], "lap"]
+    return int(wet.min()) if len(wet) else None
 
 
 def _stint_lengths(laps: pd.DataFrame) -> dict[str, list[int]]:
@@ -190,8 +200,8 @@ class Knowledge:
     overtake_d0: dict[str, float] = field(default_factory=dict)
     overtake_global: float = 0.8
     overtake_scale: float = 0.35
-    rain_race: dict[str, float] = field(default_factory=dict)
-    rain_global: float = 0.1
+    rain_onset: dict[str, float] = field(default_factory=dict)  # per lap: rain arriving in a race that started dry
+    rain_onset_global: float = 0.001
     n_races: int = 0
 
     @classmethod
@@ -291,10 +301,12 @@ class Knowledge:
                 w = len(o) / (len(o) + 150)
                 k.overtake_d0[c] = w * d0 + (1 - w) * k.overtake_global
 
-        k.rain_global = float(np.mean([f["rain"] for f in hist if f["has_compounds"]] or [0.1]))
+        dry_starts = [f for f in hist if f["has_compounds"] and not f.get("wet_start")]
+        exposure = sum((f["rain_onset"] or f["laps"]) for f in dry_starts)
+        k.rain_onset_global = (sum(f["rain_onset"] is not None for f in dry_starts) + 0.5) / (exposure + 500)
         for c, fs in by_c.items():
-            obs = [f["rain"] for f in fs if f["has_compounds"]]
-            k.rain_race[c] = _shrink(sum(obs), len(obs), k.rain_global, 3)
+            ds = [f for f in fs if f["has_compounds"] and not f.get("wet_start")]
+            k.rain_onset[c] = _shrink(sum(f["rain_onset"] is not None for f in ds), sum((f["rain_onset"] or f["laps"]) for f in ds), k.rain_onset_global, 600)
         return k
 
 
@@ -318,6 +330,12 @@ def _pool_deg(fits: list[dict], prior: dict | None) -> dict:
             deg[i] = (np.median(np.clip(xs, -0.05, 0.4)) * len(xs) + w0 * deg[i]) / (len(xs) + w0)
         if os_ and comp != "SOFT":
             off[i] = (np.median(np.clip(os_, -1.5, 3.0)) * len(os_) + w0 * off[i]) / (len(os_) + w0)
+    # tyre physics: fresh softs are fastest and wear fastest, hards the opposite
+    off[1] = max(off[1], 0.1)
+    off[2] = max(off[2], off[1] + 0.1)
+    deg[0] = max(deg[0], deg[1] + 0.01)
+    deg[2] = min(deg[2], deg[1] - 0.005)
+    deg[:3] = np.clip(deg[:3], 0.005, 0.3)
     fuels = [f["fuel"] for f in fits]
     fuel = (np.median(np.clip(fuels, -0.2, 0.05)) * len(fuels) + w0 * fuel) / (len(fuels) + w0)
     sd = float(np.median([f["sd"] for f in fits]))
@@ -365,6 +383,7 @@ def _fit_overtake(rows: list[tuple[float, int]], scale: float | None = None) -> 
 
 PRIOR_SD = 0.6  # s/lap: how far a driver's true pace may sit from the grid-based prior
 GRID_STEP = 0.06  # s/lap per grid slot in the prior
+VAR_POOL = 10  # pseudo-laps of the historical lap-time scatter mixed into each driver's own
 
 
 def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) -> tuple[RaceState, Params]:
@@ -404,8 +423,8 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
                 used[i, CIDX[c]] = True
     stops = np.array([int(((race.pits["driver"] == d) & (race.pits["lap"] <= lap)).sum()) for d in drivers])
 
-    # pace: Bayesian update of a grid-based prior with this race's clean laps so far
-    clean = laps[laps["clean"]].copy()
+    # pace: Bayesian update of a grid-based prior with this race's free-air laps so far
+    clean = laps[laps["free_air"] if "free_air" in laps else laps["clean"]].copy()
     fresh_base = float(np.median(clean["lap_time"])) if len(clean) > 20 else float(np.nanmedian(race.laps["lap_time"]))
     grid = res["grid"].fillna(D).to_numpy(float)
     prior = (grid - np.median(grid)) * GRID_STEP
@@ -416,13 +435,17 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
         adj = clean["lap_time"].to_numpy() - deg["offset"][ci] - deg["deg"][ci] * clean["tyre_age"].fillna(5).to_numpy() - deg["fuel"] * clean["lap"].to_numpy()
         clean = clean.assign(adj=adj)
         ref = float(np.median(adj))
+        pooled_var = max(deg["sd"], 0.5) ** 2
         for i, d in enumerate(drivers):
             x = clean.loc[clean["driver"] == d, "adj"].to_numpy() - ref
             if len(x) >= 2:
-                s2 = max(float(np.var(x)), 0.09)
+                # robust centre and spread; spread pooled toward the historical norm until there are enough laps
+                centre = float(np.median(x))
+                mad_var = (1.4826 * float(np.median(np.abs(x - centre)))) ** 2
+                s2 = (len(x) * mad_var + VAR_POOL * pooled_var) / (len(x) + VAR_POOL)
                 noise[i] = np.sqrt(s2)
                 prec = 1 / PRIOR_SD**2 + len(x) / s2
-                post_mu[i] = (prior[i] / PRIOR_SD**2 + x.sum() / s2) / prec
+                post_mu[i] = (prior[i] / PRIOR_SD**2 + len(x) * centre / s2) / prec
                 post_sd[i] = np.sqrt(1 / prec)
         base_now = ref + deg["fuel"] * lap
     else:
@@ -435,7 +458,6 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
     while tcode != GREEN and race.track.get(lap - elapsed, "green") == track_now:
         elapsed += 1
     mean_len = k.sc_len[0] if tcode == SC else k.vsc_len[0]
-    p_rain_race = k.rain_race.get(race.circuit, k.rain_global)
     state = RaceState(
         drivers=drivers,
         lap=lap,
@@ -469,7 +491,7 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
         crash_hazard=crash,
         lap1_crash_factor=k.lap1_factor,
         mech_hazard=mech,
-        rain_hazard=1 - (1 - p_rain_race) ** (1 / max(race.total_laps, 1)),
+        rain_hazard=k.rain_onset.get(race.circuit, k.rain_onset_global),
         stint_life=k.stint_life.get(race.circuit, k.stint_life_global),
         pit_logit=k.pit_logit,
         overtake_d0=k.overtake_d0.get(race.circuit, k.overtake_global),

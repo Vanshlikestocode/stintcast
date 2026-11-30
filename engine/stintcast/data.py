@@ -23,7 +23,8 @@ import pandas as pd
 
 from .fetch import CACHE
 
-NEUTRAL_SLOWDOWN = 1.25  # a lap where most of the field is this much slower than its median is neutralised
+NEUTRAL_SLOWDOWN = 1.25
+DIRTY_AIR_GAP = 1.5  # seconds behind the car ahead below which a lap doesn't show true pace  # a lap where most of the field is this much slower than its median is neutralised
 
 
 @dataclass
@@ -245,10 +246,20 @@ def build_race(year: int, rnd: int) -> Race | None:
     laps["pit_out"] = after_stop | (laps["pit_out"].fillna(False).astype(bool) if "pit_out" in laps else False)
     laps["neutralised"] = laps["lap"].map(track).ne("green")
     laps["wet"] = laps["compound"].isin(["INTERMEDIATE", "WET"]) if of1 is not None else False
+    # gap to the car ahead at the end of the previous lap: within 1.5 s a car is in dirty air or fighting
+    laps = laps.sort_values(["driver", "lap"])
+    laps["cum"] = laps.groupby("driver")["lap_time"].cumsum()
+    ordered = laps.sort_values(["lap", "cum"])
+    ordered["gap_ahead"] = ordered.groupby("lap")["cum"].diff()
+    laps = laps.join(ordered["gap_ahead"])
+    laps["gap_ahead_prev"] = laps.groupby("driver")["gap_ahead"].shift(1)
+    free_air = laps["gap_ahead_prev"].isna() | (laps["gap_ahead_prev"] > DIRTY_AIR_GAP)
     med = laps.groupby("driver")["lap_time"].transform("median")
     laps["clean"] = (
         laps["lap_time"].notna() & (laps["lap"] > 1) & ~laps["pit_in"] & ~laps["pit_out"] & ~laps["neutralised"] & (laps["lap_time"] < med * 1.08)
     )
+    laps["free_air"] = laps["clean"] & free_air
+    laps = laps.drop(columns=["cum", "gap_ahead_prev"])
     return Race(year, rnd, info["name"], info["circuit"], info["date"], total, results, laps.reset_index(drop=True), pits, track, source, meta)
 
 
