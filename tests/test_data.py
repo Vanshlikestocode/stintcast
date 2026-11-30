@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from stintcast.data import classify_status, openf1_laps, parse_laptime, track_from_laptimes, track_from_race_control
+from stintcast.data import classify_status, corroborate, openf1_laps, parse_laptime, track_from_laptimes, track_from_race_control
 
 
 def test_parse_laptime():
@@ -61,3 +61,17 @@ def test_openf1_positions_follow_lap_completion():
     assert df.loc[("a", 1), "position"] == 1 and df.loc[("b", 1), "position"] == 2
     assert df.loc[("b", 2), "position"] == 1 and df.loc[("a", 2), "position"] == 2  # 180.5 s vs 182.0 s
     assert bool(df.loc[("b", 2), "pit_out"])
+
+
+def test_restart_after_stoppage_ends_the_neutralisation():
+    msgs = [rc(1, 3, "SafetyCar", "SAFETY CAR DEPLOYED"), rc(2, 4, "Other", "RACE WILL RESUME AT 15:39"), rc(3, 4, "Other", "STANDING START")]
+    t = track_from_race_control(msgs, 30)
+    assert t.loc[3] == "sc" and (t.loc[5:] == "green").all()
+
+
+def test_neutralisation_needs_slow_laps_to_stick():
+    track = pd.Series("green", index=range(1, 21), dtype=object)
+    track.loc[5:15] = "sc"  # race control says 11 laps, but only laps 5-7 were actually slow
+    rows = [{"driver": f"d{d}", "lap": lap, "lap_time": 130.0 if lap in (6, 7) else 90.0} for d in range(5) for lap in range(1, 21)]
+    t = corroborate(track, pd.DataFrame(rows))
+    assert list(t[t == "sc"].index) == [5, 6, 7]

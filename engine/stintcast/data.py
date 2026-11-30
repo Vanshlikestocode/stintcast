@@ -187,6 +187,10 @@ def track_from_race_control(raw: list | None, total_laps: int) -> pd.Series:
             new = "red"
         elif state == "red" and ("RESUME" in msg or m.get("flag") == "GREEN"):
             new = "green"
+        elif state != "green" and lap > 1 and (
+            "STANDING START" in msg or "ROLLING START" in msg or "RACE WILL RESUME" in msg or m.get("category") == "SessionStatus"
+        ):
+            new = "green"  # restart after a stoppage: no "safety car in this lap" message is sent
         if new is not None and new != state:
             if state != "green":
                 status.loc[since:lap] = state
@@ -194,6 +198,22 @@ def track_from_race_control(raw: list | None, total_laps: int) -> pd.Series:
     if state != "green":
         status.loc[since:] = state
     return status
+
+
+def corroborate(track: pd.Series, laps: pd.DataFrame, slow: float = 1.10) -> pd.Series:
+    """Keep a race-control neutralisation only where the lap times agree (the field really was slow).
+
+    The first lap of each period is kept regardless: a safety car called mid-lap barely slows that lap.
+    """
+    if laps.empty:
+        return track
+    field = laps.dropna(subset=["lap_time"]).groupby("lap")["lap_time"].median()
+    norm = float(field.median())
+    out = track.copy()
+    for lap, s in track.items():
+        if s != "green" and track.get(lap - 1, "green") == s and field.get(lap, norm) < norm * slow:
+            out.loc[lap] = "green"
+    return out
 
 
 def track_from_laptimes(laps: pd.DataFrame, total_laps: int) -> pd.Series:
@@ -233,7 +253,7 @@ def build_race(year: int, rnd: int) -> Race | None:
     laps = laps[laps["lap"] <= total].copy()
 
     if of1 is not None:
-        track = track_from_race_control(_load(of1 / "race_control.json"), total)
+        track = corroborate(track_from_race_control(_load(of1 / "race_control.json"), total), laps)
         laps = laps.merge(stints_to_compounds(_load(of1 / "stints.json"), num_to_driver), on=["driver", "lap"], how="left")
         meta["rain_minutes"] = sum(1 for w in (_load(of1 / "weather.json") or []) if isinstance(w, dict) and w.get("rainfall"))
     else:

@@ -70,7 +70,7 @@ export default async function ScorecardPage() {
                         <td className="font-semibold">{r.engine_brier.toFixed(4)}</td>
                         <td>{r.history_brier.toFixed(4)}</td>
                         <td>{r.order_brier.toFixed(4)}</td>
-                        <td className={gain > 0 ? "font-semibold" : "text-soft"}>{gain > 0 ? `${(gain * 100).toFixed(0)}% better` : `${(-gain * 100).toFixed(0)}% worse`}</td>
+                        <td className={gain > 0 ? "font-semibold" : "text-graphite"}>{gain > 0 ? `${(gain * 100).toFixed(0)}% better` : `${(-gain * 100).toFixed(0)}% worse`}</td>
                       </tr>
                     );
                   })}
@@ -89,7 +89,7 @@ export default async function ScorecardPage() {
 
           <section className="mt-8" aria-labelledby="miss-title">
             <h2 id="miss-title" className="w-wide text-xl font-bold">Biggest misses</h2>
-            <p className="mt-1 text-sm text-graphite">The most confident winner calls from half distance onward that went the other way. Every forecaster has these; hiding them would make the rest meaningless.</p>
+            <p className="mt-1 text-sm text-graphite">Race winners the engine gave the lowest chances to, from half distance onward. Every forecaster has these; hiding them would make the rest meaningless.</p>
             <table className="timing mt-4 w-full text-sm">
               <thead>
                 <tr><th scope="col">Race</th><th scope="col">Stage</th><th scope="col">Driver</th><th scope="col">Engine said</th><th scope="col">Outcome</th></tr>
