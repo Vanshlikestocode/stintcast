@@ -53,7 +53,7 @@ function Scrubber({ replay, lap, setLap, focusId }: { replay: Replay; lap: numbe
         onChange={(e) => setLap(Number(e.target.value))}
         aria-label="Lap"
         aria-valuetext={lap === 0 ? "On the grid" : `After lap ${lap} of ${T}`}
-        className="w-full accent-ink"
+        className="h-6 w-full accent-ink"
       />
       <div className="flex h-3 gap-px" aria-hidden>
         {replay.actual.track.map((s, i) => (
@@ -68,7 +68,7 @@ function Scrubber({ replay, lap, setLap, focusId }: { replay: Replay; lap: numbe
           </div>
         ))}
       </div>
-      <div className="flex justify-between text-[11px] text-pencil">
+      <div className="flex flex-wrap justify-between gap-x-4 text-xs text-pencil">
         <span>Start</span>
         <span>Hatched: safety car · dashed: virtual safety car · ticks: followed driver&apos;s pit stops</span>
         <span>Lap {T}</span>
@@ -104,7 +104,7 @@ function RunningOrder({ replay, frame, focus, setFocus, finished }: { replay: Re
                   <button
                     onClick={() => setFocus(i)}
                     aria-pressed={i === focus}
-                    className="w-cond -mx-1 rounded-[2px] px-1 text-left font-semibold tracking-wide hover:underline"
+                    className="w-cond -mx-1 inline-flex min-h-6 items-center rounded-[2px] px-1 text-left font-semibold tracking-wide hover:underline"
                   >
                     {d.code}
                   </button>
@@ -173,7 +173,7 @@ function DriverPanel({ replay, frame, focus }: { replay: Replay; frame: Frame; f
       </section>
 
       <section className="sheet" aria-labelledby="story-title">
-        <h2 id="story-title" className="sheet-head">Most likely ways it plays out</h2>
+        <h2 id="story-title" className="sheet-head">How the simulated races play out</h2>
         <ol className="divide-y divide-rule">
           {frame.storylines.map((s) => (
             <li key={s.text} className="flex gap-3 px-4 py-2.5 text-sm">
@@ -182,6 +182,10 @@ function DriverPanel({ replay, frame, focus }: { replay: Replay; frame: Frame; f
             </li>
           ))}
         </ol>
+        <p className="border-t border-rule px-4 py-2 text-xs text-pencil">
+          Shares of the raw simulation. The chances in the table also weigh how often cars in these positions have held on in past races,
+          so the two can differ.
+        </p>
       </section>
     </div>
   );
@@ -262,7 +266,7 @@ export function Explorer({ replay }: { replay: Replay }) {
       <header className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-ink pb-4">
         <div className="min-w-0">
           <div className="flex items-center gap-4 text-sm">
-            <Link href="/" className="w-wide font-bold tracking-tight">Stintcast</Link>
+            <Link href="/" className="w-wide inline-flex min-h-6 items-center font-bold tracking-tight">Stintcast</Link>
             <RacePicker current={replay.race.key} />
           </div>
           <h1 className="w-wide mt-1 text-2xl font-bold tracking-tight md:text-3xl">{replay.race.name} {replay.race.year}</h1>

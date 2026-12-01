@@ -27,7 +27,7 @@ export default async function ScorecardPage() {
   const s = await loadPublicJson<Scorecard>("scorecard.json");
   return (
     <main className="mx-auto max-w-[1100px] px-5 pb-16 md:px-10">
-      <nav className="flex items-center gap-6 border-b border-ink py-4 text-sm" aria-label="Main">
+      <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 border-b border-ink py-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" aria-label="Main">
         <Link href="/" className="w-wide text-base font-bold tracking-tight">Stintcast</Link>
         <span className="ml-auto font-semibold" aria-current="page">Scorecard</span>
       </nav>
@@ -96,7 +96,8 @@ export default async function ScorecardPage() {
           <section className="mt-8" aria-labelledby="miss-title">
             <h2 id="miss-title" className="w-wide text-xl font-bold">Biggest misses</h2>
             <p className="mt-1 text-sm text-graphite">Race winners the engine gave the lowest chances to, from half distance onward. Every forecaster has these; hiding them would make the rest meaningless.</p>
-            <table className="timing mt-4 w-full text-sm">
+            <div className="mt-4 overflow-x-auto">
+            <table className="timing w-full text-sm">
               <thead>
                 <tr><th scope="col">Race</th><th scope="col">Stage</th><th scope="col">Driver</th><th scope="col">Stintcast said</th><th scope="col">Outcome</th></tr>
               </thead>
@@ -112,6 +113,7 @@ export default async function ScorecardPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </section>
           <p className="mt-8 text-xs text-pencil">Generated {s.generated}.</p>
         </>

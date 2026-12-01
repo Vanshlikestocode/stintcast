@@ -19,7 +19,7 @@ export default async function Home() {
 
   return (
     <main className="mx-auto max-w-[1280px] px-5 md:px-10">
-      <nav className="flex items-center gap-6 border-b border-ink py-4 text-sm" aria-label="Main">
+      <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 border-b border-ink py-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" aria-label="Main">
         <Link href="/" className="w-wide text-base font-bold tracking-tight">Stintcast</Link>
         <Link href={`/race/${latest[0] ?? HERO_RACE}`} className="ml-auto hover:underline">Explorer</Link>
         {next && <Link href="/next" className="hover:underline">Next race</Link>}
@@ -57,7 +57,7 @@ export default async function Home() {
           <div className="mt-6">
             <UpcomingTable data={next} limit={6} />
           </div>
-          <Link href="/next" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">All drivers and how the forecast is made</Link>
+          <Link href="/next" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">All drivers and how the forecast is made</Link>
         </section>
       )}
 
@@ -87,7 +87,7 @@ export default async function Home() {
         ) : (
           <p className="mt-6 text-pencil">The backtest is running; results appear here when it finishes.</p>
         )}
-        <Link href="/scorecard" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">Full scorecard, misses included</Link>
+        <Link href="/scorecard" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Full scorecard, misses included</Link>
       </section>
 
       <section id="how" className="border-t border-ink py-12" aria-labelledby="how-title">

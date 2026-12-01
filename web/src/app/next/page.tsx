@@ -11,7 +11,7 @@ export default async function NextRace() {
   const score = await loadPublicJson<ForecastScore>("forecast-scorecard.json");
   return (
     <main className="mx-auto max-w-[1100px] px-5 pb-16 md:px-10">
-      <nav className="flex items-center gap-6 border-b border-ink py-4 text-sm" aria-label="Main">
+      <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 border-b border-ink py-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" aria-label="Main">
         <Link href="/" className="w-wide text-base font-bold tracking-tight">Stintcast</Link>
         <span className="ml-auto font-semibold" aria-current="page">Next race</span>
         <Link href="/scorecard" className="hover:underline">Scorecard</Link>

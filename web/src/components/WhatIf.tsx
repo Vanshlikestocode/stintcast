@@ -80,7 +80,7 @@ export function WhatIf({ replay, frame, focus }: { replay: Replay; frame: Frame;
         </button>
       </div>
       <div className="px-4 py-3 text-sm" aria-live="polite">
-        {!rows && <p className="text-pencil">Pick a question. {N.toLocaleString()} fresh futures are run in your browser for each answer.</p>}
+        {!rows && <p className="text-pencil">Pick a question. {N.toLocaleString()} fresh simulated futures are run in your browser for each answer; both columns come from the raw simulation, so compare them with each other.</p>}
         {busy && <p className="text-pencil">Running {N.toLocaleString()} futures per option…</p>}
         {ready && asked === "pit" && (
           <table className="timing w-full">

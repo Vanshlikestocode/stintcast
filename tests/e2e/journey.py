@@ -36,7 +36,8 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on("console", lambda m: m.type == "error" and errors.append(m.text[:200]))
         page.on("pageerror", lambda e: errors.append(str(e)[:200]))
-        page.on("requestfailed", lambda r: errors.append(f"request failed: {r.url}"))
+        # a fetch aborted because the test navigated away is not a failure
+        page.on("requestfailed", lambda r: r.failure != "net::ERR_ABORTED" and errors.append(f"request failed: {r.url} {r.failure}"))
 
         t = time.time()
         page.goto(a.web, wait_until="networkidle")
@@ -70,7 +71,7 @@ def main() -> None:
         t = time.time()
         picker = page.get_by_role("combobox", name="Race")
         current = page.url.rsplit("/", 1)[1]
-        other = [v for v in picker.locator("option").evaluate_all("els => els.map(e => e.value)") if v != current][0]
+        other = next(v for v in picker.locator("option").evaluate_all("els => els.map(e => e.value)") if v != current)
         picker.select_option(other)
         page.wait_for_url(re.compile(rf"/race/{other}$"))
         expect(page.get_by_role("heading", name="Lap chart")).to_be_visible(timeout=15_000)
@@ -86,7 +87,7 @@ def main() -> None:
         t = time.time()
         page.goto(f"{a.web}/next", wait_until="networkidle")
         expect(page.get_by_role("heading", name=re.compile(r"^Who wins the "))).to_be_visible()
-        n = page.locator("tbody tr").count()
+        n = page.get_by_role("table", name=re.compile(r"^Chances for the ")).locator("tbody tr").count()
         assert n >= 18, f"expected a full field in the next-race table, got {n}"
         step(f"next race: {n} drivers forecast", t)
 
