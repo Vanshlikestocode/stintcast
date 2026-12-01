@@ -31,30 +31,34 @@ losses, are published.
 ## How accurate it is
 
 Brier score (lower is better), 82 races from 2023–2026 after a 10-race warm-up, every forecaster scored on
-the same races. "History" is a strong baseline: how often the car in that position at that stage
+the same races, learning from every race since 2019. "History" is a strong baseline: how often the car in that position at that stage
 historically won / reached the podium / scored.
 
 | Stage | Forecast | Stintcast | Simulation alone | History | Order holds | vs history |
 |---|---|---|---|---|---|---|
-| Grid | Winner | 0.0273 | 0.0324 | 0.0298 | 0.0404 | 8% better |
-| Grid | Podium | 0.0657 | 0.0712 | 0.0686 | 0.0999 | 4% better |
-| ¼ distance | Winner | 0.0234 | 0.0289 | 0.0286 | 0.0380 | 18% better |
-| ½ distance | Winner | 0.0149 | 0.0236 | 0.0217 | 0.0262 | 31% better |
-| ½ distance | Points | 0.0895 | 0.0974 | 0.1056 | 0.1427 | 15% better |
-| ¾ distance | Winner | 0.0094 | 0.0151 | 0.0146 | 0.0166 | 35% better |
+| Grid | Winner | 0.0271 | 0.0328 | 0.0296 | 0.0404 | 9% better |
+| Grid | Podium | 0.0656 | 0.0726 | 0.0679 | 0.0999 | 3% better |
+| ¼ distance | Winner | 0.0236 | 0.0293 | 0.0282 | 0.0380 | 17% better |
+| ½ distance | Winner | 0.0149 | 0.0238 | 0.0216 | 0.0262 | 31% better |
+| ½ distance | Points | 0.0891 | 0.0985 | 0.1049 | 0.1427 | 15% better |
+| ¾ distance | Winner | 0.0089 | 0.0150 | 0.0145 | 0.0166 | 39% better |
 
 The published chance is a logistic combination of the simulation and the history baseline, fitted only on
 earlier races. The simulation alone loses to history on the winner; combined, they beat it everywhere.
 Full tables, calibration curves and the biggest misses are on the scorecard page.
 
 **Before the race** (70 races, 2024–2026): forecasts from recent form beat a "recent results" rival
-(wins/podiums/points in the last five races) on winner (0.0384 vs 0.0439), podium and points; with the
-real grid the winner error drops to 0.0337. The pre-qualifying favourite won 36% of those races.
+(wins/podiums/points in the last five races) on winner (0.0383 vs 0.0439), podium and points; with the
+real grid the winner error drops to 0.0338. The pre-qualifying favourite won 40% of those races.
 
 **Qualifying** (70 races, 2024–2026, scored against the starting grid, pit-lane starts left out): lower error
 than "the last five grids" on pole (0.0388 vs 0.0421), reaching Q3 (0.1538 vs 0.1571) and going out in Q1
 (0.1481 vs 0.1546). The favourite took pole 37% of the time. On 2024–25 alone the Q3 and Q1 margins are
 about even; the gain comes mostly from 2026.
+
+Learning from 2019–22 as well (the Abu Dhabi forecast now learns from 174 races instead of 137) barely moved any score: every stage kept its
+lead over history within a few points. The engine already had enough history; the extra seasons mostly
+sharpen circuit rates (Yas Marina is now learned from 7 races instead of 4).
 
 **Further ahead**: forecasting past races from form 8 or 16 races old showed each driver's pace must be
 spread 0.15 s wider per race of distance (tuned on 2023–25; held-out 2026 is flat between 0.10 and 0.15).

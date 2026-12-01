@@ -23,7 +23,7 @@ export function ForecastView({ data, title, intro, current, before, after, score
 }) {
   return (
     <main className="overflow-x-clip">
-      <div className="floodlight">
+      <div className="pitboard">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <SiteNav current={current} />
           <header className="pb-8 pt-10">
@@ -38,7 +38,7 @@ export function ForecastView({ data, title, intro, current, before, after, score
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1320px] px-5 pb-20 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-5 pb-20 pt-8 md:px-10">
         <NextBoard data={data} />
         {after}
 

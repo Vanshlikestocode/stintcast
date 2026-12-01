@@ -87,19 +87,19 @@ export function FuturesBurst() {
   }, [reduced]);
   return (
     <svg ref={ref} viewBox="0 0 1000 420" className="h-auto w-full" aria-hidden>
-      <line x1="60" y1="10" x2="60" y2="410" stroke="#f4a62a" strokeWidth="1.5" strokeDasharray="3 5" />
+      <line x1="60" y1="10" x2="60" y2="410" stroke="#e9f056" strokeWidth="1.5" strokeDasharray="3 5" />
       {paths.map((p, i) => (
         <path
           key={i}
           className="fp"
           d={p.d}
           fill="none"
-          stroke={p.hot ? "#f0d9b5" : "#f4a62a"}
+          stroke={p.hot ? "#f2efe6" : "#e9f056"}
           strokeOpacity={p.hot ? 0.9 : 0.22}
           strokeWidth={p.hot ? 2 : 1.2}
         />
       ))}
-      <circle className="now" cx="60" cy="210" r="7" fill="#f4a62a" style={{ transformOrigin: "60px 210px", transformBox: "view-box" }} />
+      <circle className="now" cx="60" cy="210" r="7" fill="#e9f056" style={{ transformOrigin: "60px 210px", transformBox: "view-box" }} />
     </svg>
   );
 }
@@ -119,7 +119,7 @@ export function OddsTape({ items }: { items: { code: string; win: number }[] }) 
     </div>
   );
   return (
-    <div className="relative overflow-hidden border-y border-line bg-surface/60 py-3">
+    <div className="scope-dark relative overflow-hidden bg-ink py-3">
       <div className="flex w-max" style={{ animation: "marquee 40s linear infinite" }}>
         {row(false)}
         {row(true)}

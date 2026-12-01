@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Floodlit: Yas Marina at twilight. User reference palette indigo/gold (#1A1A1F #2D2B55 #6A5ACD
- * #A678B9 #F0D9B5 #F4A62A), deepened for a night race. Gold is floodlight: the leader and the driver
- * you follow. Tyre colours only ever mean tyres. Events are patterns (hatch, dashes), not colours.
+ * Pit board. Motorsport's own signage: hi-vis yellow boards, black timing screens, warm paper.
+ * Three scopes redefine the same tokens, so every component reads correctly wherever it sits:
+ *   page (default)  warm paper, black ink; the accent is ink itself
+ *   .panel / .scope-dark  black timing screen; hi-vis yellow marks what to look at
+ *   .pitboard        solid hi-vis block (hero, calls to action); black ink on yellow
+ * Yellow on a timing screen also means what a yellow flag means: the safety-car hatch is yellow.
+ * Persimmon is the alert colour (retirements, warnings). Tyre colours only ever mean tyres.
  * Every pair checked with intelligent-design-system/scripts/contrast.py (see DESIGN.md).
  */
 @theme {
-  --color-ink: #121218; /* page: night */
-  --color-surface: #1c1b2e; /* panels: deck */
-  --color-raised: #26243d;
-  --color-line: #2e2b47; /* hairlines, decorative */
-  --color-edge: #6e6894; /* control borders: 3.3:1 */
-  --color-fg: #f0d9b5; /* sand: text */
-  --color-muted: #b9afc9;
-  --color-faint: #8f86a6;
-  --color-flood: #f4a62a; /* floodlight gold */
-  --color-signal: #f4a62a;
-  --color-indigo: #2d2b55;
+  --color-ink: #f2efe6; /* page: paper */
+  --color-surface: #e9e5da;
+  --color-raised: #dfdacd;
+  --color-line: #cfc9b8; /* decorative hairline */
+  --color-edge: #8c877a; /* control border: 3.1:1 */
+  --color-fg: #0b0b0b; /* 17.1:1 */
+  --color-muted: #4a4944; /* 7.9:1 */
+  --color-faint: #66645d; /* 5.2:1 */
+  --color-flood: #0b0b0b; /* accent on paper is ink */
+  --color-signal: #0b0b0b;
+  --color-alert: #c2410c; /* 4.5:1 on paper */
+  --color-hivis: #e9f056;
   --color-soft: #ee5468;
   --color-medium: #f2c94c;
   --color-hard: #e9e6f2;
@@ -32,7 +37,7 @@
 html {
   background: var(--color-ink);
   color: var(--color-fg);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -61,10 +66,45 @@ body {
     font-stretch: 76%;
   }
 
+  /* timing screen: black, hi-vis accent (16:1 / 15:1) */
+  .panel,
+  .scope-dark {
+    --color-ink: #0b0b0b;
+    --color-surface: #141414;
+    --color-raised: #1e1e1e;
+    --color-line: #2a2a2a;
+    --color-edge: #6e6c66; /* 3.5:1 */
+    --color-fg: #f2efe6;
+    --color-muted: #b5b2a8; /* 8.7:1 */
+    --color-faint: #8d8a80; /* 5.3:1 */
+    --color-flood: #e9f056;
+    --color-signal: #e9f056;
+    --color-alert: #ff5c34; /* 6.0:1 */
+    color: var(--color-fg);
+    color-scheme: dark;
+  }
   .panel {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: 10px;
+  }
+
+  /* pit board: solid hi-vis, black ink (16:1); muted 9.3:1, faint 6.7:1 */
+  .pitboard {
+    --color-ink: #e9f056;
+    --color-surface: #dde44c;
+    --color-raised: #d2d943;
+    --color-line: #c9cf48;
+    --color-edge: #0b0b0b;
+    --color-fg: #0b0b0b;
+    --color-muted: #3a3c10;
+    --color-faint: #4f5216;
+    --color-flood: #0b0b0b;
+    --color-signal: #0b0b0b;
+    --color-alert: #0b0b0b;
+    background: var(--color-ink);
+    color: var(--color-fg);
+    color-scheme: light;
   }
 
   .panel-head {
@@ -104,13 +144,6 @@ body {
     background-size: 100% 2px;
     background-repeat: repeat-x;
     background-position: center;
-  }
-
-  /* floodlights: soft cones of light from above, behind the hero only */
-  .floodlight {
-    background:
-      radial-gradient(55% 60% at 72% -12%, color-mix(in oklab, var(--color-flood) 15%, transparent), transparent 70%),
-      radial-gradient(45% 50% at 12% -20%, color-mix(in oklab, var(--color-indigo) 95%, transparent), transparent 75%);
   }
 
   /* track-surface texture: faint asphalt grain, decorative */

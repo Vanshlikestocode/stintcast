@@ -28,7 +28,7 @@ function NeutralBanner({ track }: { track: Frame["track"] }) {
           exit={{ clipPath: "inset(0 0 0 100%)" }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           role="status"
-          className="relative mt-4 flex items-center gap-3 overflow-hidden rounded-[10px] border border-flood/60 bg-flood/10 px-4 py-2.5"
+          className="pitboard relative mt-4 flex items-center gap-3 overflow-hidden rounded-[10px] border-2 border-fg px-4 py-2.5"
         >
           <span className={cn("absolute inset-0 opacity-25", track === "sc" ? "hatch-sc" : "hatch-vsc")} aria-hidden />
           <Icon name="safetyCar" className="relative h-7 w-7 text-flood" />
@@ -53,7 +53,7 @@ function Scrubber({ replay, lap, setLap, focusId }: { replay: Replay; lap: numbe
         onChange={(e) => setLap(Number(e.target.value))}
         aria-label="Lap"
         aria-valuetext={lap === 0 ? "On the grid" : `After lap ${lap} of ${T}`}
-        className="h-6 w-full accent-[#f4a62a]"
+        className="h-6 w-full accent-[var(--color-flood)]"
       />
       <div className="flex h-3 gap-px" aria-hidden>
         {replay.actual.track.map((s, i) => (
@@ -250,7 +250,7 @@ export function Explorer({ replay }: { replay: Replay }) {
   const track = lap === 0 ? "green" : frame.track;
 
   return (
-    <main className="floodlight min-h-screen">
+    <main className="min-h-screen">
       <div className="mx-auto max-w-[1480px] px-4 py-5 md:px-8">
         <header className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-line pb-4">
           <div className="min-w-0">
@@ -317,8 +317,8 @@ export function Explorer({ replay }: { replay: Replay }) {
               <FanChart replay={replay} frame={frame} focus={focus} contenders={contenders} reduced={reduced} height={480} />
             </div>
             <p className="border-t border-line px-4 py-2 text-xs text-faint">
-              Left of the gold line: what happened. Right of it: where {replay.drivers[focus].code} runs across {replay.model.futures.toLocaleString()} simulated
-              futures (bright gold: middle half, soft gold: 80%, dashed: median).
+              Left of the yellow line: what happened. Right of it: where {replay.drivers[focus].code} runs across {replay.model.futures.toLocaleString()} simulated
+              futures (bright: the middle half, faint: 80% of them, dashed: the median).
             </p>
           </section>
           <div className="order-3 space-y-4">

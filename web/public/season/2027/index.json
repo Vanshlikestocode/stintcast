@@ -10,9 +10,9 @@
    "date": "2027-03-14",
    "circuit": "bahrain",
    "sprint": true,
-   "racesHere": 7,
+   "racesHere": 8,
    "favourite": "ANT",
-   "favouriteWin": 0.2565
+   "favouriteWin": 0.2552
   },
   {
    "key": "2027-02",
@@ -21,9 +21,9 @@
    "date": "2027-03-21",
    "circuit": "jeddah",
    "sprint": false,
-   "racesHere": 3,
+   "racesHere": 5,
    "favourite": "ANT",
-   "favouriteWin": 0.2502
+   "favouriteWin": 0.235
   },
   {
    "key": "2027-03",
@@ -32,9 +32,9 @@
    "date": "2027-04-04",
    "circuit": "albert_park",
    "sprint": true,
-   "racesHere": 5,
+   "racesHere": 6,
    "favourite": "ANT",
-   "favouriteWin": 0.2275
+   "favouriteWin": 0.2213
   },
   {
    "key": "2027-04",
@@ -43,9 +43,9 @@
    "date": "2027-04-11",
    "circuit": "suzuka",
    "sprint": true,
-   "racesHere": 5,
+   "racesHere": 6,
    "favourite": "ANT",
-   "favouriteWin": 0.2372
+   "favouriteWin": 0.2359
   },
   {
    "key": "2027-05",
@@ -56,7 +56,7 @@
    "sprint": false,
    "racesHere": 4,
    "favourite": "ANT",
-   "favouriteWin": 0.2274
+   "favouriteWin": 0.222
   },
   {
    "key": "2027-06",
@@ -65,9 +65,9 @@
    "date": "2027-05-02",
    "circuit": "miami",
    "sprint": false,
-   "racesHere": 4,
+   "racesHere": 5,
    "favourite": "ANT",
-   "favouriteWin": 0.2414
+   "favouriteWin": 0.2435
   },
   {
    "key": "2027-07",
@@ -76,9 +76,9 @@
    "date": "2027-05-23",
    "circuit": "villeneuve",
    "sprint": true,
-   "racesHere": 5,
+   "racesHere": 6,
    "favourite": "ANT",
-   "favouriteWin": 0.2256
+   "favouriteWin": 0.2241
   },
   {
    "key": "2027-08",
@@ -87,9 +87,9 @@
    "date": "2027-06-06",
    "circuit": "monaco",
    "sprint": true,
-   "racesHere": 6,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.2211
+   "favouriteWin": 0.2161
   },
   {
    "key": "2027-09",
@@ -100,7 +100,7 @@
    "sprint": false,
    "racesHere": 2,
    "favourite": "ANT",
-   "favouriteWin": 0.223
+   "favouriteWin": 0.2206
   },
   {
    "key": "2027-10",
@@ -109,9 +109,9 @@
    "date": "2027-07-04",
    "circuit": "silverstone",
    "sprint": true,
-   "racesHere": 8,
+   "racesHere": 9,
    "favourite": "ANT",
-   "favouriteWin": 0.2094
+   "favouriteWin": 0.2072
   },
   {
    "key": "2027-11",
@@ -120,9 +120,9 @@
    "date": "2027-07-11",
    "circuit": "red_bull_ring",
    "sprint": false,
-   "racesHere": 9,
+   "racesHere": 10,
    "favourite": "ANT",
-   "favouriteWin": 0.2226
+   "favouriteWin": 0.229
   },
   {
    "key": "2027-12",
@@ -131,9 +131,9 @@
    "date": "2027-07-25",
    "circuit": "spa",
    "sprint": false,
-   "racesHere": 7,
+   "racesHere": 8,
    "favourite": "ANT",
-   "favouriteWin": 0.205
+   "favouriteWin": 0.2064
   },
   {
    "key": "2027-13",
@@ -142,9 +142,9 @@
    "date": "2027-08-01",
    "circuit": "hungaroring",
    "sprint": false,
-   "racesHere": 7,
+   "racesHere": 8,
    "favourite": "ANT",
-   "favouriteWin": 0.2144
+   "favouriteWin": 0.2109
   },
   {
    "key": "2027-14",
@@ -153,9 +153,9 @@
    "date": "2027-09-05",
    "circuit": "monza",
    "sprint": true,
-   "racesHere": 7,
+   "racesHere": 8,
    "favourite": "ANT",
-   "favouriteWin": 0.2031
+   "favouriteWin": 0.2052
   },
   {
    "key": "2027-15",
@@ -166,7 +166,7 @@
    "sprint": false,
    "racesHere": 1,
    "favourite": "ANT",
-   "favouriteWin": 0.1914
+   "favouriteWin": 0.1966
   },
   {
    "key": "2027-16",
@@ -175,9 +175,9 @@
    "date": "2027-09-26",
    "circuit": "baku",
    "sprint": false,
-   "racesHere": 6,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.2008
+   "favouriteWin": 0.2
   },
   {
    "key": "2027-17",
@@ -186,9 +186,9 @@
    "date": "2027-10-03",
    "circuit": "istanbul",
    "sprint": false,
-   "racesHere": 1,
+   "racesHere": 2,
    "favourite": "ANT",
-   "favouriteWin": 0.1841
+   "favouriteWin": 0.1914
   },
   {
    "key": "2027-18",
@@ -197,9 +197,9 @@
    "date": "2027-10-10",
    "circuit": "marina_bay",
    "sprint": false,
-   "racesHere": 5,
+   "racesHere": 6,
    "favourite": "ANT",
-   "favouriteWin": 0.1889
+   "favouriteWin": 0.1865
   },
   {
    "key": "2027-19",
@@ -208,9 +208,9 @@
    "date": "2027-10-24",
    "circuit": "americas",
    "sprint": false,
-   "racesHere": 5,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.1963
+   "favouriteWin": 0.1991
   },
   {
    "key": "2027-20",
@@ -219,9 +219,9 @@
    "date": "2027-10-31",
    "circuit": "rodriguez",
    "sprint": false,
-   "racesHere": 5,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.1918
+   "favouriteWin": 0.1904
   },
   {
    "key": "2027-21",
@@ -230,9 +230,9 @@
    "date": "2027-11-07",
    "circuit": "interlagos",
    "sprint": true,
-   "racesHere": 5,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.1864
+   "favouriteWin": 0.1893
   },
   {
    "key": "2027-22",
@@ -243,7 +243,7 @@
    "sprint": false,
    "racesHere": 4,
    "favourite": "ANT",
-   "favouriteWin": 0.1918
+   "favouriteWin": 0.1842
   },
   {
    "key": "2027-23",
@@ -252,9 +252,9 @@
    "date": "2027-12-05",
    "circuit": "losail",
    "sprint": true,
-   "racesHere": 4,
+   "racesHere": 5,
    "favourite": "ANT",
-   "favouriteWin": 0.1835
+   "favouriteWin": 0.1766
   },
   {
    "key": "2027-24",
@@ -263,9 +263,9 @@
    "date": "2027-12-12",
    "circuit": "yas_marina",
    "sprint": true,
-   "racesHere": 5,
+   "racesHere": 7,
    "favourite": "ANT",
-   "favouriteWin": 0.1963
+   "favouriteWin": 0.1914
   }
  ]
 }

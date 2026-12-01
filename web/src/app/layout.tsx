@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full">
         {children}
-        <Toaster position="bottom-right" toastOptions={{ style: { background: "#f8f9f6", border: "1px solid #7c857f", color: "#15191c", borderRadius: 6 } }} />
+        <Toaster position="bottom-right" toastOptions={{ style: { background: "#f2efe6", border: "1px solid #8c877a", color: "#0b0b0b", borderRadius: 6 } }} />
       </body>
     </html>
   );

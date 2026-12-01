@@ -10,7 +10,7 @@ import type { Frame, Replay } from "@/lib/replay";
 
 echarts.use([LineChart, GridComponent, MarkAreaComponent, MarkLineComponent, TooltipComponent, SVGRenderer]);
 
-const C = { fg: "#f0d9b5", muted: "#b9afc9", faint: "#8f86a6", line: "#2e2b47", edge: "#6e6894", flood: "#f4a62a" };
+const C = { fg: "#f2efe6", muted: "#b5b2a8", faint: "#8d8a80", line: "#2a2a2a", edge: "#6e6c66", flood: "#e9f056" }; // timing-screen scope (globals.css .panel)
 
 /**
  * The signature view: a lap chart (position by lap, P1 at the top) whose future opens into

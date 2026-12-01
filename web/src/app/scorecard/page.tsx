@@ -22,7 +22,7 @@ export default async function ScorecardPage() {
   const s = await loadPublicJson<Scorecard>("scorecard.json");
   return (
     <main className="overflow-x-clip">
-      <div className="floodlight">
+      <div className="pitboard">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <SiteNav current="/scorecard" />
           <header className="pb-10 pt-10">
@@ -40,7 +40,7 @@ export default async function ScorecardPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1320px] px-5 pb-20 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-5 pb-20 pt-10 md:px-10">
         {!s ? (
           <p className="py-10 text-muted">The backtest hasn&apos;t been run yet.</p>
         ) : (

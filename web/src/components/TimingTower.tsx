@@ -49,7 +49,7 @@ export type TowerRow = {
 };
 
 /**
- * Live timing tower: rows slide to their new places as positions change; a gain flashes gold,
+ * Live timing tower: rows slide to their new places as positions change; a gain flashes hi-vis yellow,
  * a loss dims briefly. The bar and percentage are the chosen chance (win, podium or points).
  */
 export function TimingTower({ rows, focus, onFocus, metricLabel, max = 1, limit }: {

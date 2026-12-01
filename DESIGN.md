@@ -14,14 +14,14 @@ Assumptions are marked (A).
    colour codes and flag signals. It distrusts flashy broadcast graphics that turn out wrong.
 4. **Personality?** Precise, calm under pressure, honest about uncertainty. It must **not** feel like
    a TV broadcast package, a betting app, or a crypto dashboard.
-5. **Colour system?**
-   - Base: cool engineering paper and graphite ink (a strategist's printed lap chart, not a
-     dark "gamer" dashboard).
-   - Data colours come from the sport's own code: tyre compounds (soft red, medium yellow, hard
-     white, intermediate green, wet blue), used only for tyres.
-   - Events are drawn as patterns, not colours: a safety car is a hatched band, a VSC a dashed band,
-     rain a stipple, a red flag a solid red rule.
-   - One highlighter yellow marks the driver you're following, like a marker on a printed chart.
+5. **Colour system?** "Pit board" (1 Dec 2026, chosen by the user from three motorsport directions,
+   replacing the earlier paper and "Floodlit" versions, which read as generic).
+   - Taken from motorsport's own signage: hi-vis yellow pit boards and marshal panels, black timing
+     screens, and the warm paper of race-control documents.
+   - Three scopes share one set of tokens: the page is paper and ink, `.panel` is a black timing
+     screen with hi-vis marking what to look at, and `.pitboard` is a solid hi-vis block.
+   - Yellow on a timing screen also means what a yellow flag means: the safety-car hatch is yellow.
+     Persimmon is the alert colour. Tyre compound colours only ever mean tyres.
 6. **Typography?** Archivo, a grotesque with a width axis. Wide and bold for titles, normal for
    UI, condensed for dense timing tables, tabular figures everywhere numbers sit in columns.
    One family, three widths: the motorsport timing-sheet register without a second font.
@@ -117,30 +117,25 @@ method and data credits.
 
 ## Tokens
 
-Source: the sport's own artifacts (graph paper, graphite, tyre-compound code), not a UI kit, and
-different from every other factory palette. All pairs were checked with
-`intelligent-design-system/scripts/contrast.py`.
+Source: motorsport signage (pit boards, timing screens, race-control paper). A 2026 trend check
+(warm off-whites, acid yellow-green accents, high-contrast blocks) agreed with it. All pairs were
+checked with `intelligent-design-system/scripts/contrast.py`; tokens live in `web/src/app/globals.css`.
 
-| Role | Hex | Use | Contrast |
+| Role | Page (paper) | `.panel` (timing screen) | `.pitboard` (hi-vis) |
 |---|---|---|---|
-| paper | #EEF0EB | page background (cool engineering paper) | — |
-| sheet | #F8F9F6 | panels, tables | — |
-| rule | #C9CEC6 | graph grid and hairlines (decorative only) | exempt |
-| edge | #7C857F | control borders, chart axes | 3.32 on paper (UI) |
-| ink | #15191C | text, past race lines, primary buttons (ink fill, sheet text) | 15.4 on paper |
-| graphite | #4A5359 | secondary text | 6.85 on paper |
-| pencil | #5F686E | tertiary text, captions | 4.96 on paper, 5.38 on sheet |
-| highlighter | #F2E35E | the followed driver's band and row; ink text on it | 13.4 (ink on it) |
-| soft | #B81D33 | soft tyre, red flag rule | 6.09 on sheet |
-| medium | #A87E00 (text #7A5B00) | medium tyre | 3.52 as UI, 5.98 as text |
-| hard | sheet fill + ink ring | hard tyre (white in the sport) | ring 15.4 |
-| inter | #1E7A3C | intermediate tyre | 5.09 |
-| wet | #1A5FB4 | wet tyre, rain stipple | 5.95 |
-| focus | ink, 2 px | focus ring | 15.4 |
+| ink (background) | #F2EFE6 | #0B0B0B | #E9F056 |
+| surface / raised | #E9E5DA / #DFDACD | #141414 / #1E1E1E | #DDE44C / #D2D943 |
+| line (decorative) | #CFC9B8 | #2A2A2A | #C9CF48 |
+| edge (controls, 3:1) | #8C877A (3.1) | #6E6C66 (3.5) | #0B0B0B (11.7) |
+| fg | #0B0B0B (17.1) | #F2EFE6 (16.0) | #0B0B0B (16.0) |
+| muted | #4A4944 (7.9) | #B5B2A8 (8.7) | #3A3C10 (9.3) |
+| faint | #66645D (5.2) | #8D8A80 (5.3) | #4F5216 (6.7) |
+| flood (look here, CTA) | #0B0B0B | #E9F056 (15.0) | #0B0B0B |
+| alert | #C2410C (4.5) | #FF5C34 (6.0) | #0B0B0B |
 
-Rules: compound colours only ever mean tyres. Events are patterns (hatch, dash, stipple). No
-gradients except the probability fan, whose opacity encodes probability. Radii: 2 px chips,
-4 px inputs, 6 px panels; flat, with no shadows. Ruled tables, not cards.
+Tyres: soft #EE5468, medium #F2C94C, hard #E9E6F2, intermediate #3DBE6E, wet #4C9BF0, always on a
+timing screen. Events are patterns (hatch, dash). No gradients except the probability fan, whose
+opacity encodes probability. No glows, spotlights or glass.
 
 ## Motion
 

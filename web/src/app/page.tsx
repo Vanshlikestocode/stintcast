@@ -26,7 +26,7 @@ export default async function Home() {
 
   return (
     <main className="overflow-x-clip">
-      <div className="floodlight">
+      <div className="pitboard">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <SiteNav latest={latest} />
           <section className="grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-14" aria-labelledby="hero-title">
@@ -153,7 +153,7 @@ export default async function Home() {
         )}
 
         <section className="py-20" aria-labelledby="teams-title">
-          <Reveal className="panel floodlight overflow-hidden p-8 md:p-12">
+          <Reveal className="panel pitboard overflow-hidden p-8 md:p-12">
             <div className="grid gap-10 lg:grid-cols-2">
               <div>
                 <Icon name="lock" draw className="h-10 w-10 text-flood" />

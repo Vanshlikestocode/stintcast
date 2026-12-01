@@ -17,7 +17,7 @@ const COLUMNS = [
 export default function Teams() {
   return (
     <main className="overflow-x-clip">
-      <div className="floodlight">
+      <div className="pitboard">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <SiteNav current="/teams" />
           <header className="grid gap-10 pb-12 pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
@@ -53,7 +53,7 @@ export default function Teams() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1320px] px-5 pb-20 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-5 pb-20 pt-10 md:px-10">
         <section aria-labelledby="tool-title">
           <h2 id="tool-title" className="sr-only">
             Bring your own race

@@ -187,7 +187,7 @@ export function BringYourRace() {
           )}
         </AnimatePresence>
 
-        <p role="alert" className={cn("text-sm", error && "mt-4 rounded-lg border border-flood/50 bg-flood/10 p-3 text-fg")}>
+        <p role="alert" className={cn("text-sm", error && "mt-4 rounded-lg border border-alert/60 bg-alert/10 p-3 text-fg")}>
           {error}
         </p>
 
