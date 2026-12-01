@@ -98,5 +98,15 @@
   "name": "Brazilian Grand Prix",
   "date": "2026-11-08",
   "laps": 71
+ },
+ "2026-21": {
+  "name": "Las Vegas Grand Prix",
+  "date": "2026-11-22",
+  "laps": 50
+ },
+ "2026-22": {
+  "name": "Qatar Grand Prix",
+  "date": "2026-11-29",
+  "laps": 57
  }
 }
