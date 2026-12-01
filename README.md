@@ -1,0 +1,89 @@
+# Stintcast
+
+**Every way a Formula 1 race could still go: and how much to trust each number.**
+
+Live: https://stintcast.vercel.app · Next race forecast: https://stintcast.vercel.app/next · Accuracy: https://stintcast.vercel.app/scorecard
+
+On any lap, Stintcast plays the rest of the race out thousands of times: pit stops by every car,
+safety cars and virtual safety cars, crashes (which can bring out a safety car), mechanical failures,
+rain, tyre wear, fuel burn and traffic. From those futures it shows each driver's chance to win, reach the
+podium or score points, the events that would swing those chances, the most common storylines, and
+what-if answers (a safety car now, rain arriving, pit now or later) computed in your browser.
+
+It also forecasts the next race before it starts: from recent form before qualifying, then with the real
+grid after it.
+
+## Why this exists
+
+Teams run these simulations privately during every race. Fans, writers and smaller racing teams get a
+single opaque number on a broadcast graphic, or hobby simulators that never show whether their
+probabilities are right. Stintcast's core rule is that every number is checked: each race is replayed using
+only what was known at that moment and only earlier races to learn from, and the results, including the
+losses, are published.
+
+## How accurate it is
+
+Brier score (lower is better), 82 races from 2023–2026 after a 10-race warm-up, every forecaster scored on
+the same races. "History" is a strong baseline: how often the car in that position at that stage
+historically won / reached the podium / scored.
+
+| Stage | Forecast | Stintcast | Simulation alone | History | Order holds | vs history |
+|---|---|---|---|---|---|---|
+| Grid | Winner | 0.0273 | 0.0324 | 0.0298 | 0.0404 | 8% better |
+| Grid | Podium | 0.0657 | 0.0712 | 0.0686 | 0.0999 | 4% better |
+| ¼ distance | Winner | 0.0234 | 0.0289 | 0.0286 | 0.0380 | 18% better |
+| ½ distance | Winner | 0.0149 | 0.0236 | 0.0217 | 0.0262 | 31% better |
+| ½ distance | Points | 0.0895 | 0.0974 | 0.1056 | 0.1427 | 15% better |
+| ¾ distance | Winner | 0.0094 | 0.0151 | 0.0146 | 0.0166 | 35% better |
+
+The published chance is a logistic combination of the simulation and the history baseline, fitted only on
+earlier races. The simulation alone loses to history on the winner; combined, they beat it everywhere.
+Full tables, calibration curves and the biggest misses are on the scorecard page.
+
+**Before the race** (70 races, 2024–2026): forecasts from recent form beat a "recent results" rival
+(wins/podiums/points in the last five races) on winner (0.0384 vs 0.0439), podium and points; with the
+real grid the winner error drops to 0.0337. The pre-qualifying favourite won 36% of those races.
+
+## How it works
+
+`engine/stintcast/` (Python, numpy/scipy/pandas):
+
+| Module | What it does |
+|---|---|
+| `fetch.py` | Polite, resumable download of race history from Jolpica (Ergast successor) and OpenF1 (~70 MB, no telemetry) |
+| `data.py` | Lap-by-lap race tables: positions from timing-line timestamps, tyres, pit stops, SC/VSC/red flag windows (race control corroborated by lap times), dirty-air flags |
+| `fit.py` | Learns every parameter from earlier races only: pit loss, safety-car/crash/failure rates (shrunk toward global rates), tyre wear (ridge regression with physical constraints), rival pit behaviour (logistic), overtaking difficulty, rain onset, recent form; Bayesian pace estimate per driver from free-air laps measured against the field |
+| `sim.py` | Vectorised Monte Carlo: 10,000 complete futures from any lap in ~2 s |
+| `explain.py` | Event swings, storylines, pit-call comparisons |
+| `backtest.py` / `tune.py` | Time-honest evaluation; hyperparameters tuned on 2023–24 and checked on held-out 2025–26 |
+| `forecast.py` | Pre-race forecasts (before / after qualifying) and their backtest |
+| `replay.py` | Lap-by-lap forecast frames for the web app |
+
+`web/` (Next.js 16, Tailwind 4, Apache ECharts): the explorer with the fan lap chart, the scorecard and the
+next-race page. `web/src/lib/sim.ts` is a browser port of the simulator for what-if questions, checked
+against the Python engine by a parity test.
+
+## Run it
+
+```bash
+python -m venv .venv && .venv/bin/pip install numpy scipy pandas requests pytest ruff playwright
+PYTHONPATH=engine .venv/bin/python -m stintcast.fetch --phase all        # ~70 MB cache, hours (rate-limited)
+PYTHONPATH=engine .venv/bin/python -m stintcast.backtest --n 2000         # writes the scorecard
+PYTHONPATH=engine .venv/bin/python -m stintcast.replay 2026 22            # one race replay
+cd web && npm install && npm run dev
+```
+
+Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/sim.test.ts`,
+`npm run build`, and `python tests/e2e/journey.py --web http://localhost:3101` against `next start -p 3101`.
+
+## Data and limits
+
+Timing data from [Jolpica](https://github.com/jolpica/jolpica-f1) and [OpenF1](https://openf1.org), used for
+non-commercial analysis. Not affiliated with Formula 1, the FIA or any team. Limits: no car telemetry;
+live OpenF1 data is a paid tier, so race-day updates come from free recordings or shortly after the session;
+the history baseline is hard to beat early in a race and the pre-race forecast is still a coin toss among
+the top four or five cars.
+
+## Licence
+
+MIT
