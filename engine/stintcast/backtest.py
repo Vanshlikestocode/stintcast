@@ -1,10 +1,12 @@
 """Time-honest backtest: predict every race from 2023 on using only earlier races, and score it.
 
-For each race and each checkpoint (grid, 25%, 50%, 75% distance) three forecasters give every driver
+For each race and each checkpoint (grid, 25%, 50%, 75% distance) four forecasters give every driver
 a probability to win, finish on the podium and score points:
   engine   - the Monte Carlo simulator with parameters learned from earlier races
   order    - "the order holds": whoever is ahead now stays ahead
   history  - how often the car in position j at this stage historically finished top-k
+  blend    - Stintcast's published number: a logistic combination of engine and history, fitted only
+             on earlier races (the first WARMUP races have no blend yet and are left out of all scores)
 Scores: Brier score and log-loss (probabilities clipped to [0.01, 0.99] for every forecaster),
 plus calibration tables. Run:  python -m stintcast.backtest [--n 3000] [--years 2023 2024 2025 2026]
 """
@@ -20,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize
 
 from .data import Race, all_races
 from .fetch import CACHE
@@ -27,6 +30,8 @@ from .fit import Knowledge, estimate, facts
 from .sim import simulate
 
 CHECKPOINTS = (0.0, 0.25, 0.5, 0.75)
+HIST_STEP = 0.05  # history table resolution in race distance (checkpoints fall on this grid)
+WARMUP = 10  # races before the blend has enough history to be fitted
 EVENTS = {"win": 1, "podium": 3, "points": 10}
 OUT = Path(__file__).resolve().parents[2] / "reports"
 
@@ -47,23 +52,59 @@ def final_top(race: Race) -> dict[str, dict[str, int]]:
     return {e: {d: int(pd.notna(p) and p <= k) for d, p in res.items()} for e, k in EVENTS.items()}
 
 
+def _bin(frac: float) -> float:
+    return round(round(min(frac, 1 - HIST_STEP) / HIST_STEP) * HIST_STEP, 2)
+
+
 class History:
-    """P(finish top-k | position j at checkpoint c), learned from earlier races with Laplace smoothing."""
+    """P(finish top-k | position j at this share of the race), learned from earlier races with Laplace smoothing."""
 
     def __init__(self):
         self.n = defaultdict(lambda: np.zeros(2))
 
     def add(self, race: Race) -> None:
         top = final_top(race)
-        for c in CHECKPOINTS:
+        for c in np.arange(0, 1, HIST_STEP):
             order = running_order(race, round(c * race.total_laps))
             for d, j in order.items():
                 for e in EVENTS:
-                    self.n[(c, int(j), e)] += (top[e][d], 1)
+                    self.n[(_bin(c), int(j), e)] += (top[e][d], 1)
 
-    def prob(self, c: float, j: int, e: str, prior: float) -> float:
-        hit, n = self.n[(c, j, e)]
+    def prob(self, frac: float, j: int, e: str, prior: float) -> float:
+        hit, n = self.n[(_bin(frac), j, e)]
         return (hit + 2 * prior) / (n + 2)
+
+
+def _logit(p):
+    p = np.clip(np.asarray(p, float), 1e-3, 1 - 1e-3)
+    return np.log(p / (1 - p))
+
+
+class Blend:
+    """Per event: logistic combination of engine and history log-odds, weights varying with race progress."""
+
+    def __init__(self, rows: pd.DataFrame):
+        self.coef = {e: self._fit(rows[rows["event"] == e]) for e in EVENTS}
+
+    @staticmethod
+    def _x(frac, engine, history) -> np.ndarray:
+        le, lh, f = _logit(engine), _logit(history), np.broadcast_to(np.asarray(frac, float), np.shape(engine))
+        return np.column_stack([np.ones(len(le)), le, lh, f * le, f * lh])
+
+    def _fit(self, g: pd.DataFrame) -> np.ndarray:
+        X, y = self._x(g["checkpoint"].to_numpy(), g["engine"].to_numpy(), g["history"].to_numpy()), g["y"].to_numpy()
+
+        def nll(b):
+            z = X @ b
+            return float(np.sum(np.logaddexp(0, z) - y * z) + 0.5 * np.sum(b[1:] ** 2))
+
+        return minimize(nll, np.array([0.0, 0.5, 0.5, 0.0, 0.0]), method="L-BFGS-B").x
+
+    def predict(self, frac: float, event: str, engine, history) -> np.ndarray:
+        """Blended probabilities for one race moment; rescaled so the expected number of top-k finishers is k."""
+        p = 1 / (1 + np.exp(-(self._x(frac, engine, history) @ self.coef[event])))
+        k = min(EVENTS[event], len(p))
+        return np.clip(p * (k / p.sum()), 0, 1)
 
 
 def score(p: np.ndarray, y: np.ndarray) -> tuple[float, float]:
@@ -111,29 +152,51 @@ def run(years: list[int], n: int, seed: int = 7) -> dict:
                         )
             print(f"{race.key} {race.name:28s} history={len(prior_facts):3d} races  {time.time() - t0:6.0f}s", flush=True)
         hist.add(race)
-    return summarise(pd.DataFrame(rows))
+    return summarise(add_blend(pd.DataFrame(rows)))
+
+
+def add_blend(df: pd.DataFrame) -> pd.DataFrame:
+    """Blend column, time-honest: each race's blend is fitted only on the races before it."""
+    races = list(dict.fromkeys(df["race"]))  # rows were appended in date order
+    parts = []
+    for i, r in enumerate(races):
+        cur = df[df["race"] == r].copy()
+        if i < WARMUP:
+            cur["blend"] = np.nan
+        else:
+            b = Blend(df[df["race"].isin(races[:i])])
+            cur["blend"] = np.nan
+            for (c, e), g in cur.groupby(["checkpoint", "event"]):
+                cur.loc[g.index, "blend"] = b.predict(c, e, g["engine"].to_numpy(), g["history"].to_numpy())
+        parts.append(cur)
+    return pd.concat(parts)
+
+
+METHODS = ("blend", "engine", "history", "order")
 
 
 def summarise(df: pd.DataFrame) -> dict:
-    out = {"n_races": int(df["race"].nunique()), "by_checkpoint": [], "calibration": {}}
+    all_rows = df
+    df = df.dropna(subset=["blend"])  # every method is scored on the same races (after the warm-up)
+    out = {"n_races": int(df["race"].nunique()), "warmup": WARMUP, "by_checkpoint": [], "calibration": {}}
     for (c, e), g in df.groupby(["checkpoint", "event"]):
         row = {"checkpoint": c, "event": e, "n": len(g)}
-        for m in ("engine", "order", "history"):
+        for m in METHODS:
             row[f"{m}_brier"], row[f"{m}_logloss"] = score(g[m].to_numpy(), g["y"].to_numpy())
         out["by_checkpoint"].append(row)
     bins = np.linspace(0, 1, 11)
-    for m in ("engine", "history"):
+    for m in ("blend", "engine", "history"):
         b = np.clip(np.digitize(df[m], bins) - 1, 0, 9)
         cal = df.assign(b=b).groupby("b").agg(pred=(m, "mean"), obs=("y", "mean"), n=("y", "size")).reset_index()
         out["calibration"][m] = cal.to_dict("records")
     out["races"] = sorted(df["race"].unique().tolist())
     out["generated"] = time.strftime("%Y-%m-%d %H:%M")
-    # biggest surprises: confident engine calls (win) that went the other way
-    wins = df[(df["event"] == "win") & (df["checkpoint"] >= 0.5)]
-    miss = wins.assign(err=(wins["engine"] - wins["y"]).abs()).sort_values("err", ascending=False).head(8)
-    out["misses"] = miss[["race", "name", "checkpoint", "driver", "engine", "y"]].to_dict("records")
+    # biggest misses: winners given the lowest published chance from half distance on
+    wins = df[(df["event"] == "win") & (df["checkpoint"] >= 0.5) & (df["y"] == 1)]
+    miss = wins.sort_values("blend").head(8)
+    out["misses"] = miss[["race", "name", "checkpoint", "driver", "blend", "engine", "y"]].to_dict("records")
     OUT.mkdir(exist_ok=True)
-    df.to_csv(OUT / "backtest_predictions.csv", index=False)
+    all_rows.to_csv(OUT / "backtest_predictions.csv", index=False)
     (OUT / "backtest_summary.json").write_text(json.dumps(out, indent=2))
     web = OUT.parent / "web" / "public"
     if web.exists():
@@ -148,9 +211,9 @@ def main():
     a = ap.parse_args()
     s = run(a.years, a.n)
     print(f"\n{s['n_races']} races")
-    print(f"{'checkpoint':>10} {'event':>7} | {'engine':>8} {'history':>8} {'order':>8}   (Brier, lower is better)")
+    print(f"{'checkpoint':>10} {'event':>7} | {'blend':>8} {'engine':>8} {'history':>8} {'order':>8}   (Brier, lower is better)")
     for r in s["by_checkpoint"]:
-        print(f"{r['checkpoint']:>10.2f} {r['event']:>7} | {r['engine_brier']:8.4f} {r['history_brier']:8.4f} {r['order_brier']:8.4f}")
+        print(f"{r['checkpoint']:>10.2f} {r['event']:>7} | {r['blend_brier']:8.4f} {r['engine_brier']:8.4f} {r['history_brier']:8.4f} {r['order_brier']:8.4f}")
 
 
 if __name__ == "__main__":

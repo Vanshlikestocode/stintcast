@@ -25,8 +25,8 @@ export function CalibrationChart({ engine, history }: { engine: Bin[]; history: 
     yAxis: { type: "value", min: 0, max: 1, name: "how often it happened", nameLocation: "middle", nameGap: 40, axisLabel: { formatter: (v: number) => `${v * 100}%`, color: "#5f686e" }, splitLine: { lineStyle: { color: "#c9cec6" } } },
     series: [
       { name: "Perfect calibration", type: "line", data: [[0, 0], [1, 1]], symbol: "none", lineStyle: { color: "#7c857f", type: [4, 4], width: 1 }, silent: true },
-      { name: "Stintcast engine", type: "line", data: pts(engine), symbol: "circle", symbolSize: 8, lineStyle: { color: "#15191c", width: 2 }, itemStyle: { color: "#15191c" } },
-      { name: "History baseline", type: "line", data: pts(history), symbol: "rect", symbolSize: 7, lineStyle: { color: "#a87e00", width: 1.5 }, itemStyle: { color: "#a87e00" } },
+      { name: "Stintcast", type: "line", data: pts(engine), symbol: "circle", symbolSize: 8, lineStyle: { color: "#15191c", width: 2 }, itemStyle: { color: "#15191c" } },
+      { name: "History baseline", type: "line", data: pts(history), symbol: "rect", symbolSize: 7, lineStyle: { color: "#4a5359", width: 1.5, type: [6, 3] }, itemStyle: { color: "#4a5359" } },
     ],
   };
   return (

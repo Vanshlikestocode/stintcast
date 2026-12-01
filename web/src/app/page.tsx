@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { loadPublicJson as load } from "@/lib/data";
 import { HeroReplay } from "@/components/HeroReplay";
+import { UpcomingHeader, UpcomingTable, type Upcoming } from "@/components/Upcoming";
 
-type Row = { checkpoint: number; event: string; engine_brier: number; history_brier: number; order_brier: number; engine_logloss: number; history_logloss: number };
+type Row = { checkpoint: number; event: string; blend_brier?: number; engine_brier: number; history_brier: number; order_brier: number; engine_logloss: number; history_logloss: number };
 type Scorecard = { n_races: number; by_checkpoint: Row[]; generated: string };
 
 const HERO_RACE = "2026-01";
 
 export default async function Home() {
   const score = await load<Scorecard>("scorecard.json");
+  const next = await load<Upcoming>("upcoming.json");
   const index = (await load<Record<string, { name: string }>>("replays/index.json")) ?? {};
   const latest = Object.keys(index).sort().reverse();
   const mid = score?.by_checkpoint.filter((r) => r.checkpoint === 0.5) ?? [];
@@ -20,6 +22,7 @@ export default async function Home() {
       <nav className="flex items-center gap-6 border-b border-ink py-4 text-sm" aria-label="Main">
         <Link href="/" className="w-wide text-base font-bold tracking-tight">Stintcast</Link>
         <Link href={`/race/${latest[0] ?? HERO_RACE}`} className="ml-auto hover:underline">Explorer</Link>
+        {next && <Link href="/next" className="hover:underline">Next race</Link>}
         <Link href="/scorecard" className="hover:underline">Scorecard</Link>
         <a href="#how" className="hover:underline">How it works</a>
       </nav>
@@ -45,6 +48,19 @@ export default async function Home() {
         <HeroReplay raceKey={HERO_RACE} />
       </section>
 
+      {next && (
+        <section className="border-t border-ink py-12" aria-labelledby="next-title">
+          <h2 id="next-title" className="w-wide text-2xl font-bold tracking-tight">Next race: {next.race.name}</h2>
+          <div className="mt-2 max-w-3xl">
+            <UpcomingHeader data={next} />
+          </div>
+          <div className="mt-6">
+            <UpcomingTable data={next} limit={6} />
+          </div>
+          <Link href="/next" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">All drivers and how the forecast is made</Link>
+        </section>
+      )}
+
       <section className="border-t border-ink py-12" aria-labelledby="proof">
         <h2 id="proof" className="w-wide text-2xl font-bold tracking-tight">Forecasts you can check</h2>
         <p className="mt-2 max-w-3xl text-graphite">
@@ -59,12 +75,12 @@ export default async function Home() {
             </div>
             <div className="bg-sheet p-5">
               <dt className="text-sm text-pencil">Winner forecast error at half distance (Brier, lower is better)</dt>
-              <dd className="w-wide mt-1 text-4xl font-bold">{win.engine_brier.toFixed(3)}</dd>
+              <dd className="w-wide mt-1 text-4xl font-bold">{(win.blend_brier ?? win.engine_brier).toFixed(3)}</dd>
               <dd className="mt-1 text-sm text-graphite">vs {win.history_brier.toFixed(3)} for &ldquo;what usually happens from this position&rdquo;</dd>
             </div>
             <div className="bg-sheet p-5">
               <dt className="text-sm text-pencil">Podium forecast error at half distance</dt>
-              <dd className="w-wide mt-1 text-4xl font-bold">{podium.engine_brier.toFixed(3)}</dd>
+              <dd className="w-wide mt-1 text-4xl font-bold">{(podium.blend_brier ?? podium.engine_brier).toFixed(3)}</dd>
               <dd className="mt-1 text-sm text-graphite">vs {podium.history_brier.toFixed(3)} for the same baseline</dd>
             </div>
           </dl>

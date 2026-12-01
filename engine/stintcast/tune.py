@@ -1,4 +1,4 @@
-"""Tune the pre-race pace prior on 2023-2024 races, then check the choice on 2025-2026 (held out).
+"""Tune how much the pre-race prior trusts recent form vs the grid on 2023-2024, check on 2025-2026 (held out).
 
 python -m stintcast.tune
 """
@@ -38,17 +38,16 @@ def main():
     train = [r for r in races if r.year <= 2024]
     test = [r for r in races if r.year >= 2025]
     results = []
-    for step, sd in itertools.product((0.06, 0.12, 0.2, 0.3), (0.6, 0.4, 0.25)):
-        fit.GRID_STEP, fit.PRIOR_SD = step, sd
+    for f_sd, g_sd in itertools.product((0.2, 0.35, 0.6), (0.2, 0.3, 0.45)):
+        fit.FORM_SD, fit.GRID_SD = f_sd, g_sd
         s = score(train, fx)
-        results.append((s, step, sd))
-        print(f"grid_step={step:.2f} prior_sd={sd:.2f}  train Brier {s:.5f}", flush=True)
+        results.append((s, f_sd, g_sd))
+        print(f"form_sd={f_sd:.2f} grid_sd={g_sd:.2f}  train Brier {s:.5f}", flush=True)
     best = min(results)
-    fit.GRID_STEP, fit.PRIOR_SD = best[1], best[2]
-    print(f"\nbest on 2023-24: grid_step={best[1]} prior_sd={best[2]}")
-    for label, (step, sd) in {"current": (0.06, 0.6), "tuned": (best[1], best[2])}.items():
-        fit.GRID_STEP, fit.PRIOR_SD = step, sd
-        print(f"held-out 2025-26 {label:8s}: Brier {score(test, fx):.5f}", flush=True)
+    print(f"\nbest on 2023-24: form_sd={best[1]} grid_sd={best[2]}")
+    for label, (f_sd, g_sd) in {"grid only": (99.0, 0.25), "current": (0.35, 0.30), "tuned": (best[1], best[2])}.items():
+        fit.FORM_SD, fit.GRID_SD = f_sd, g_sd
+        print(f"held-out 2025-26 {label:9s}: Brier {score(test, fx):.5f}", flush=True)
 
 
 if __name__ == "__main__":

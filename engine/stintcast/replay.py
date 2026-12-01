@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .backtest import load_facts, running_order
+from .backtest import EVENTS, OUT, WARMUP, Blend, History, load_facts, running_order
 from .data import Race, all_races, build_race
 from .explain import storylines, swings
 from .fit import Knowledge, estimate
@@ -43,7 +43,7 @@ def actual_chart(race: Race) -> dict:
     return out
 
 
-def build(race: Race, k: Knowledge, every: int = 1, n: int = 3000) -> dict:
+def build(race: Race, k: Knowledge, every: int = 1, n: int = 3000, history: History | None = None, blend: Blend | None = None) -> dict:
     res = race.results
     frames = []
     for lap in [*range(0, race.total_laps, every)]:
@@ -51,6 +51,14 @@ def build(race: Race, k: Knowledge, every: int = 1, n: int = 3000) -> dict:
         f = simulate(state, params, n=n, seed=lap + 1, track_positions=True)
         win, pod, pts = f.win(), f.top(3), f.top(10)
         order = running_order(race, lap)
+        if blend is not None and history is not None:
+            # published chances: the simulation blended with how races from these positions usually end
+            D, frac = len(state.drivers), lap / race.total_laps
+            j = [int(order.get(d, D)) for d in state.drivers]
+            hp = {e: np.array([history.prob(frac, x, e, kk / D) for x in j]) for e, kk in EVENTS.items()}
+            win, pod, pts = (blend.predict(frac, e, eng, hp[e]) for e, eng in (("win", win), ("podium", pod), ("points", pts)))
+            dead = ~state.alive
+            win, pod, pts = (np.where(dead, 0.0, x) for x in (win, pod, pts))
         contenders = [state.drivers[i] for i in np.argsort(-pod)[:6]]
         sw = swings(f, top=3)
         frames.append(
@@ -84,7 +92,7 @@ def build(race: Race, k: Knowledge, every: int = 1, n: int = 3000) -> dict:
             for r in res.itertuples()
         ],
         "actual": actual_chart(race),
-        "model": {"historyRaces": k.n_races, "futures": n},
+        "model": {"historyRaces": k.n_races, "futures": n, "blended": blend is not None},
         "frames": frames,
     }
 
@@ -97,9 +105,20 @@ def main():
     ap.add_argument("--n", type=int, default=3000)
     a = ap.parse_args()
     race = build_race(a.year, a.round)
-    hist = [f for f in load_facts(all_races()).values() if f["date"] < race.date]
+    races = all_races()
+    hist = [f for f in load_facts(races).values() if f["date"] < race.date]
+    history = History()
+    for r in sorted((r for r in races if r.date < race.date), key=lambda r: r.date):
+        history.add(r)
+    blend = None
+    csv = OUT / "backtest_predictions.csv"
+    if csv.exists():
+        rows = pd.read_csv(csv)
+        rows = rows[rows["race"] < race.key]  # keys sort chronologically: only earlier races teach the blend
+        if rows["race"].nunique() >= WARMUP:
+            blend = Blend(rows)
     t = time.time()
-    data = build(race, Knowledge.from_history(hist), every=a.every, n=a.n)
+    data = build(race, Knowledge.from_history(hist), every=a.every, n=a.n, history=history, blend=blend)
     WEB.mkdir(parents=True, exist_ok=True)
     path = WEB / f"{race.key}.json"
     path.write_text(json.dumps(data, separators=(",", ":")))

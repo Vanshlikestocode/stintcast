@@ -123,6 +123,19 @@ def _overtake_rows(race: Race) -> list[tuple[float, int]]:
     return rows
 
 
+def rel_pace(laps: pd.DataFrame) -> dict[str, tuple[float, int]]:
+    """Driver -> (median lap time vs the field on the same lap, laps used): free-air, representative laps only."""
+    usable = laps[laps["free_air"] if "free_air" in laps else laps["clean"]].dropna(subset=["lap_time"])
+    if usable.empty:
+        return {}
+    field = laps.dropna(subset=["lap_time"]).groupby("lap")["lap_time"].median()
+    usable = usable[usable["lap"].map(field) < float(field.median()) * 1.07]
+    usable = usable[usable.groupby("lap")["lap_time"].transform("size") >= 3]
+    rel = usable["lap_time"] - usable.groupby("lap")["lap_time"].transform("median")
+    g = rel.groupby(usable["driver"])
+    return {d: (float(m), int(n)) for d, m, n in zip(g.median().index, g.median(), g.size(), strict=False) if n >= 5}
+
+
 def facts(race: Race) -> dict:
     laps, res = race.laps, race.results
     # pit-lane loss: in-lap + out-lap versus the driver's clean pace, green laps only
@@ -162,6 +175,8 @@ def facts(race: Race) -> dict:
         "wet_start": bool(laps.loc[laps["lap"] <= 2, "wet"].any()),
         "rain_onset": _rain_onset(laps),
         "has_compounds": race.source == "openf1",
+        "rel_pace": rel_pace(laps),
+        "team_of": dict(zip(res["driver"], res["team"], strict=False)),
     }
 
 
@@ -217,6 +232,7 @@ class Knowledge:
     overtake_scale: float = 0.35
     rain_onset: dict[str, float] = field(default_factory=dict)  # per lap: rain arriving in a race that started dry
     rain_onset_global: float = 0.001
+    recent: list[dict] = field(default_factory=list)  # newest last: {"rel": {driver: (s, n)}, "team_of": {...}}
     n_races: int = 0
 
     @classmethod
@@ -224,6 +240,7 @@ class Knowledge:
         k = cls(n_races=len(hist))
         if not hist:
             return k
+        k.recent = [{"rel": f.get("rel_pace", {}), "team_of": f.get("team_of", {})} for f in sorted(hist, key=lambda f: f["date"])[-FORM_RACES:]]
         by_c = defaultdict(list)
         for f in hist:
             by_c[f["circuit"]].append(f)
@@ -325,6 +342,35 @@ class Knowledge:
         return k
 
 
+    def form(self, drivers: list[str], teams: list[str]) -> tuple[np.ndarray, np.ndarray]:
+        """Recent pace vs the field (s/lap, negative = faster) and its weight of evidence, per driver.
+
+        Newer races count more (half-life FORM_HALF_LIFE races). A driver with little or no data is pulled
+        toward the team's form, then toward the back of the field for an unknown team.
+        """
+        D = len(drivers)
+        mu, w = np.zeros(D), np.zeros(D)
+        team_sum, team_w = defaultdict(float), defaultdict(float)
+        for age, r in enumerate(reversed(self.recent)):
+            decay = 0.5 ** (age / FORM_HALF_LIFE)
+            for d, (x, n) in r["rel"].items():
+                t = r["team_of"].get(d)
+                if t:
+                    team_sum[t] += decay * x
+                    team_w[t] += decay
+        for i, (d, t) in enumerate(zip(drivers, teams, strict=False)):
+            s = ws = 0.0
+            for age, r in enumerate(reversed(self.recent)):
+                if d in r["rel"]:
+                    decay = 0.5 ** (age / FORM_HALF_LIFE)
+                    s += decay * r["rel"][d][0]
+                    ws += decay
+            team = team_sum[t] / team_w[t] if team_w.get(t) else 0.5  # unknown team: assume off the pace
+            mu[i] = (s + FORM_TEAM_PULL * team) / (ws + FORM_TEAM_PULL)
+            w[i] = ws
+        return mu - np.median(mu), w
+
+
 def _minus_year(date: str) -> str:
     return f"{int(date[:4]) - 1}{date[4:]}"
 
@@ -397,6 +443,11 @@ def _fit_overtake(rows: list[tuple[float, int]], scale: float | None = None) -> 
 
 
 PRIOR_SD = 0.25  # s/lap spread of true pace around the grid prior (tuned on 2023-24, validated on 2025-26: tune.py)
+FORM_RACES = 6  # races of recent form kept
+FORM_HALF_LIFE = 2.0  # races: weight halves every two races back
+FORM_TEAM_PULL = 1.0  # pseudo-races of team-mate form mixed into each driver's own
+FORM_SD = 0.20  # s/lap: this weekend vs recent form (tuned on 2023-24; held-out 2025-26 early-race Brier -3.9% vs grid only)
+GRID_SD = 0.30  # s/lap: how noisily the grid reflects true race pace
 GRID_STEP = 0.12  # s/lap per grid slot in the prior (tuned, see tune.py)
 VAR_POOL = 10  # pseudo-laps of the historical lap-time scatter mixed into each driver's own
 
@@ -453,9 +504,17 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
     # pace: Bayesian update of a grid-based prior, from free-air laps measured against the field on the
     # same lap (cancels fuel, track evolution and any lap where everyone was slowed)
     grid = res["grid"].fillna(D).to_numpy(float)
-    prior = (grid - np.median(grid)) * GRID_STEP
+    grid_prior = (grid - np.median(grid)) * GRID_STEP
+    if k.recent:
+        # recent form and the grid are two noisy views of this weekend's pace: precision-weighted
+        form_mu, form_w = k.form(drivers, list(res["team"]))
+        f_var = FORM_SD**2 + 0.25 / (form_w + 0.5)  # little recent evidence -> wider
+        prior_var = 1 / (1 / f_var + 1 / GRID_SD**2)
+        prior = prior_var * (form_mu / f_var + grid_prior / GRID_SD**2)
+    else:
+        prior, prior_var = grid_prior, np.full(D, PRIOR_SD**2)
     noise = np.full(D, max(deg["sd"], 0.5))
-    post_mu, post_sd = prior.copy(), np.full(D, PRIOR_SD)
+    post_mu, post_sd = prior.copy(), np.sqrt(prior_var)
     usable = laps[laps["free_air"] if "free_air" in laps else laps["clean"]].copy()
     if len(usable):
         field = laps.dropna(subset=["lap_time"]).groupby("lap")["lap_time"].median()
@@ -479,8 +538,8 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
                 mad_var = (1.4826 * float(np.median(np.abs(x - centre)))) ** 2
                 s2 = (len(x) * mad_var + VAR_POOL * pooled_var) / (len(x) + VAR_POOL)
                 noise[i] = np.sqrt(s2)
-                prec = 1 / PRIOR_SD**2 + len(x) / s2
-                post_mu[i] = (prior[i] / PRIOR_SD**2 + len(x) * centre / s2) / prec
+                prec = 1 / prior_var[i] + len(x) / s2
+                post_mu[i] = (prior[i] / prior_var[i] + len(x) * centre / s2) / prec
                 post_sd[i] = np.sqrt(1 / prec)
     pace = base_now + post_mu
 
@@ -504,32 +563,37 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
         track_laps_left=int(max(1, round(mean_len - elapsed))) if tcode != GREEN else 0,
         raining=bool(raining) if raining is not None else bool(lap > 0 and laps[laps["lap"] == lap]["wet"].any()),
     )
-    crash = k.crash.get(race.circuit, k.crash_global)
-    mech = np.array([k.mech_team.get(t, k.mech_global) for t in res["team"]])
-    sc_rate, vsc_rate = k.sc_rate.get(race.circuit, k.sc_global), k.vsc_rate.get(race.circuit, k.vsc_global)
-    field_crash = crash * D
-    params = Params(
-        pace=pace,
-        pace_sd=post_sd,
-        noise_sd=noise,
+    params = circuit_params(race.circuit, list(res["team"]), k, pace, post_sd, noise)
+    return state, params
+
+
+def circuit_params(circuit: str, teams: list[str], k: Knowledge, pace, pace_sd, noise) -> Params:
+    """Everything the simulator needs about this circuit and these teams, plus the given pace estimates."""
+    deg = k.deg.get(circuit, k.deg_global) or _pool_deg([], None)
+    crash = k.crash.get(circuit, k.crash_global)
+    sc_rate, vsc_rate = k.sc_rate.get(circuit, k.sc_global), k.vsc_rate.get(circuit, k.vsc_global)
+    field_crash = crash * len(teams)
+    return Params(
+        pace=np.asarray(pace, float),
+        pace_sd=np.asarray(pace_sd, float),
+        noise_sd=np.asarray(noise, float),
         deg=deg["deg"],
         compound_offset=deg["offset"],
         fuel_per_lap=deg["fuel"],
-        pit_loss=k.pit_loss.get(race.circuit, k.pit_loss_global),
+        pit_loss=k.pit_loss.get(circuit, k.pit_loss_global),
         sc_laps=k.sc_len,
         vsc_laps=k.vsc_len,
         background_sc=max(1e-4, sc_rate - field_crash * 0.55),
         background_vsc=max(1e-4, vsc_rate - field_crash * 0.3),
         crash_hazard=crash,
         lap1_crash_factor=k.lap1_factor,
-        mech_hazard=mech,
-        rain_hazard=k.rain_onset.get(race.circuit, k.rain_onset_global),
-        stint_life=k.stint_life.get(race.circuit, k.stint_life_global),
+        mech_hazard=np.array([k.mech_team.get(t, k.mech_global) for t in teams]),
+        rain_hazard=k.rain_onset.get(circuit, k.rain_onset_global),
+        stint_life=k.stint_life.get(circuit, k.stint_life_global),
         pit_logit=k.pit_logit,
-        overtake_d0=k.overtake_d0.get(race.circuit, k.overtake_global),
+        overtake_d0=k.overtake_d0.get(circuit, k.overtake_global),
         overtake_scale=k.overtake_scale,
     )
-    return state, params
 
 
 def _still_running(row: pd.Series, lap: int) -> bool:
