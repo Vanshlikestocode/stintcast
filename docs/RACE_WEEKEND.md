@@ -33,4 +33,7 @@ Grid penalties are not applied by `--grid-round`; if the official grid differs, 
    rank of the winner in our list, Brier for win/podium/points. Add it to `/next` and the README, whatever
    it shows.
 4. Rerun the backtest so the scorecard includes the race: `rm ~/Library/Caches/stintcast/facts.pkl && .venv/bin/python -m stintcast.backtest --n 2000`.
+   Then refresh the qualifying scorecard and the 2027 projections with the new form (round 1 is now next):
+   `.venv/bin/python -m stintcast.forecast quali-backtest` and
+   `.venv/bin/python -m stintcast.forecast season --calendar engine/calendars/2027.json --ahead-of-first 0`.
 5. Gate, deploy, e2e against the live site, push to GitHub (no AI co-author lines).

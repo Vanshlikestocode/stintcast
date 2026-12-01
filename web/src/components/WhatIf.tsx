@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { Icon } from "./icons";
+import AITextLoading from "./kokonutui/ai-text-loading";
 import type { Force, SimResult } from "@/lib/sim";
 import type { Job } from "@/lib/sim.worker";
 import { pct, type Frame, type Replay } from "@/lib/replay";
@@ -11,7 +13,11 @@ const N = 3000;
 type Scenario = { key: string; label: string; force: Force };
 
 /** Re-simulates the race from this lap in the browser with one event forced, against the same futures without it. */
-export function WhatIf({ replay, frame, focus }: { replay: Replay; frame: Frame; focus: number }) {
+export function WhatIf({ replay, frame, focus }: {
+  replay: { drivers: Pick<Replay["drivers"][number], "code">[]; race: Pick<Replay["race"], "totalLaps"> };
+  frame: Pick<Frame, "lap" | "sim">;
+  focus: number;
+}) {
   const worker = useRef<Worker | null>(null);
   const job = useRef(0);
   const [busy, setBusy] = useState(false);
@@ -66,22 +72,31 @@ export function WhatIf({ replay, frame, focus }: { replay: Replay; frame: Frame;
   const leaders = ready ? replay.drivers.map((_, i) => i).sort((a, b) => rows![0].result.win[b] - rows![0].result.win[a]).slice(0, 5) : [];
 
   return (
-    <section className="sheet" aria-labelledby="whatif-title">
-      <h2 id="whatif-title" className="sheet-head">What if…</h2>
+    <section className="panel" aria-labelledby="whatif-title">
+      <h2 id="whatif-title" className="panel-head">
+        <Icon name="futures" className="h-5 w-5 text-flood" /> What if…
+      </h2>
       <div className="flex flex-wrap gap-2 px-4 pt-3">
-        <button onClick={pitCalls} disabled={busy} className={clsx("rounded-[4px] border px-3 py-1.5 text-sm", asked === "pit" ? "border-ink bg-ink text-sheet" : "border-edge bg-sheet hover:border-ink")}>
-          {d.code} pits now or later
+        <button onClick={pitCalls} disabled={busy} className={clsx("inline-flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors", asked === "pit" ? "border-flood bg-flood text-ink" : "border-edge bg-surface hover:border-flood")}>
+          <Icon name="pit" className="h-4 w-4" /> {d.code} pits now or later
         </button>
-        <button onClick={() => event("sc")} disabled={busy} className={clsx("rounded-[4px] border px-3 py-1.5 text-sm", asked === "sc" ? "border-ink bg-ink text-sheet" : "border-edge bg-sheet hover:border-ink")}>
-          Safety car now
+        <button onClick={() => event("sc")} disabled={busy} className={clsx("inline-flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors", asked === "sc" ? "border-flood bg-flood text-ink" : "border-edge bg-surface hover:border-flood")}>
+          <Icon name="safetyCar" className="h-4 w-4" /> Safety car now
         </button>
-        <button onClick={() => event("rain")} disabled={busy} className={clsx("rounded-[4px] border px-3 py-1.5 text-sm", asked === "rain" ? "border-ink bg-ink text-sheet" : "border-edge bg-sheet hover:border-ink")}>
-          Rain arrives
+        <button onClick={() => event("rain")} disabled={busy} className={clsx("inline-flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors", asked === "rain" ? "border-flood bg-flood text-ink" : "border-edge bg-surface hover:border-flood")}>
+          <Icon name="rain" className="h-4 w-4" /> Rain arrives
         </button>
       </div>
       <div className="px-4 py-3 text-sm" aria-live="polite">
-        {!rows && <p className="text-pencil">Pick a question. {N.toLocaleString()} fresh simulated futures are run in your browser for each answer; both columns come from the raw simulation, so compare them with each other.</p>}
-        {busy && <p className="text-pencil">Running {N.toLocaleString()} futures per option…</p>}
+        {!rows && <p className="text-faint">Pick a question. {N.toLocaleString()} fresh simulated futures are run in your browser for each answer; both columns come from the raw simulation, so compare them with each other.</p>}
+        {busy && (
+          <AITextLoading
+            texts={[`Running ${N.toLocaleString()} futures…`, "Rolling safety cars and failures…", "Calling pit stops…", "Counting finishing orders…"]}
+            label="Simulating"
+            interval={900}
+            className="text-sm text-muted"
+          />
+        )}
         {ready && asked === "pit" && (
           <table className="timing w-full">
             <caption className="sr-only">{d.code}&apos;s chances for each pit call</caption>
@@ -111,11 +126,11 @@ export function WhatIf({ replay, frame, focus }: { replay: Replay; frame: Frame;
                 const a = rows![0].result.win[i];
                 const b = rows![1].result.win[i];
                 return (
-                  <tr key={i} className={clsx(i === focus && "bg-highlighter")}>
+                  <tr key={i} className={clsx(i === focus && "bg-flood/15")}>
                     <td className="w-cond font-semibold">{replay.drivers[i].code}</td>
                     <td>{pct(a)}</td>
                     <td>
-                      {pct(b)} <span className={clsx("text-xs", b - a > 0.005 ? "font-bold text-ink" : "text-pencil")}>{b - a >= 0 ? "+" : "−"}{Math.abs(Math.round((b - a) * 100))}</span>
+                      {pct(b)} <span className={clsx("text-xs", b - a > 0.005 ? "font-bold text-fg" : "text-faint")}>{b - a >= 0 ? "+" : "−"}{Math.abs(Math.round((b - a) * 100))}</span>
                     </td>
                   </tr>
                 );

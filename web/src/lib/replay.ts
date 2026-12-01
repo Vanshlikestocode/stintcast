@@ -51,10 +51,6 @@ export function frameAt(r: Replay, lap: number): Frame {
 
 export const pct = (x: number) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
 
-export const TYRE: Record<string, { label: string; className: string }> = {
-  S: { label: "Soft", className: "bg-soft text-sheet" },
-  M: { label: "Medium", className: "bg-medium text-ink" },
-  H: { label: "Hard", className: "bg-sheet text-ink ring-1 ring-ink ring-inset" },
-  I: { label: "Intermediate", className: "bg-inter text-sheet" },
-  W: { label: "Wet", className: "bg-wet text-sheet" },
-};
+const TEAM: Record<string, string> = { rb: "Racing Bulls", red_bull: "Red Bull", mclaren: "McLaren", aston_martin: "Aston Martin" };
+/** Display name for a team id ("red_bull" -> "Red Bull"); unknown ids are title-cased. */
+export const teamName = (id: string) => TEAM[id] ?? id.replaceAll("_", " ").replace(/\b\w/g, (m) => m.toUpperCase());

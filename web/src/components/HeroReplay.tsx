@@ -1,66 +1,73 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FanChart } from "./FanChart";
+import { Icon } from "./icons";
+import { useLapLoop } from "./landing/Motion";
+import { TimingTower, type TowerRow } from "./TimingTower";
 import { frameAt, pct, type Replay } from "@/lib/replay";
 
-const reducedQuery = "(prefers-reduced-motion: reduce)";
-
-/** A real race replaying on a loop: the product working is the hero. Static at half distance for reduced motion. */
+/** A real race replaying on a loop: the timing tower reorders, the lap chart grows and fans out. */
 export function HeroReplay({ raceKey }: { raceKey: string }) {
   const [replay, setReplay] = useState<Replay | null>(null);
   const [failed, setFailed] = useState(false);
-  const reduced = useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia(reducedQuery);
-      m.addEventListener("change", cb);
-      return () => m.removeEventListener("change", cb);
-    },
-    () => window.matchMedia(reducedQuery).matches,
-    () => true,
-  );
-  const [lap, setLap] = useState(0);
-
   useEffect(() => {
     fetch(`/replays/${raceKey}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then(setReplay)
       .catch(() => setFailed(true));
   }, [raceKey]);
-
-  useEffect(() => {
-    if (!replay || reduced) return;
-    const T = replay.race.totalLaps;
-    const id = setInterval(() => setLap((l) => (l >= T ? 0 : l + 1)), 650);
-    return () => clearInterval(id);
-  }, [replay, reduced]);
-
-  const shown = replay ? (reduced ? Math.round(replay.race.totalLaps / 2) : lap) : 0;
-  const frame = replay ? frameAt(replay, shown) : null;
+  const lap = useLapLoop(replay?.race.totalLaps ?? 0);
+  const frame = replay ? frameAt(replay, lap) : null;
+  const prev = replay ? frameAt(replay, Math.max(0, lap - 1)) : null;
   const focus = useMemo(() => (frame ? frame.win.indexOf(Math.max(...frame.win)) : 0), [frame]);
   const contenders = useMemo(
     () => (frame ? frame.podium.map((p, i) => [p, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, i]) => i) : []),
     [frame],
   );
 
-  if (failed) return <p className="sheet grid h-[380px] place-items-center text-pencil">The race replay couldn&apos;t be loaded.</p>;
-  if (!replay || !frame) return <div className="sheet h-[380px] animate-pulse" aria-hidden />;
+  if (failed) return <p className="panel grid h-[420px] place-items-center text-faint">The race replay couldn&apos;t be loaded.</p>;
+  if (!replay || !frame || !prev) return <div className="panel h-[420px] animate-pulse" aria-hidden />;
+  const rows: TowerRow[] = replay.drivers.map((d, i) => ({
+    i,
+    code: d.code,
+    team: d.team,
+    pos: frame.order[i],
+    prevPos: prev.order[i],
+    tyre: frame.tyres[i],
+    gap: frame.sim?.state.gap[i] ?? null,
+    value: frame.win[i],
+    out: frame.dnf[i] > 0.999,
+  }));
   const d = replay.drivers[focus];
   return (
-    <figure className="sheet overflow-hidden">
-      <div className="sheet-head">
-        <span>{replay.race.name} {replay.race.year}</span>
-        <span className="ml-auto font-normal text-pencil">{shown === 0 ? "Grid" : `Lap ${shown} / ${replay.race.totalLaps}`}</span>
-      </div>
-      <div className="px-1">
-        <FanChart replay={replay} frame={frame} focus={focus} contenders={contenders} height={340} reduced={reduced} />
-      </div>
-      <figcaption className="flex flex-wrap gap-x-6 gap-y-1 border-t border-rule px-4 py-2.5 text-sm" aria-live="off">
+    <figure className="panel overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]" aria-label={`${replay.race.name} ${replay.race.year} replaying, lap ${lap}`}>
+      <div className="panel-head">
+        <span className="relative flex h-2.5 w-2.5" aria-hidden>
+          <span className="absolute inset-0 rounded-full bg-flood" style={{ animation: "pulse-ring 1.6s ease-out infinite" }} />
+          <span className="relative h-2.5 w-2.5 rounded-full bg-flood" />
+        </span>
         <span>
-          Favourite <strong className="w-cond">{d.code}</strong>: {pct(frame.win[focus])} to win
+          {replay.race.name} {replay.race.year}
+        </span>
+        <span className="ml-auto inline-flex items-center gap-1.5 font-normal text-muted">
+          <Icon name="timer" className="h-4 w-4 text-flood" /> Lap {lap} / {replay.race.totalLaps}
+        </span>
+      </div>
+      <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="border-b border-line md:border-b-0 md:border-r">
+          <TimingTower rows={rows} focus={focus} metricLabel="win" max={Math.max(...frame.win, 0.01)} limit={8} />
+        </div>
+        <div className="min-w-0 px-1">
+          <FanChart replay={replay} frame={frame} focus={focus} contenders={contenders} height={330} />
+        </div>
+      </div>
+      <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line px-4 py-2.5 text-sm">
+        <span>
+          Favourite <strong className="w-cond text-flood">{d.code}</strong>: {pct(frame.win[focus])} to win
         </span>
         {frame.swings[d.id]?.[0] && (
-          <span className="text-graphite">
+          <span className="text-muted first-letter:uppercase">
             {frame.swings[d.id][0].event}: {pct(frame.swings[d.id][0].if)} if it happens
           </span>
         )}

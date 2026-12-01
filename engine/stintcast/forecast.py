@@ -7,6 +7,7 @@ safety-car, crash, failure, pit-loss, tyre and overtaking rates. After qualifyin
   python -m stintcast.forecast upcoming --entry 2026-22 --circuit yas_marina --laps 58 \
       --date 2026-12-06 --name "Abu Dhabi Grand Prix" [--grid grid.json]
   python -m stintcast.forecast backtest      # every 2024-26 race from form alone, scored
+  python -m stintcast.forecast quali-backtest  # qualifying forecasts (pole, Q3, out in Q1) scored against the grid
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from .sim import COMPOUNDS, RaceState, simulate
 
 WEB = Path(__file__).resolve().parents[2] / "web" / "public"
 GRID_GAP = 0.25  # seconds between grid slots at the start
+DRIFT = 0.15  # s of pace drift per race between the form and the forecast race: tuned on 2023-25, flat on 2026
 
 
 def base_lap(races: list[Race], circuit: str, before: str) -> float:
@@ -38,12 +40,12 @@ def base_lap(races: list[Race], circuit: str, before: str) -> float:
 
 
 def forecast(drivers: list[str], teams: list[str], circuit: str, total_laps: int, k: Knowledge, base: float,
-             n: int = 10_000, grid: list[int] | None = None, n_weekends: int = 40, seed: int = 1) -> dict:
+             n: int = 10_000, grid: list[int] | None = None, n_weekends: int = 40, seed: int = 1, ahead: int = 0) -> dict:
     """Win / podium / points chances and expected grid for a race not yet started."""
     rng = np.random.default_rng(seed)
     D = len(drivers)
     mu, w = k.form(drivers, teams)
-    f_var = fit.FORM_SD**2 + 0.25 / (w + 0.5)
+    f_var = fit.FORM_SD**2 + 0.25 / (w + 0.5) + DRIFT**2 * ahead
     if grid is not None:
         # the real grid is evidence about this weekend's pace: precision-weighted with recent form
         g = np.asarray(grid, float)
@@ -79,6 +81,67 @@ def forecast(drivers: list[str], teams: list[str], circuit: str, total_laps: int
         "form": mu,
         "position_probs": finish,
     }
+
+
+def q2_size(d: int) -> int:
+    """Cars that make it out of Q1: six drop out with a 22-car field, five with 20."""
+    return d - 6 if d >= 22 else 15
+
+
+def qualifying(drivers: list[str], teams: list[str], k: Knowledge, n: int = 20_000, seed: int = 2, ahead: int = 0) -> np.ndarray:
+    """[driver][position-1] qualifying chances: weekend pace from recent form, plus one lap's luck (as in forecast)."""
+    rng = np.random.default_rng(seed)
+    D = len(drivers)
+    mu, w = k.form(drivers, teams)
+    f_sd = np.sqrt(fit.FORM_SD**2 + 0.25 / (w + 0.5) + DRIFT**2 * ahead)
+    lap = mu + f_sd * rng.standard_normal((n, D)) + fit.GRID_SD * rng.standard_normal((n, D))
+    pos = lap.argsort(1).argsort(1)
+    return np.stack([np.bincount(pos[:, i], minlength=D) for i in range(D)]) / n
+
+
+def quali_events(probs: np.ndarray) -> dict[str, np.ndarray]:
+    D = probs.shape[0]
+    return {"pole": probs[:, 0], "q3": probs[:, :10].sum(1), "q1out": probs[:, q2_size(D):].sum(1)}
+
+
+def quali_backtest(years=(2024, 2025, 2026)) -> dict:
+    """Every race's qualifying forecast from form alone, scored against the starting grid (pit-lane starts left out)."""
+    races = sorted(all_races(), key=lambda r: r.date)
+    fx = load_facts(races)
+    rows = []
+    for race in races:
+        if race.year not in years:
+            continue
+        k = Knowledge.from_history([f for f in fx.values() if f["date"] < race.date])
+        if not k.recent:
+            continue
+        drivers, teams = list(race.results["driver"]), list(race.results["team"])
+        D = len(drivers)
+        ev = quali_events(qualifying(drivers, teams, k, n=8000))
+        prior = [r.results.set_index("driver")["grid"] for r in races if r.date < race.date][-5:]
+        grid = race.results.set_index("driver")["grid"]
+        for i, d in enumerate(drivers):
+            g = grid.get(d)
+            if pd.isna(g) or g <= 0:
+                continue
+            past = [p.get(d) for p in prior if pd.notna(p.get(d)) and p.get(d) > 0]
+            for e, hit in (("pole", lambda x: x == 1), ("q3", lambda x: x <= 10), ("q1out", lambda x, D=D: x > q2_size(D))):
+                rate = {"pole": 1 / D, "q3": 10 / D, "q1out": (D - q2_size(D)) / D}[e]
+                recent = (sum(hit(x) for x in past) + rate) / (len(past) + 1)  # last five grids, pulled to the base rate
+                rows.append({"race": race.key, "driver": d, "event": e, "y": int(hit(g)), "model": float(ev[e][i]), "recent": recent})
+    df = pd.DataFrame(rows)
+    OUT.mkdir(exist_ok=True)
+    df.to_csv(OUT / "quali_predictions.csv", index=False)
+    out = {"n_races": int(df["race"].nunique()), "by_event": [], "generated": time.strftime("%Y-%m-%d %H:%M")}
+    for e, g in df.groupby("event"):
+        r = {"event": e}
+        for m in ("model", "recent"):
+            r[f"{m}_brier"], r[f"{m}_logloss"] = score(g[m].to_numpy(), g["y"].to_numpy())
+        out["by_event"].append(r)
+    poles = df[df["event"] == "pole"]
+    out["favourite_pole"] = float(poles.loc[poles.groupby("race")["model"].idxmax(), "y"].mean())
+    (WEB / "quali-scorecard.json").write_text(json.dumps(out, allow_nan=False))
+    return out
 
 
 def recent_results_baseline(races: list[Race], before: str, drivers: list[str], last: int = 5) -> dict[str, np.ndarray]:
@@ -155,35 +218,97 @@ def upcoming(a) -> dict:
     races = sorted(all_races(), key=lambda r: r.date)
     fx = load_facts(races)
     entry = next(r for r in races if r.key == a.entry)
-    k = Knowledge.from_history([f for f in fx.values() if f["date"] < a.date])
-    drivers, teams = list(entry.results["driver"]), list(entry.results["team"])
-    codes = dict(zip(entry.results["driver"], entry.results["code"], strict=False))
     grid = None
     if a.grid_round:
-        grid = jolpica_grid(int(a.date[:4]), a.grid_round, drivers)
+        grid = jolpica_grid(int(a.date[:4]), a.grid_round, list(entry.results["driver"]))
     elif a.grid:
         g = json.loads(Path(a.grid).read_text())  # {"driver_id": position}
-        grid = [int(g[d]) for d in drivers]
-    res = forecast(drivers, teams, a.circuit, a.laps, k, base_lap(races, a.circuit, a.date), n=a.n, grid=grid)
+        grid = [int(g[d]) for d in entry.results["driver"]]
+    data = build(races, fx, entry, a.circuit, a.laps, a.date, a.name, a.n, grid=grid)
+    (WEB / "upcoming.json").write_text(json.dumps(data, indent=1, allow_nan=False))
+    return data
+
+
+def build(races: list[Race], fx: dict, entry: Race, circuit: str, laps: int, date: str, name: str, n: int,
+          grid: list[int] | None = None, ahead: int = 0) -> dict:
+    """Qualifying and race forecast for one race, from everything known before `date`."""
+    k = Knowledge.from_history([f for f in fx.values() if f["date"] < date])
+    drivers, teams = list(entry.results["driver"]), list(entry.results["team"])
+    codes = dict(zip(entry.results["driver"], entry.results["code"], strict=False))
+    a = argparse.Namespace(circuit=circuit, laps=laps, date=date, name=name, n=n)
+    res = forecast(drivers, teams, a.circuit, a.laps, k, base_lap(races, a.circuit, a.date), n=a.n, grid=grid, ahead=ahead)
     order = np.argsort(-res["win"])
+    q = qualifying(drivers, teams, k, n=a.n, ahead=ahead)
+    qe = quali_events(q)
+    _, form_w = k.form(drivers, teams)
+    form_sd = np.sqrt(fit.FORM_SD**2 + 0.25 / (form_w + 0.5) + DRIFT**2 * ahead)  # as in qualifying(): lets the browser rerun it
+    c, D, T = a.circuit, len(drivers), a.laps
+    crash = k.crash.get(c, k.crash_global)
+    mech = np.array([k.mech_team.get(t, k.mech_global) for t in teams])
+    circuit = {  # what this circuit's history says, per race (learned from earlier races only)
+        "safetyCars": round(float(k.sc_rate.get(c, k.sc_global) * T), 2),
+        "vscs": round(float(k.vsc_rate.get(c, k.vsc_global) * T), 2),
+        "pitLoss": round(float(k.pit_loss.get(c, k.pit_loss_global)), 1),
+        "crashChance": round(float(1 - (1 - crash) ** (D * T)), 3),
+        "failuresExpected": round(float(mech.sum() * T), 2),
+        "rainChance": round(float(1 - (1 - k.rain_onset.get(c, k.rain_onset_global)) ** T), 3),
+        "passDelta": round(float(k.overtake_d0.get(c, k.overtake_global)), 2),
+        "racesHere": sum(1 for f in fx.values() if f["circuit"] == c and f["date"] < a.date),
+    }
     data = {
+        "circuit": circuit,
         "race": {"name": a.name, "date": a.date, "circuit": a.circuit, "laps": a.laps},
         "stage": "after qualifying" if grid else "before qualifying",
         "generated": time.strftime("%Y-%m-%d %H:%M"),
         "historyRaces": k.n_races,
         "futures": a.n,
+        "q2Size": q2_size(D),
+        "qualiLuck": fit.GRID_SD,
         "drivers": [
             {
                 "id": drivers[i], "code": codes[drivers[i]], "team": teams[i],
                 "win": round(float(res["win"][i]), 4), "podium": round(float(res["podium"][i]), 4), "points": round(float(res["points"][i]), 4),
                 "expectedGrid": round(float(res["expected_grid"][i]), 1), "form": round(float(res["form"][i]), 3),
                 "grid": grid[i] if grid else None,
+                "quali": {
+                    "pole": round(float(qe["pole"][i]), 4), "q3": round(float(qe["q3"][i]), 4), "q1out": round(float(qe["q1out"][i]), 4),
+                    "expected": round(float((q[i] * np.arange(1, D + 1)).sum()), 1),
+                    "probs": [round(float(x), 4) for x in q[i]],
+                    "formSd": round(float(form_sd[i]), 4),
+                },
             }
             for i in order
         ],
     }
-    (WEB / "upcoming.json").write_text(json.dumps(data, indent=1, allow_nan=False))
+    data["racesAhead"] = ahead
     return data
+
+
+def season(a) -> dict:
+    """Forecast every round of a future season with today's form and line-up, wider the further ahead it is."""
+    cal = json.loads(Path(a.calendar).read_text())
+    races = sorted(all_races(), key=lambda r: r.date)
+    fx = load_facts(races)
+    entry = races[-1]  # latest line-up
+    now = races[-1].date
+    first = int(a.ahead_of_first)  # races still to run before round 1 (e.g. this season's finale)
+    out = WEB / "season" / str(cal["year"])
+    out.mkdir(parents=True, exist_ok=True)
+    index = []
+    for r in cal["rounds"]:
+        there = [x for x in races if x.circuit == r["circuit"]]
+        laps = r.get("laps") or max(there, key=lambda x: x.date).total_laps
+        data = build(races, fx, entry, r["circuit"], laps, f"{now}T99", r["name"], a.n, ahead=first + r["round"] - 1)
+        data["race"]["date"] = r["date"]
+        data.update(stage="projected", sprint=bool(r.get("sprint")), round=r["round"], formAsOf=now, lineUpFrom=entry.name + f" {entry.year}")
+        key = f"{cal['year']}-{r['round']:02d}"
+        (out / f"{key}.json").write_text(json.dumps(data, indent=1, allow_nan=False))
+        fav = data["drivers"][0]
+        index.append({"key": key, "round": r["round"], "name": r["name"], "date": r["date"], "circuit": r["circuit"], "sprint": bool(r.get("sprint")),
+                      "racesHere": data["circuit"]["racesHere"], "favourite": fav["code"], "favouriteWin": fav["win"]})
+        print(f"{key} {r['name']:28s} {laps} laps  {fav['code']} {fav['win']:.1%}", flush=True)
+    (out / "index.json").write_text(json.dumps({"year": cal["year"], "formAsOf": now, "lineUpFrom": f"{entry.name} {entry.year}", "rounds": index}, indent=1))
+    return {"rounds": len(index)}
 
 
 def main():
@@ -200,7 +325,21 @@ def main():
     u.add_argument("--n", type=int, default=20_000)
     b = sub.add_parser("backtest")
     b.add_argument("--n", type=int, default=4000)
+    sub.add_parser("quali-backtest")
+    se = sub.add_parser("season")
+    se.add_argument("--calendar", required=True, help="JSON: {year, rounds: [{round, name, circuit, date, sprint, laps?}]}")
+    se.add_argument("--ahead-of-first", type=int, default=0, help="races still to run before round 1")
+    se.add_argument("--n", type=int, default=8000)
     a = ap.parse_args()
+    if a.cmd == "season":
+        season(a)
+        return
+    if a.cmd == "quali-backtest":
+        s = quali_backtest()
+        print(f"{s['n_races']} races; qualifying favourite took pole {s['favourite_pole']:.0%}")
+        for r in s["by_event"]:
+            print(f"  {r['event']:6s} Brier  model {r['model_brier']:.4f}  last-five-grids {r['recent_brier']:.4f}")
+        return
     if a.cmd == "upcoming":
         d = upcoming(a)
         print(f"{d['race']['name']} ({d['stage']}), learned from {d['historyRaces']} races")

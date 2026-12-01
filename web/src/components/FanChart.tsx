@@ -10,7 +10,7 @@ import type { Frame, Replay } from "@/lib/replay";
 
 echarts.use([LineChart, GridComponent, MarkAreaComponent, MarkLineComponent, TooltipComponent, SVGRenderer]);
 
-const C = { ink: "#15191c", graphite: "#4a5359", pencil: "#5f686e", rule: "#c9cec6", edge: "#7c857f", hi: "#f2e35e", hiEdge: "#b9a92a" };
+const C = { fg: "#f0d9b5", muted: "#b9afc9", faint: "#8f86a6", line: "#2e2b47", edge: "#6e6894", flood: "#f4a62a" };
 
 /**
  * The signature view: a lap chart (position by lap, P1 at the top) whose future opens into
@@ -43,7 +43,7 @@ export function FanChart({ replay, frame, focus, contenders, height = 460, reduc
         data,
         z: isFocus ? 6 : isContender ? 4 : 2,
         symbol: "none",
-        lineStyle: { width: isFocus ? 2.6 : isContender ? 1.4 : 0.8, color: isFocus ? C.ink : isContender ? C.graphite : C.edge, opacity: isFocus || isContender ? 1 : 0.55 },
+        lineStyle: { width: isFocus ? 2.8 : isContender ? 1.5 : 0.9, color: isFocus ? C.fg : isContender ? C.muted : C.edge, opacity: isFocus || isContender ? 1 : 0.5 },
         emphasis: { disabled: true },
         silent: !isFocus && !isContender,
         animation: false,
@@ -64,21 +64,21 @@ export function FanChart({ replay, frame, focus, contenders, height = 460, reduc
           stack,
           symbol: "none",
           lineStyle: { opacity: 0 },
-          areaStyle: { color: C.hi, opacity },
+          areaStyle: { color: C.flood, opacity },
           silent: true,
           z: 3,
           animation: !reduced,
           animationDuration: 500,
         });
       };
-      band(0, 4, "outer", 0.45);
-      band(1, 3, "inner", 0.85);
+      band(0, 4, "outer", 0.16);
+      band(1, 3, "inner", 0.34);
       series.push({
         name: `${replay.drivers[focus].code} median`,
         type: "line",
         data: fut(2),
         symbol: "none",
-        lineStyle: { width: 1.6, color: C.ink, type: [4, 4] },
+        lineStyle: { width: 1.8, color: C.flood, type: [4, 4] },
         z: 7,
         silent: true,
         animation: !reduced,
@@ -104,9 +104,9 @@ export function FanChart({ replay, frame, focus, contenders, height = 460, reduc
       markLine: {
         silent: true,
         symbol: "none",
-        label: { show: true, formatter: `Lap ${L}`, color: C.ink, fontWeight: 600, position: "insideEndTop" },
-        lineStyle: { color: C.ink, width: 1, type: "solid" },
-        data: [{ xAxis: L }, ...pitPoints.map((p) => ({ xAxis: p, lineStyle: { color: C.pencil, type: [2, 3], width: 1 }, label: { show: true, formatter: "pit", color: C.pencil, position: "insideStartBottom" } }))],
+        label: { show: true, formatter: `Lap ${L}`, color: C.flood, fontWeight: 700, position: "insideEndTop" },
+        lineStyle: { color: C.flood, width: 1.5, type: "solid" },
+        data: [{ xAxis: L }, ...pitPoints.map((p) => ({ xAxis: p, lineStyle: { color: C.faint, type: [2, 3], width: 1 }, label: { show: true, formatter: "pit", color: C.faint, position: "insideStartBottom" } }))],
         animation: false,
       },
     });
@@ -121,11 +121,11 @@ export function FanChart({ replay, frame, focus, contenders, height = 460, reduc
         boundaryGap: false,
         axisLine: { lineStyle: { color: C.edge } },
         axisTick: { show: false },
-        axisLabel: { color: C.pencil, interval: (i: number) => i % 10 === 0, fontFamily: "inherit" },
-        splitLine: { show: true, interval: (i: number) => i % 10 === 0, lineStyle: { color: C.rule } },
+        axisLabel: { color: C.faint, interval: (i: number) => i % 10 === 0, fontFamily: "inherit" },
+        splitLine: { show: true, interval: (i: number) => i % 10 === 0, lineStyle: { color: C.line } },
         name: "lap",
         nameLocation: "end",
-        nameTextStyle: { color: C.pencil },
+        nameTextStyle: { color: C.faint },
       },
       yAxis: {
         type: "value",
@@ -134,8 +134,8 @@ export function FanChart({ replay, frame, focus, contenders, height = 460, reduc
         max: D,
         interval: 1,
         axisLine: { show: false },
-        axisLabel: { color: C.pencil, formatter: (v: number) => (v === 1 || v % 5 === 0 ? `P${v}` : ""), fontFamily: "inherit" },
-        splitLine: { lineStyle: { color: C.rule, opacity: 0.6 } },
+        axisLabel: { color: C.faint, formatter: (v: number) => (v === 1 || v % 5 === 0 ? `P${v}` : ""), fontFamily: "inherit" },
+        splitLine: { lineStyle: { color: C.line, opacity: 0.6 } },
       },
       series,
     };
@@ -161,7 +161,7 @@ function hatch(vsc: boolean): HTMLCanvasElement | undefined {
   c.width = c.height = 8;
   const g = c.getContext("2d");
   if (!g) return undefined;
-  g.strokeStyle = C.ink;
+  g.strokeStyle = C.flood;
   g.lineWidth = 1.2;
   g.beginPath();
   if (vsc) {

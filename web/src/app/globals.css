@@ -1,119 +1,153 @@
 @import "tailwindcss";
 
 /*
- * Stintcast tokens (DESIGN.md). Source: engineering paper, graphite, the sport's tyre code.
- * Compound colours only ever mean tyres. Events are drawn as patterns, never colours.
- * Contrast checked with intelligent-design-system/scripts/contrast.py.
+ * Floodlit: Yas Marina at twilight. User reference palette indigo/gold (#1A1A1F #2D2B55 #6A5ACD
+ * #A678B9 #F0D9B5 #F4A62A), deepened for a night race. Gold is floodlight: the leader and the driver
+ * you follow. Tyre colours only ever mean tyres. Events are patterns (hatch, dashes), not colours.
+ * Every pair checked with intelligent-design-system/scripts/contrast.py (see DESIGN.md).
  */
 @theme {
-  --color-paper: #eef0eb;
-  --color-sheet: #f8f9f6;
-  --color-rule: #c9cec6; /* decorative grid + hairlines only */
-  --color-edge: #7c857f; /* control borders, axes: 3.3:1 on paper */
-  --color-ink: #15191c;
-  --color-graphite: #4a5359;
-  --color-pencil: #5f686e;
-  --color-highlighter: #f2e35e;
-  --color-soft: #b81d33;
-  --color-medium: #a87e00;
-  --color-medium-text: #7a5b00;
-  --color-inter: #1e7a3c;
-  --color-wet: #1a5fb4;
+  --color-ink: #121218; /* page: night */
+  --color-surface: #1c1b2e; /* panels: deck */
+  --color-raised: #26243d;
+  --color-line: #2e2b47; /* hairlines, decorative */
+  --color-edge: #6e6894; /* control borders: 3.3:1 */
+  --color-fg: #f0d9b5; /* sand: text */
+  --color-muted: #b9afc9;
+  --color-faint: #8f86a6;
+  --color-flood: #f4a62a; /* floodlight gold */
+  --color-signal: #f4a62a;
+  --color-indigo: #2d2b55;
+  --color-soft: #ee5468;
+  --color-medium: #f2c94c;
+  --color-hard: #e9e6f2;
+  --color-inter: #3dbe6e;
+  --color-wet: #4c9bf0;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-chip: 2px;
-  --radius-input: 4px;
-  --radius-panel: 6px;
-
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
 }
 
 html {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-fg);
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  /* engineering paper: a 24px grid with a heavier rule every 5 squares */
-  background-color: var(--color-paper);
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-rule) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-rule) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background: var(--color-ink);
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-flood);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-highlighter);
+    background: var(--color-flood);
     color: var(--color-ink);
   }
 }
 
 @layer components {
-  /* Archivo's width axis carries the type system: wide titles, normal UI, condensed timing. */
+  /* Archivo's width axis carries the type: wide titles, normal UI, condensed timing. */
   .w-wide {
-    font-stretch: 118%;
+    font-stretch: 122%;
   }
   .w-cond {
-    font-stretch: 78%;
+    font-stretch: 76%;
   }
 
-  .sheet {
-    background: var(--color-sheet);
-    border: 1px solid var(--color-edge);
-    border-radius: var(--radius-panel);
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
   }
 
-  .sheet-head {
+  .panel-head {
     display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--color-rule);
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--color-line);
     font-size: 0.8125rem;
     font-weight: 600;
   }
 
-  /* Ruled timing table */
   .timing th {
     font-weight: 500;
-    color: var(--color-pencil);
+    color: var(--color-faint);
     font-size: 0.75rem;
     text-align: right;
-    padding: 0.45rem 0.6rem;
-    border-bottom: 1px solid var(--color-edge);
+    padding: 0.5rem 0.65rem;
+    border-bottom: 1px solid var(--color-line);
   }
   .timing td {
-    padding: 0.4rem 0.6rem;
+    padding: 0.45rem 0.65rem;
     text-align: right;
-    border-bottom: 1px solid var(--color-rule);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
   }
   .timing th:first-child,
   .timing td:first-child {
     text-align: left;
   }
 
-  /* Events are patterns: safety car = hatch, VSC = dashes */
+  /* events are patterns: safety car = hatch, VSC = dashes */
   .hatch-sc {
-    background-image: repeating-linear-gradient(135deg, var(--color-ink) 0 1.5px, transparent 1.5px 6px);
+    background-image: repeating-linear-gradient(135deg, var(--color-flood) 0 2px, transparent 2px 7px);
   }
   .hatch-vsc {
-    background-image: repeating-linear-gradient(90deg, var(--color-ink) 0 3px, transparent 3px 7px);
+    background-image: repeating-linear-gradient(90deg, var(--color-flood) 0 4px, transparent 4px 8px);
     background-size: 100% 2px;
     background-repeat: repeat-x;
     background-position: center;
   }
+
+  /* floodlights: soft cones of light from above, behind the hero only */
+  .floodlight {
+    background:
+      radial-gradient(55% 60% at 72% -12%, color-mix(in oklab, var(--color-flood) 15%, transparent), transparent 70%),
+      radial-gradient(45% 50% at 12% -20%, color-mix(in oklab, var(--color-indigo) 95%, transparent), transparent 75%);
+  }
+
+  /* track-surface texture: faint asphalt grain, decorative */
+  .asphalt {
+    background-image: radial-gradient(color-mix(in oklab, var(--color-fg) 5%, transparent) 0.6px, transparent 0.8px);
+    background-size: 5px 5px;
+  }
+}
+
+@keyframes flash-gain {
+  0% { background-color: color-mix(in oklab, var(--color-flood) 38%, transparent); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flash-loss {
+  0% { background-color: color-mix(in oklab, var(--color-edge) 40%, transparent); }
+  100% { background-color: transparent; }
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.3em); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.word-in {
+  display: inline-block;
+  animation: word-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

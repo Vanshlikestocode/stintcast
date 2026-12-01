@@ -1,0 +1,174 @@
+{
+ "year": 2027,
+ "source": "Official 2027 calendar, announced 16 September 2026 (as listed by RaceFans)",
+ "rounds": [
+  {
+   "round": 1,
+   "name": "Bahrain Grand Prix",
+   "circuit": "bahrain",
+   "date": "2027-03-14",
+   "sprint": true
+  },
+  {
+   "round": 2,
+   "name": "Saudi Arabian Grand Prix",
+   "circuit": "jeddah",
+   "date": "2027-03-21",
+   "sprint": false
+  },
+  {
+   "round": 3,
+   "name": "Australian Grand Prix",
+   "circuit": "albert_park",
+   "date": "2027-04-04",
+   "sprint": true
+  },
+  {
+   "round": 4,
+   "name": "Japanese Grand Prix",
+   "circuit": "suzuka",
+   "date": "2027-04-11",
+   "sprint": true
+  },
+  {
+   "round": 5,
+   "name": "Chinese Grand Prix",
+   "circuit": "shanghai",
+   "date": "2027-04-18",
+   "sprint": false
+  },
+  {
+   "round": 6,
+   "name": "Miami Grand Prix",
+   "circuit": "miami",
+   "date": "2027-05-02",
+   "sprint": false
+  },
+  {
+   "round": 7,
+   "name": "Canadian Grand Prix",
+   "circuit": "villeneuve",
+   "date": "2027-05-23",
+   "sprint": true
+  },
+  {
+   "round": 8,
+   "name": "Monaco Grand Prix",
+   "circuit": "monaco",
+   "date": "2027-06-06",
+   "sprint": true
+  },
+  {
+   "round": 9,
+   "name": "Portuguese Grand Prix",
+   "circuit": "portimao",
+   "date": "2027-06-20",
+   "sprint": false
+  },
+  {
+   "round": 10,
+   "name": "British Grand Prix",
+   "circuit": "silverstone",
+   "date": "2027-07-04",
+   "sprint": true
+  },
+  {
+   "round": 11,
+   "name": "Austrian Grand Prix",
+   "circuit": "red_bull_ring",
+   "date": "2027-07-11",
+   "sprint": false
+  },
+  {
+   "round": 12,
+   "name": "Belgian Grand Prix",
+   "circuit": "spa",
+   "date": "2027-07-25",
+   "sprint": false
+  },
+  {
+   "round": 13,
+   "name": "Hungarian Grand Prix",
+   "circuit": "hungaroring",
+   "date": "2027-08-01",
+   "sprint": false
+  },
+  {
+   "round": 14,
+   "name": "Italian Grand Prix",
+   "circuit": "monza",
+   "date": "2027-09-05",
+   "sprint": true
+  },
+  {
+   "round": 15,
+   "name": "Spanish Grand Prix",
+   "circuit": "madring",
+   "date": "2027-09-12",
+   "sprint": false
+  },
+  {
+   "round": 16,
+   "name": "Azerbaijan Grand Prix",
+   "circuit": "baku",
+   "date": "2027-09-26",
+   "sprint": false
+  },
+  {
+   "round": 17,
+   "name": "Turkish Grand Prix",
+   "circuit": "istanbul",
+   "date": "2027-10-03",
+   "sprint": false
+  },
+  {
+   "round": 18,
+   "name": "Singapore Grand Prix",
+   "circuit": "marina_bay",
+   "date": "2027-10-10",
+   "sprint": false
+  },
+  {
+   "round": 19,
+   "name": "United States Grand Prix",
+   "circuit": "americas",
+   "date": "2027-10-24",
+   "sprint": false
+  },
+  {
+   "round": 20,
+   "name": "Mexico City Grand Prix",
+   "circuit": "rodriguez",
+   "date": "2027-10-31",
+   "sprint": false
+  },
+  {
+   "round": 21,
+   "name": "Brazilian Grand Prix",
+   "circuit": "interlagos",
+   "date": "2027-11-07",
+   "sprint": true
+  },
+  {
+   "round": 22,
+   "name": "Las Vegas Grand Prix",
+   "circuit": "vegas",
+   "date": "2027-11-20",
+   "sprint": false
+  },
+  {
+   "round": 23,
+   "name": "Qatar Grand Prix",
+   "circuit": "losail",
+   "date": "2027-12-05",
+   "sprint": true
+  },
+  {
+   "round": 24,
+   "name": "Abu Dhabi Grand Prix",
+   "circuit": "yas_marina",
+   "date": "2027-12-12",
+   "sprint": true
+  }
+ ]
+}

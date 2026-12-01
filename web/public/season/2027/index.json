@@ -1,0 +1,271 @@
+{
+ "year": 2027,
+ "formAsOf": "2026-11-29",
+ "lineUpFrom": "Qatar Grand Prix 2026",
+ "rounds": [
+  {
+   "key": "2027-01",
+   "round": 1,
+   "name": "Bahrain Grand Prix",
+   "date": "2027-03-14",
+   "circuit": "bahrain",
+   "sprint": true,
+   "racesHere": 7,
+   "favourite": "ANT",
+   "favouriteWin": 0.2565
+  },
+  {
+   "key": "2027-02",
+   "round": 2,
+   "name": "Saudi Arabian Grand Prix",
+   "date": "2027-03-21",
+   "circuit": "jeddah",
+   "sprint": false,
+   "racesHere": 3,
+   "favourite": "ANT",
+   "favouriteWin": 0.2502
+  },
+  {
+   "key": "2027-03",
+   "round": 3,
+   "name": "Australian Grand Prix",
+   "date": "2027-04-04",
+   "circuit": "albert_park",
+   "sprint": true,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.2275
+  },
+  {
+   "key": "2027-04",
+   "round": 4,
+   "name": "Japanese Grand Prix",
+   "date": "2027-04-11",
+   "circuit": "suzuka",
+   "sprint": true,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.2372
+  },
+  {
+   "key": "2027-05",
+   "round": 5,
+   "name": "Chinese Grand Prix",
+   "date": "2027-04-18",
+   "circuit": "shanghai",
+   "sprint": false,
+   "racesHere": 4,
+   "favourite": "ANT",
+   "favouriteWin": 0.2274
+  },
+  {
+   "key": "2027-06",
+   "round": 6,
+   "name": "Miami Grand Prix",
+   "date": "2027-05-02",
+   "circuit": "miami",
+   "sprint": false,
+   "racesHere": 4,
+   "favourite": "ANT",
+   "favouriteWin": 0.2414
+  },
+  {
+   "key": "2027-07",
+   "round": 7,
+   "name": "Canadian Grand Prix",
+   "date": "2027-05-23",
+   "circuit": "villeneuve",
+   "sprint": true,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.2256
+  },
+  {
+   "key": "2027-08",
+   "round": 8,
+   "name": "Monaco Grand Prix",
+   "date": "2027-06-06",
+   "circuit": "monaco",
+   "sprint": true,
+   "racesHere": 6,
+   "favourite": "ANT",
+   "favouriteWin": 0.2211
+  },
+  {
+   "key": "2027-09",
+   "round": 9,
+   "name": "Portuguese Grand Prix",
+   "date": "2027-06-20",
+   "circuit": "portimao",
+   "sprint": false,
+   "racesHere": 2,
+   "favourite": "ANT",
+   "favouriteWin": 0.223
+  },
+  {
+   "key": "2027-10",
+   "round": 10,
+   "name": "British Grand Prix",
+   "date": "2027-07-04",
+   "circuit": "silverstone",
+   "sprint": true,
+   "racesHere": 8,
+   "favourite": "ANT",
+   "favouriteWin": 0.2094
+  },
+  {
+   "key": "2027-11",
+   "round": 11,
+   "name": "Austrian Grand Prix",
+   "date": "2027-07-11",
+   "circuit": "red_bull_ring",
+   "sprint": false,
+   "racesHere": 9,
+   "favourite": "ANT",
+   "favouriteWin": 0.2226
+  },
+  {
+   "key": "2027-12",
+   "round": 12,
+   "name": "Belgian Grand Prix",
+   "date": "2027-07-25",
+   "circuit": "spa",
+   "sprint": false,
+   "racesHere": 7,
+   "favourite": "ANT",
+   "favouriteWin": 0.205
+  },
+  {
+   "key": "2027-13",
+   "round": 13,
+   "name": "Hungarian Grand Prix",
+   "date": "2027-08-01",
+   "circuit": "hungaroring",
+   "sprint": false,
+   "racesHere": 7,
+   "favourite": "ANT",
+   "favouriteWin": 0.2144
+  },
+  {
+   "key": "2027-14",
+   "round": 14,
+   "name": "Italian Grand Prix",
+   "date": "2027-09-05",
+   "circuit": "monza",
+   "sprint": true,
+   "racesHere": 7,
+   "favourite": "ANT",
+   "favouriteWin": 0.2031
+  },
+  {
+   "key": "2027-15",
+   "round": 15,
+   "name": "Spanish Grand Prix",
+   "date": "2027-09-12",
+   "circuit": "madring",
+   "sprint": false,
+   "racesHere": 1,
+   "favourite": "ANT",
+   "favouriteWin": 0.1914
+  },
+  {
+   "key": "2027-16",
+   "round": 16,
+   "name": "Azerbaijan Grand Prix",
+   "date": "2027-09-26",
+   "circuit": "baku",
+   "sprint": false,
+   "racesHere": 6,
+   "favourite": "ANT",
+   "favouriteWin": 0.2008
+  },
+  {
+   "key": "2027-17",
+   "round": 17,
+   "name": "Turkish Grand Prix",
+   "date": "2027-10-03",
+   "circuit": "istanbul",
+   "sprint": false,
+   "racesHere": 1,
+   "favourite": "ANT",
+   "favouriteWin": 0.1841
+  },
+  {
+   "key": "2027-18",
+   "round": 18,
+   "name": "Singapore Grand Prix",
+   "date": "2027-10-10",
+   "circuit": "marina_bay",
+   "sprint": false,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.1889
+  },
+  {
+   "key": "2027-19",
+   "round": 19,
+   "name": "United States Grand Prix",
+   "date": "2027-10-24",
+   "circuit": "americas",
+   "sprint": false,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.1963
+  },
+  {
+   "key": "2027-20",
+   "round": 20,
+   "name": "Mexico City Grand Prix",
+   "date": "2027-10-31",
+   "circuit": "rodriguez",
+   "sprint": false,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.1918
+  },
+  {
+   "key": "2027-21",
+   "round": 21,
+   "name": "Brazilian Grand Prix",
+   "date": "2027-11-07",
+   "circuit": "interlagos",
+   "sprint": true,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.1864
+  },
+  {
+   "key": "2027-22",
+   "round": 22,
+   "name": "Las Vegas Grand Prix",
+   "date": "2027-11-20",
+   "circuit": "vegas",
+   "sprint": false,
+   "racesHere": 4,
+   "favourite": "ANT",
+   "favouriteWin": 0.1918
+  },
+  {
+   "key": "2027-23",
+   "round": 23,
+   "name": "Qatar Grand Prix",
+   "date": "2027-12-05",
+   "circuit": "losail",
+   "sprint": true,
+   "racesHere": 4,
+   "favourite": "ANT",
+   "favouriteWin": 0.1835
+  },
+  {
+   "key": "2027-24",
+   "round": 24,
+   "name": "Abu Dhabi Grand Prix",
+   "date": "2027-12-12",
+   "circuit": "yas_marina",
+   "sprint": true,
+   "racesHere": 5,
+   "favourite": "ANT",
+   "favouriteWin": 0.1963
+  }
+ ]
+}

@@ -2,7 +2,8 @@
 
 **Every way a Formula 1 race could still go: and how much to trust each number.**
 
-Live: https://stintcast.vercel.app · Next race forecast: https://stintcast.vercel.app/next · Accuracy: https://stintcast.vercel.app/scorecard
+Live: https://stintcast.vercel.app. Next race: https://stintcast.vercel.app/next. Accuracy: https://stintcast.vercel.app/scorecard.
+Your own race: https://stintcast.vercel.app/teams.
 
 On any lap, Stintcast plays the rest of the race out thousands of times: pit stops by every car,
 safety cars and virtual safety cars, crashes (which can bring out a safety car), mechanical failures,
@@ -10,8 +11,14 @@ rain, tyre wear, fuel burn and traffic. From those futures it shows each driver'
 podium or score points, the events that would swing those chances, the most common storylines, and
 what-if answers (a safety car now, rain arriving, pit now or later) computed in your browser.
 
-It also forecasts the next race before it starts: from recent form before qualifying, then with the real
-grid after it.
+It also forecasts the next race before it starts: who takes pole, who reaches Q3, who goes out in Q1, and
+who wins, from recent form before qualifying, then with the real grid after it. Change any driver's pace and
+the qualifying order is re-simulated in the browser. Every round of the 2027 calendar can be looked up the
+same way, as a projection from today's form.
+
+**Bring your race** (`/teams`): drop in a timing CSV from any series (sim-racing leagues, club and
+endurance racing) and get the same chances and what-ifs. The file is read and simulated in your browser;
+nothing is uploaded.
 
 ## Why this exists
 
@@ -44,6 +51,15 @@ Full tables, calibration curves and the biggest misses are on the scorecard page
 (wins/podiums/points in the last five races) on winner (0.0384 vs 0.0439), podium and points; with the
 real grid the winner error drops to 0.0337. The pre-qualifying favourite won 36% of those races.
 
+**Qualifying** (70 races, 2024–2026, scored against the starting grid, pit-lane starts left out): lower error
+than "the last five grids" on pole (0.0388 vs 0.0421), reaching Q3 (0.1538 vs 0.1571) and going out in Q1
+(0.1481 vs 0.1546). The favourite took pole 37% of the time. On 2024–25 alone the Q3 and Q1 margins are
+about even; the gain comes mostly from 2026.
+
+**Further ahead**: forecasting past races from form 8 or 16 races old showed each driver's pace must be
+spread 0.15 s wider per race of distance (tuned on 2023–25; held-out 2026 is flat between 0.10 and 0.15).
+The 2027 projections use that.
+
 ## How it works
 
 `engine/stintcast/` (Python, numpy/scipy/pandas):
@@ -56,12 +72,14 @@ real grid the winner error drops to 0.0337. The pre-qualifying favourite won 36%
 | `sim.py` | Vectorised Monte Carlo: 10,000 complete futures from any lap in ~2 s |
 | `explain.py` | Event swings, storylines, pit-call comparisons |
 | `backtest.py` / `tune.py` | Time-honest evaluation; hyperparameters tuned on 2023–24 and checked on held-out 2025–26 |
-| `forecast.py` | Pre-race forecasts (before / after qualifying) and their backtest |
+| `forecast.py` | Pre-race forecasts: qualifying knockout and race, before / after qualifying, a whole future season (`season`), and their backtests |
+| `sample.py` | The sample timing CSV and circuit-neutral defaults for "Bring your race" |
 | `replay.py` | Lap-by-lap forecast frames for the web app |
 
 `web/` (Next.js 16, Tailwind 4, Apache ECharts): the explorer with the fan lap chart, the scorecard and the
-next-race page. `web/src/lib/sim.ts` is a browser port of the simulator for what-if questions, checked
-against the Python engine by a parity test.
+next-race page with the qualifying board, the 2027 season, and Bring your race. `web/src/lib/sim.ts` and
+`quali.ts` are browser ports of the race and qualifying simulators, checked against the Python engine by
+parity tests; `byor.ts` estimates pace, tyre age, gaps and pit loss from an uploaded timing file.
 
 ## Run it
 
@@ -70,10 +88,12 @@ python -m venv .venv && .venv/bin/pip install numpy scipy pandas requests pytest
 PYTHONPATH=engine .venv/bin/python -m stintcast.fetch --phase all        # ~70 MB cache, hours (rate-limited)
 PYTHONPATH=engine .venv/bin/python -m stintcast.backtest --n 2000         # writes the scorecard
 PYTHONPATH=engine .venv/bin/python -m stintcast.replay 2026 22            # one race replay
+PYTHONPATH=engine .venv/bin/python -m stintcast.forecast quali-backtest   # qualifying scorecard
+PYTHONPATH=engine .venv/bin/python -m stintcast.forecast season --calendar engine/calendars/2027.json --ahead-of-first 1
 cd web && npm install && npm run dev
 ```
 
-Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/sim.test.ts`,
+Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/{sim,quali,byor}.test.ts`,
 `npm run build`, and `python tests/e2e/journey.py --web http://localhost:3101` against `next start -p 3101`.
 
 ## Data and limits
@@ -82,7 +102,9 @@ Timing data from [Jolpica](https://github.com/jolpica/jolpica-f1) and [OpenF1](h
 non-commercial analysis. Not affiliated with Formula 1, the FIA or any team. Limits: no car telemetry;
 live OpenF1 data is a paid tier, so race-day updates come from free recordings or shortly after the session;
 the history baseline is hard to beat early in a race and the pre-race forecast is still a coin toss among
-the top four or five cars.
+the top four or five cars. The 2027 projections use today's line-up and form, so winter driver moves and
+car changes are not in them. Bring your race uses Formula 1 averages for safety cars, crashes and rain until a
+series has its own history.
 
 ## Licence
 

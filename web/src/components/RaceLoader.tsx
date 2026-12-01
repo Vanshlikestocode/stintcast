@@ -18,6 +18,6 @@ export function RaceLoader({ raceKey }: { raceKey: string }) {
     };
   }, [raceKey]);
   if (error) return <p role="alert" className="mx-auto max-w-xl px-6 py-24 text-center">{error}</p>;
-  if (!replay) return <p className="mx-auto max-w-xl px-6 py-24 text-center text-pencil" aria-live="polite">Loading race…</p>;
+  if (!replay) return <p className="mx-auto max-w-xl px-6 py-24 text-center text-faint" aria-live="polite">Loading race…</p>;
   return <Explorer replay={replay} />;
 }

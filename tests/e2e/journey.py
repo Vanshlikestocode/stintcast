@@ -1,4 +1,5 @@
-"""Browser journey through the production build: landing -> explorer -> what-if -> race picker -> scorecard -> next race.
+"""Browser journey through the production build: landing -> explorer -> what-if -> race picker -> scorecard ->
+next race (qualifying board, pace slider) -> 2027 lookup -> bring your race.
 
   cd web && npm run build && npx next start -p 3101 &
   .venv/bin/python tests/e2e/journey.py --web http://localhost:3101
@@ -22,9 +23,23 @@ def step(name: str, t0: float) -> None:
     print(f"  ok  {name} ({time.time() - t0:.1f}s)", flush=True)
 
 
+# visible text past the right edge that a page-level overflow clip hides from scrollWidth (scrollers are fine)
+CLIPPED = """() => { const W = innerWidth, out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect(); if (r.width === 0 || r.right <= W + 1 || !el.childNodes.length) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    let a = el.parentElement, ok = false;
+    while (a && a !== document.body) { const o = getComputedStyle(a).overflowX;
+      if ((o === 'auto' || o === 'scroll' || o === 'hidden') && a.tagName !== 'MAIN') { ok = true; break; } a = a.parentElement; }
+    if (!ok && getComputedStyle(el).visibility !== 'hidden') out.push(el.tagName + ': ' + el.textContent.trim().slice(0, 50)); }
+  return out.slice(0, 6); }"""
+
+
 def no_overflow(page, width: int) -> None:
     sw = page.evaluate("document.documentElement.scrollWidth")
     assert sw <= width + 1, f"horizontal overflow at {width}px: scrollWidth {sw}"
+    clipped = page.evaluate(CLIPPED)
+    assert not clipped, f"content cut off at {width}px: {clipped}"
 
 
 def main() -> None:
@@ -40,26 +55,29 @@ def main() -> None:
         page.on("requestfailed", lambda r: r.failure != "net::ERR_ABORTED" and errors.append(f"request failed: {r.url} {r.failure}"))
 
         t = time.time()
-        page.goto(a.web, wait_until="networkidle")
+        page.goto(a.web, wait_until="load")
         expect(page.get_by_role("heading", name="Every way this race could still go.")).to_be_visible()
-        expect(page.get_by_role("heading", name=re.compile(r"^Next race: "))).to_be_visible()
         expect(page.locator("figure svg").first).to_be_visible(timeout=15_000)  # hero lap chart rendered
-        step("landing: claim, next-race forecast, replaying hero chart", t)
+        nxt = page.get_by_role("heading", name=re.compile(r"^Who wins the "))
+        nxt.scroll_into_view_if_needed()
+        page.get_by_role("tab", name="Pole").click()
+        expect(page.get_by_role("list", name="Chance: pole")).to_be_visible()
+        step("landing: claim, replaying hero, next-race bars switch to pole", t)
 
         t = time.time()
-        page.get_by_role("link", name="Open the explorer").click()
+        page.get_by_role("link", name="Open the live explorer").click()
         page.wait_for_url(re.compile(r"/race/\d{4}-\d{2}$"))
         expect(page.get_by_role("heading", name="Lap chart")).to_be_visible(timeout=15_000)
-        lap_label = page.locator("header").get_by_text(re.compile(r"^Lap \d+$"))
-        before = int(lap_label.inner_text().split()[1])
-        page.locator("body").press("ArrowRight")
-        expect(lap_label).to_have_text(f"Lap {before + 1}")
-        rows = page.get_by_role("table", name=re.compile("Running order")).get_by_role("button")
+        lap_label = page.get_by_text(re.compile(r"^(Lap \d+|Grid)$")).first
+        before = lap_label.inner_text()
+        page.get_by_role("button", name="Next lap").click()
+        expect(lap_label).not_to_have_text(before)
+        rows = page.get_by_role("list", name=re.compile("Running order")).get_by_role("button")
         target = rows.nth(3)
-        code = target.inner_text()
+        code = target.get_attribute("aria-label").split(",")[0]
         target.click()
         expect(page.get_by_role("heading", name=code, exact=True)).to_be_visible()
-        step(f"explorer: lap {before} -> {before + 1} by keyboard, focus switched to {code}", t)
+        step(f"explorer: {before} -> next lap, focus switched to {code}", t)
 
         t = time.time()
         page.get_by_role("button", name="Safety car now").click()
@@ -78,25 +96,60 @@ def main() -> None:
         step(f"race picker: {current} -> {other}", t)
 
         t = time.time()
-        page.goto(f"{a.web}/scorecard", wait_until="networkidle")
+        page.goto(f"{a.web}/scorecard", wait_until="load")
         expect(page.get_by_role("heading", name="How accurate is it?")).to_be_visible()
+        page.get_by_role("tab", name="Podium").click()
         expect(page.get_by_role("columnheader", name="Stintcast", exact=True)).to_be_visible()
         expect(page.get_by_role("heading", name="Biggest misses")).to_be_visible()
-        step("scorecard: blended forecast scored against baselines", t)
+        step("scorecard: stage explorer, table, misses", t)
 
         t = time.time()
-        page.goto(f"{a.web}/next", wait_until="networkidle")
-        expect(page.get_by_role("heading", name=re.compile(r"^Who wins the "))).to_be_visible()
-        n = page.get_by_role("table", name=re.compile(r"^Chances for the ")).locator("tbody tr").count()
-        assert n >= 18, f"expected a full field in the next-race table, got {n}"
-        step(f"next race: {n} drivers forecast", t)
+        page.goto(f"{a.web}/next", wait_until="load")
+        board = page.get_by_role("list", name=re.compile(r"^Qualifying forecast"))
+        n = board.get_by_role("button").count()
+        assert n >= 18, f"expected a full field on the qualifying board, got {n}"
+        bubble = board.get_by_role("button").nth(10)  # just outside the top ten
+        who = bubble.get_attribute("aria-label").split(",")[0]
+        q3 = lambda: float(re.search(r"reaches Q3 (\d+)%", board.get_by_role("button", name=re.compile(rf"^{who},")).get_attribute("aria-label")).group(1))
+        q3_before = q3()
+        bubble.click()
+        page.get_by_role("slider", name=f"What if {who} finds more pace?").fill("0.4")
+        page.wait_for_timeout(800)
+        q3_after = q3()
+        assert q3_after > q3_before + 10, f"0.4 s faster should lift {who} into Q3 more often ({q3_before} -> {q3_after})"
+        page.get_by_role("tab", name="Race").click()
+        table = page.get_by_role("table", name=re.compile(r"^Chances for the "))
+        expect(table).to_be_visible()  # after the tab's exit animation
+        rows = table.locator("tbody tr").count()
+        assert rows >= 18, f"expected a full field in the race table, got {rows}"
+        step(f"next race: {n}-car qualifying board, {who} Q3 {q3_before:.0f}% -> {q3_after:.0f}% with 0.4 s, race table", t)
+
+        t = time.time()
+        page.get_by_role("tab", name="Qualifying").click()
+        page.get_by_role("searchbox").fill("monaco")
+        page.get_by_role("link", name=re.compile(r"^8 Monaco")).click()
+        page.wait_for_url(re.compile(r"/forecast/2027-08$"))
+        expect(page.get_by_role("heading", name="Monaco Grand Prix 2027", exact=True)).to_be_visible()
+        # shortcut: with Partial Prefetching the first hit on an unknown round streams the not-found page with
+        # status 200 (repeat hits are 404); a proxy listing the rounds would fix it if search ranking ever matters
+        assert "could not be found" in page.request.get(f"{a.web}/forecast/2027-77").text(), "unknown round should show not found"
+        step("2027 lookup: search, open Monaco, unknown round not found", t)
+
+        t = time.time()
+        page.goto(f"{a.web}/teams", wait_until="load")
+        page.get_by_role("button", name="Try a real race").click()
+        tower = page.get_by_role("list", name="Running order with chance to win")
+        expect(tower).to_be_visible(timeout=15_000)
+        page.get_by_role("button", name=re.compile("pits now or later")).click()
+        expect(page.get_by_role("cell", name="Team's usual call")).to_be_visible(timeout=30_000)
+        step(f"bring your race: sample estimated and simulated in the browser, {tower.get_by_role('button').count()} cars", t)
 
         t = time.time()
         mobile = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True)
         mobile.on("console", lambda m: m.type == "error" and errors.append(m.text[:200]))
-        for path in ("/", f"/race/{current}", "/scorecard", "/next"):
-            mobile.goto(a.web + path, wait_until="networkidle")
-            mobile.wait_for_timeout(800)
+        for path in ("/", f"/race/{current}", "/scorecard", "/next", "/forecast/2027-01", "/teams"):
+            mobile.goto(a.web + path, wait_until="load")
+            mobile.wait_for_timeout(1200)
             no_overflow(mobile, 375)
         step("mobile 375px: no horizontal scroll on any page", t)
         browser.close()
