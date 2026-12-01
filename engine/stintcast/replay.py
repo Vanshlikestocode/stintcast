@@ -121,7 +121,7 @@ def main():
     data = build(race, Knowledge.from_history(hist), every=a.every, n=a.n, history=history, blend=blend)
     WEB.mkdir(parents=True, exist_ok=True)
     path = WEB / f"{race.key}.json"
-    path.write_text(json.dumps(data, separators=(",", ":")))
+    path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False))  # NaN is invalid JSON in browsers
     idx_path = WEB / "index.json"
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else {}
     idx[race.key] = {"name": race.name, "date": race.date, "laps": race.total_laps}

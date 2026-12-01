@@ -482,7 +482,7 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
     else:
         lead = cum[done >= lap].min() if (done >= lap).any() else cum.min()
         gap = np.array([cum.get(d, np.nan) - lead + max(0, lap - done.get(d, lap)) * 95.0 for d in drivers])
-        gap = np.where(alive, np.nan_to_num(gap, nan=999.0), 999.0)  # retired cars: out of the running order
+    gap = np.where(alive, np.nan_to_num(gap, nan=999.0), 999.0)  # retired / no time yet: out of the running order
 
     # tyres
     last = laps.sort_values("lap").groupby("driver").tail(1).set_index("driver")
@@ -520,13 +520,13 @@ def estimate(race: Race, lap: int, k: Knowledge, raining: bool | None = None) ->
         field = laps.dropna(subset=["lap_time"]).groupby("lap")["lap_time"].median()
         green_norm = float(field.median())
         usable = usable[usable["lap"].map(field) < green_norm * 1.07]  # whole field slowed: not a pace lap
+        usable = usable[usable.groupby("lap")["lap_time"].transform("size") >= 3]  # need a field to compare with
     base_now = float(np.nanmedian(race.laps["lap_time"]))
     if len(usable) >= 4:
         ci = usable["compound"].map(CIDX).fillna(1).astype(int).to_numpy()
         adj = usable["lap_time"].to_numpy() - deg["offset"][ci] - deg["deg"][ci] * usable["tyre_age"].fillna(5).to_numpy()
         usable = usable.assign(adj=adj)
         usable["rel"] = usable["adj"] - usable.groupby("lap")["adj"].transform("median")
-        usable = usable[usable.groupby("lap")["adj"].transform("size") >= 3]  # need a field to compare with
         recent = usable[usable["lap"] > lap - 6]
         base_now = float(np.median((recent if len(recent) >= 3 else usable)["adj"])) + deg["fuel"] * 0.5
         pooled_var = max(deg["sd"], 0.5) ** 2

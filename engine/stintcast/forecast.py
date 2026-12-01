@@ -132,6 +132,25 @@ def backtest(years=(2024, 2025, 2026), n: int = 4000) -> dict:
     return out
 
 
+def jolpica_grid(year: int, rnd: int, drivers: list[str]) -> list[int]:
+    """Qualifying order from Jolpica (published a few hours after qualifying). Grid penalties are not applied:
+    shortcut: qualifying position stands in for the grid; pass --grid with the official grid if penalties change it."""
+    import requests
+
+    r = requests.get(f"https://api.jolpi.ca/ergast/f1/{year}/{rnd}/qualifying.json?limit=100", timeout=30, headers={"User-Agent": "stintcast-research/0.1"})
+    r.raise_for_status()
+    races = r.json()["MRData"]["RaceTable"]["Races"]
+    if not races:
+        raise SystemExit(f"Jolpica has no qualifying results for {year} round {rnd} yet")
+    pos = {q["Driver"]["driverId"]: int(q["position"]) for q in races[0]["QualifyingResults"]}
+    missing = [d for d in drivers if d not in pos]
+    nxt = len(pos)
+    for d in missing:  # entered but no qualifying time: back of the grid
+        nxt += 1
+        pos[d] = nxt
+    return [pos[d] for d in drivers]
+
+
 def upcoming(a) -> dict:
     races = sorted(all_races(), key=lambda r: r.date)
     fx = load_facts(races)
@@ -140,7 +159,9 @@ def upcoming(a) -> dict:
     drivers, teams = list(entry.results["driver"]), list(entry.results["team"])
     codes = dict(zip(entry.results["driver"], entry.results["code"], strict=False))
     grid = None
-    if a.grid:
+    if a.grid_round:
+        grid = jolpica_grid(int(a.date[:4]), a.grid_round, drivers)
+    elif a.grid:
         g = json.loads(Path(a.grid).read_text())  # {"driver_id": position}
         grid = [int(g[d]) for d in drivers]
     res = forecast(drivers, teams, a.circuit, a.laps, k, base_lap(races, a.circuit, a.date), n=a.n, grid=grid)
@@ -161,7 +182,7 @@ def upcoming(a) -> dict:
             for i in order
         ],
     }
-    (WEB / "upcoming.json").write_text(json.dumps(data, indent=1))
+    (WEB / "upcoming.json").write_text(json.dumps(data, indent=1, allow_nan=False))
     return data
 
 
@@ -175,6 +196,7 @@ def main():
     u.add_argument("--date", required=True)
     u.add_argument("--name", required=True)
     u.add_argument("--grid", help="JSON file {driver_id: grid position}, after qualifying")
+    u.add_argument("--grid-round", type=int, help="take the grid from Jolpica qualifying results of this round")
     u.add_argument("--n", type=int, default=20_000)
     b = sub.add_parser("backtest")
     b.add_argument("--n", type=int, default=4000)

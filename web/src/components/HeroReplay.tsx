@@ -9,6 +9,7 @@ const reducedQuery = "(prefers-reduced-motion: reduce)";
 /** A real race replaying on a loop: the product working is the hero. Static at half distance for reduced motion. */
 export function HeroReplay({ raceKey }: { raceKey: string }) {
   const [replay, setReplay] = useState<Replay | null>(null);
+  const [failed, setFailed] = useState(false);
   const reduced = useSyncExternalStore(
     (cb) => {
       const m = window.matchMedia(reducedQuery);
@@ -21,7 +22,10 @@ export function HeroReplay({ raceKey }: { raceKey: string }) {
   const [lap, setLap] = useState(0);
 
   useEffect(() => {
-    fetch(`/replays/${raceKey}.json`).then((r) => r.json()).then(setReplay).catch(() => setReplay(null));
+    fetch(`/replays/${raceKey}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(setReplay)
+      .catch(() => setFailed(true));
   }, [raceKey]);
 
   useEffect(() => {
@@ -39,6 +43,7 @@ export function HeroReplay({ raceKey }: { raceKey: string }) {
     [frame],
   );
 
+  if (failed) return <p className="sheet grid h-[380px] place-items-center text-pencil">The race replay couldn&apos;t be loaded.</p>;
   if (!replay || !frame) return <div className="sheet h-[380px] animate-pulse" aria-hidden />;
   const d = replay.drivers[focus];
   return (

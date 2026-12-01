@@ -1,0 +1,14 @@
+form_sd=0.20 grid_sd=0.20  train Brier 0.07981
+form_sd=0.20 grid_sd=0.30  train Brier 0.07822
+form_sd=0.20 grid_sd=0.45  train Brier 0.07837
+form_sd=0.35 grid_sd=0.20  train Brier 0.08127
+form_sd=0.35 grid_sd=0.30  train Brier 0.07969
+form_sd=0.35 grid_sd=0.45  train Brier 0.07924
+form_sd=0.60 grid_sd=0.20  train Brier 0.08277
+form_sd=0.60 grid_sd=0.30  train Brier 0.08182
+form_sd=0.60 grid_sd=0.45  train Brier 0.08138
+
+best on 2023-24: form_sd=0.2 grid_sd=0.3
+held-out 2025-26 grid only: Brier 0.08247
+held-out 2025-26 current  : Brier 0.07987
+held-out 2025-26 tuned    : Brier 0.07926
