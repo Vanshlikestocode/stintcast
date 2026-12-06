@@ -117,10 +117,10 @@ function DriverPanel({ replay, frame, focus }: { replay: Replay; frame: Frame; f
         ) : (
           <ul className="divide-y divide-line">
             {swings.map((s) => (
-              <li key={s.event} className="px-4 py-3 text-sm">
+              <li key={s.event.replaceAll("_", " ")} className="px-4 py-3 text-sm">
                 <div className="flex items-center gap-2.5">
                   <Icon name={SWING_ICON(s.event)} className="h-5 w-5 text-muted" />
-                  <span className="flex-1 first-letter:uppercase">{s.event}</span>
+                  <span className="flex-1 first-letter:uppercase">{s.event.replaceAll("_", " ")}</span>
                   <span className="shrink-0 text-faint">{pct(s.p)} likely</span>
                 </div>
                 <div className="mt-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2 text-xs">

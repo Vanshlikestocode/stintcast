@@ -153,6 +153,11 @@ def openf1_laps(raw: list, num_to_driver: dict[int, str]) -> pd.DataFrame:
     return df.drop(columns=["start"])  # "end": when the car crossed the line (absolute seconds)
 
 
+def feed_broken(laps: pd.DataFrame) -> bool:
+    """The timing feed lost count of the laps: several cars with a lap no car could drive (seen at Abu Dhabi 2026)."""
+    return not laps.empty and laps.loc[(laps["lap"] > 1) & (laps["lap_time"] < 30), "driver"].nunique() >= 5
+
+
 def stints_to_compounds(raw: list | None, num_to_driver: dict[int, str]) -> pd.DataFrame:
     if _missing(raw):
         return pd.DataFrame(columns=["driver", "lap", "compound", "tyre_age"])
@@ -244,6 +249,9 @@ def build_race(year: int, rnd: int) -> Race | None:
     if of1 is not None:
         laps = openf1_laps(_load(of1 / "laps.json") or [], num_to_driver)
         source = "openf1"
+        backup = _load(base / "laps.json")
+        if feed_broken(laps) and not _missing(backup):
+            laps = jolpica_laps(backup)
     else:
         raw_laps = _load(base / "laps.json")
         laps = jolpica_laps(raw_laps) if not _missing(raw_laps) else pd.DataFrame()

@@ -483,3 +483,25 @@ round,race,date,track,position,driver,team,grid,laps,status,cautions
 22,Qatar Grand Prix,2026-11-29,losail,,Alonso,aston_martin,19,34,DNF,1
 22,Qatar Grand Prix,2026-11-29,losail,,Stroll,aston_martin,20,25,DNF,1
 22,Qatar Grand Prix,2026-11-29,losail,,Arvid Lindblad,rb,8,12,DNF,1
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,1,Max Verstappen,red_bull,4,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,2,Piastri,mclaren,5,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,3,Antonelli,mercedes,2,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,4,Norris,mclaren,7,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,5,Russell,mercedes,3,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,6,Hamilton,ferrari,6,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,7,Leclerc,ferrari,8,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,8,Hadjar,red_bull,1,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,9,Gasly,alpine,11,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,10,Bearman,haas,14,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,11,Colapinto,alpine,13,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,12,Hulkenberg,audi,12,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,13,Lawson,rb,10,58,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,14,Sainz,williams,15,57,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,15,Rafael Camara,haas,18,57,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,16,Alonso,aston_martin,19,57,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,17,Albon,williams,17,57,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,18,Stroll,aston_martin,20,57,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,19,Perez,cadillac,22,56,Finished,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,,Bortoleto,audi,16,36,DNF,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,,Bottas,cadillac,21,23,DNF,2
+23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,,Arvid Lindblad,rb,9,0,DNF,2

@@ -2,8 +2,8 @@
 
 Times: qualifying Sat 5 Dec 14:00 UTC (19:30 IST); race Sun 6 Dec 13:00 UTC (18:30 IST).
 All commands run from the project root with `PYTHONPATH=engine`. Every publish goes through the gate:
-`pytest`, `ruff`, `npm run build`, e2e on `next start -p 3101`, then `vercel deploy --prod` from `web/`,
-then e2e once against https://stintcast.vercel.app.
+`pytest`, `ruff`, `npm run build`, e2e on `next start -p 3101`, then push to main (Vercel deploys every push;
+no CLI deploys), then e2e once against https://stintcast.vercel.app.
 
 ## Already published (1 Dec)
 - Pre-qualifying forecast: `/next` (form from earlier rounds, 20,000 simulated races).

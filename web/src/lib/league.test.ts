@@ -8,7 +8,7 @@ const ok = (c: boolean, m: string) => {
   if (!c) throw new Error(m);
 };
 const demo = parseResults(readFileSync(new URL("../../public/league/demo-results.csv", import.meta.url), "utf8"));
-ok(demo.races.length === 22 && demo.drivers === 25, `22 races, 25 drivers; got ${demo.races.length}, ${demo.drivers}`);
+ok(demo.races.length === 23 && demo.drivers === 25, `23 races, 25 drivers; got ${demo.races.length}, ${demo.drivers}`);
 ok(demo.mapped.position === "position" && demo.mapped.driver === "driver" && demo.mapped.cautions === "cautions", JSON.stringify(demo.mapped));
 ok(demo.mapped.race === "round" && demo.mapped.raceName === "race", "round is the key, race is the name");
 
@@ -25,7 +25,7 @@ ok(Math.abs(sum("win") - 1) < 1e-9 && Math.abs(sum("podium") - 3) < 1e-9 && Math
 ok(fc[0].win > 2 / fc.length, "the favourite is better than an equal share");
 
 const cal = calibrate(demo.rows);
-ok(cal.races === 18, `18 races scored after a 4-race warm-up, got ${cal.races}`);
+ok(cal.races === 19, `19 races scored after a 4-race warm-up, got ${cal.races}`);
 ok(cal.brier.model.win < cal.brier.uniform.win && cal.brier.model.podium < cal.brier.uniform.podium, "beats every driver equal");
 // the simulator retires cars at the league's own rate, not at the default rate plus the league's
 const defaults: SimParams = JSON.parse(readFileSync(new URL("../../public/byor/defaults.json", import.meta.url), "utf8"));

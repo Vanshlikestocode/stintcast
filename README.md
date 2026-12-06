@@ -19,8 +19,8 @@ same way, as a projection from today's form.
 **Race night for leagues** (`/league`): import a sim-racing league's results CSV and get a 1920x1080
 transparent stream overlay (`/overlay`), a Discord card image (`/api/card`) and the next race's chances, fitted
 to that league's own drivers, retirements and cautions, with a check against its own past races. On the demo
-league (the 2026 F1 season as a league file, 18 scored races) winner error is 0.0360 against 0.0385 for past
-win rates; podium is level (0.0818 vs 0.0814). Columns are matched by name, because no league tool publishes
+league (the 2026 F1 season as a league file, 19 scored races) winner error is 0.0356 against 0.0386 for past
+win rates; podium is level (0.0808 vs 0.0804). Columns are matched by name, because no league tool publishes
 its export format. The live overlay re-reads a published timing sheet and is a simulation with the league's
 rates: in-race chances are only calibrated for the F1 replays.
 
@@ -38,30 +38,30 @@ losses, are published.
 
 ## How accurate it is
 
-Brier score (lower is better), 82 races from 2023–2026 after a 10-race warm-up, every forecaster scored on
+Brier score (lower is better), 83 races from 2023–2026 after a 10-race warm-up, every forecaster scored on
 the same races, learning from every race since 2019. "History" is a strong baseline: how often the car in that position at that stage
 historically won / reached the podium / scored.
 
 | Stage | Forecast | Stintcast | Simulation alone | History | Order holds | vs history |
 |---|---|---|---|---|---|---|
-| Grid | Winner | 0.0271 | 0.0328 | 0.0296 | 0.0404 | 9% better |
-| Grid | Podium | 0.0656 | 0.0726 | 0.0679 | 0.0999 | 3% better |
-| ¼ distance | Winner | 0.0236 | 0.0293 | 0.0282 | 0.0380 | 17% better |
-| ½ distance | Winner | 0.0149 | 0.0238 | 0.0216 | 0.0262 | 31% better |
-| ½ distance | Points | 0.0891 | 0.0985 | 0.1049 | 0.1427 | 15% better |
-| ¾ distance | Winner | 0.0089 | 0.0150 | 0.0145 | 0.0166 | 39% better |
+| Grid | Winner | 0.0274 | 0.0329 | 0.0300 | 0.0411 | 8% better |
+| Grid | Podium | 0.0658 | 0.0726 | 0.0682 | 0.1009 | 4% better |
+| ¼ distance | Winner | 0.0241 | 0.0296 | 0.0285 | 0.0387 | 15% better |
+| ½ distance | Winner | 0.0157 | 0.0242 | 0.0222 | 0.0270 | 29% better |
+| ½ distance | Points | 0.0881 | 0.0975 | 0.1041 | 0.1420 | 15% better |
+| ¾ distance | Winner | 0.0097 | 0.0156 | 0.0153 | 0.0176 | 37% better |
 
 The published chance is a logistic combination of the simulation and the history baseline, fitted only on
 earlier races. The simulation alone loses to history on the winner; combined, they beat it everywhere.
 Full tables, calibration curves and the biggest misses are on the scorecard page.
 
-**Before the race** (70 races, 2024–2026): forecasts from recent form beat a "recent results" rival
-(wins/podiums/points in the last five races) on winner (0.0383 vs 0.0439), podium and points; with the
-real grid the winner error drops to 0.0338. The pre-qualifying favourite won 40% of those races.
+**Before the race** (71 races, 2024–2026): forecasts from recent form beat a "recent results" rival
+(wins/podiums/points in the last five races) on winner (0.0383 vs 0.0436), podium and points; with the
+real grid the winner error drops to 0.0340. The pre-qualifying favourite won 39% of those races.
 
-**Qualifying** (70 races, 2024–2026, scored against the starting grid, pit-lane starts left out): lower error
-than "the last five grids" on pole (0.0388 vs 0.0421), reaching Q3 (0.1538 vs 0.1571) and going out in Q1
-(0.1481 vs 0.1546). The favourite took pole 37% of the time. On 2024–25 alone the Q3 and Q1 margins are
+**Qualifying** (71 races, 2024–2026, scored against the starting grid, pit-lane starts left out): lower error
+than "the last five grids" on pole (0.0389 vs 0.0423), reaching Q3 (0.1524 vs 0.1558) and going out in Q1
+(0.1465 vs 0.1534). The favourite took pole 37% of the time. On 2024–25 alone the Q3 and Q1 margins are
 about even; the gain comes mostly from 2026.
 
 Learning from 2019–22 as well (the Abu Dhabi forecast now learns from 174 races instead of 137) barely moved any score: every stage kept its
@@ -71,6 +71,18 @@ sharpen circuit rates (Yas Marina is now learned from 7 races instead of 4).
 **Further ahead**: forecasting past races from form 8 or 16 races old showed each driver's pace must be
 spread 0.15 s wider per race of distance (tuned on 2023–25; held-out 2026 is flat between 0.10 and 0.15).
 The 2027 projections use that.
+
+## Abu Dhabi 2026: the published forecast, scored
+
+Published on 1 December and not touched since (`web/public/forecasts/2026-23.json`; commit 047c591). It missed.
+Verstappen won, the fourth pick at 11%; the favourite, Antonelli at 28%, finished third. A rival that just counts each
+driver's last five races did better on the win (0.0427 vs 0.0259) and podium (0.0665 vs 0.0430); the forecast did better
+on points (0.0886 vs 0.1052), pole (0.0454 vs 0.0517), Q3 (0.0601 vs 0.0703) and Q1 (0.0354 vs 0.0798). It named 9 of the 10 cars in
+Q3 and all 6 out in Q1. The planned update after qualifying was not published.
+
+The live engine did worse: with a quarter of the race left it gave Verstappen less than 0.1%. That is a pattern, not
+just luck. Over the 83 scored races and four stages, drivers given under 0.2% should have won about 0.4 times and
+won 8. The engine rules drivers out too confidently, and the site no longer prints 0% for a car still racing.
 
 ## How it works
 

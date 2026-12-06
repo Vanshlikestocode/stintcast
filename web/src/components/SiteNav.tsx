@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/teams", label: "For teams" },
 ];
 
-export function SiteNav({ latest = "2026-22", current }: { latest?: string; current?: string }) {
+export function SiteNav({ latest = "2026-23", current }: { latest?: string; current?: string }) {
   return (
     <nav aria-label="Main" className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3 text-sm">
       <Link href="/" className="w-wide inline-flex min-h-11 items-center gap-2 text-base font-black tracking-tight">

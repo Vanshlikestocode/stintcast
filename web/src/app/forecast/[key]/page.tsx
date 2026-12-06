@@ -45,8 +45,9 @@ export default async function ForecastPage({ params }: { params: Promise<{ key: 
         <>
           <p>
             Round {r.round} of {season.rounds.length}. A projection, not a weekend forecast: it uses form as of {day(season.formAsOf)} and the
-            line-up from the {season.lineUpFrom}, so driver moves and car changes over the winter are not in it. The race is{" "}
-            {data.racesAhead} races away, so every driver&apos;s pace is spread wider than for the next race.
+            line-up from the {season.lineUpFrom}, so driver moves and car changes over the winter are not in it. {data.racesAhead
+              ? `It is ${data.racesAhead} race${data.racesAhead === 1 ? "" : "s"} after the next one, so every driver's pace is spread wider.`
+              : "It is the next race, but a winter away."}
           </p>
           <p className="mt-3 text-base">
             {here > 1

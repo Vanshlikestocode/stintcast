@@ -311,6 +311,54 @@ def season(a) -> dict:
     return {"rounds": len(index)}
 
 
+def score_published(a) -> dict:
+    """How a forecast did, scored from the file exactly as it was published before the race."""
+    f = json.loads(Path(a.forecast).read_text())
+    races = sorted(all_races(), key=lambda r: r.date)
+    race = next(r for r in races if r.key == a.race)
+    if f["race"]["date"] != race.date:
+        raise SystemExit(f"that forecast is for {f['race']['date']}, not {race.key} ({race.date})")
+    D = {d["id"]: d for d in f["drivers"]}
+    ids = list(race.results["driver"])
+    if set(ids) != set(D):
+        raise SystemExit(f"line-up changed: {sorted(set(ids) ^ set(D))}")
+    pos = race.results.set_index("driver")["position"]
+    quali = dict(zip(ids, jolpica_grid(race.year, race.round, ids), strict=True))
+    recent = recent_results_baseline(races, race.date, ids)
+    grids = [r.results.set_index("driver")["grid"] for r in races if r.date < race.date][-5:]
+    n, q2 = len(ids), q2_size(len(ids))
+    out = []
+    for e, k in EVENTS.items():
+        y = np.array([pd.notna(pos[d]) and pos[d] <= k for d in ids], float)
+        out.append((e, np.array([D[d][e] for d in ids]), recent[e], k / n, y))
+    for e, hit, k in (("pole", lambda x: x == 1, 1), ("q3", lambda x: x <= 10, 10), ("q1out", lambda x: x > q2, n - q2)):
+        past = {d: [g[d] for g in grids if d in g and g[d] > 0] for d in ids}  # last five grids, as in quali_backtest
+        rival = np.array([(sum(hit(x) for x in past[d]) + k / n) / (len(past[d]) + 1) for d in ids])
+        out.append((e, np.array([D[d]["quali"][e] for d in ids]), rival, k / n, np.array([hit(quali[d]) for d in ids], float)))
+    codes = {d: D[d]["code"] for d in ids}
+    rank = [d["id"] for d in f["drivers"]]  # published order: most likely winner first
+    winner, pole = min(ids, key=lambda d: pos[d] if pd.notna(pos[d]) else 99), min(ids, key=quali.get)
+    pole_rank = sorted(ids, key=lambda d: -D[d]["quali"]["pole"])
+    top10 = {d for d in ids if quali[d] <= 10}
+    # what the live engine said about the eventual winner with a quarter of the race left (run the backtest first)
+    bt = pd.read_csv(OUT / "backtest_predictions.csv")
+    late = bt[(bt["race"] == race.key) & (bt["event"] == "win") & (bt["checkpoint"] == 0.75) & (bt["driver"] == winner)]["blend"]
+    data = {
+        "late": float(late.iloc[0]) if len(late) else None,
+        "race": race.key, "name": race.name, "year": race.year, "published": f["generated"], "stage": f["stage"],
+        "favourite": {"code": codes[rank[0]], "win": D[rank[0]]["win"], "finish": int(pos[rank[0]]) if pd.notna(pos[rank[0]]) else None},
+        "winner": {"code": codes[winner], "win": D[winner]["win"], "rank": rank.index(winner) + 1},
+        "podium": [codes[d] for d in sorted(ids, key=lambda d: pos[d] if pd.notna(pos[d]) else 99)[:3]],
+        "pole": {"code": codes[pole], "chance": D[pole]["quali"]["pole"], "rank": pole_rank.index(pole) + 1},
+        "q3": {"right": len(top10 & set(sorted(ids, key=lambda d: -D[d]["quali"]["q3"])[:10])), "of": 10},
+        "q1out": {"right": len({d for d in ids if quali[d] > q2} & set(sorted(ids, key=lambda d: -D[d]["quali"]["q1out"])[: n - q2])), "of": n - q2},
+        "by_event": [{"event": e, "model_brier": float(((p - y) ** 2).mean()), "recent_brier": float(((r - y) ** 2).mean()),
+                      "equal_brier": float(((u - y) ** 2).mean())} for e, p, r, u, y in out],
+    }
+    (WEB / "forecast-result.json").write_text(json.dumps(data, indent=1, allow_nan=False))
+    return data
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -326,11 +374,17 @@ def main():
     b = sub.add_parser("backtest")
     b.add_argument("--n", type=int, default=4000)
     sub.add_parser("quali-backtest")
+    sp = sub.add_parser("score")
+    sp.add_argument("--forecast", required=True, help="the published forecast file, unchanged")
+    sp.add_argument("--race", required=True, help="race key, e.g. 2026-23")
     se = sub.add_parser("season")
     se.add_argument("--calendar", required=True, help="JSON: {year, rounds: [{round, name, circuit, date, sprint, laps?}]}")
     se.add_argument("--ahead-of-first", type=int, default=0, help="races still to run before round 1")
     se.add_argument("--n", type=int, default=8000)
     a = ap.parse_args()
+    if a.cmd == "score":
+        print(json.dumps(score_published(a), indent=1))
+        return
     if a.cmd == "season":
         season(a)
         return

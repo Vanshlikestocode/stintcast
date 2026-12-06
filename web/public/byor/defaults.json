@@ -22,8 +22,8 @@
   0.0,
   0.0
  ],
- "fuelPerLap": -0.054,
- "pitLoss": 23.25,
+ "fuelPerLap": -0.0539,
+ "pitLoss": 23.26,
  "pitLossSd": 1.0,
  "pitFactorSc": 0.55,
  "pitFactorVsc": 0.7,
@@ -35,37 +35,37 @@
   2.48
  ],
  "vscLaps": [
-  1.4,
-  0.83
+  1.39,
+  0.82
  ],
- "backgroundSc": 0.015408,
- "backgroundVsc": 0.004944,
- "crashHazard": 0.001094,
- "lap1CrashFactor": 15.911,
+ "backgroundSc": 0.01532,
+ "backgroundVsc": 0.005106,
+ "crashHazard": 0.001093,
+ "lap1CrashFactor": 15.976,
  "mechHazard": [
-  0.001346
+  0.001345
  ],
  "crashToSc": 0.55,
  "crashToVsc": 0.3,
- "rainHazard": 0.000461,
+ "rainHazard": 0.000456,
  "rainStopHazard": 0.08,
  "rainSlickPenalty": 9.0,
  "interDryPenalty": 4.0,
  "stintLife": [
-  15.0,
+  16.0,
   19.0,
   23.0,
   30.0,
   30.0
  ],
  "pitLogit": [
-  -4.3712,
-  0.9028,
-  2.0231,
-  -0.0855
+  -4.3835,
+  0.9185,
+  2.0387,
+  -0.1091
  ],
- "overtakeD0": 1.8841,
- "overtakeScale": 0.9119,
+ "overtakeD0": 1.8794,
+ "overtakeScale": 0.9105,
  "minGap": 0.35,
  "dirtyAir": 0.3
 }

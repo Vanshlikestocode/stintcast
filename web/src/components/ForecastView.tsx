@@ -94,17 +94,17 @@ export function ForecastView({ data, title, intro, current, before, after, score
   );
 }
 
-function ScoreTable({ caption, rival, rows }: { caption: string; rival: string; rows: { event: string; model: number; rival: number }[] }) {
+export function ScoreTable({ caption, rival, rows }: { caption: string; rival: string; rows: { event: string; model: number; rival: number }[] }) {
   return (
     <div className="panel overflow-x-auto">
       <table className="w-full text-sm">
-        <caption className="px-4 pt-3 text-left text-muted">{caption}</caption>
+        <caption className="px-2 pt-3 sm:px-4 text-left text-muted">{caption}</caption>
         <thead>
           <tr className="border-b border-line text-left text-muted">
-            <th scope="col" className="px-4 py-2 font-semibold">Forecast</th>
-            <th scope="col" className="px-4 py-2 text-right font-semibold">Stintcast</th>
-            <th scope="col" className="px-4 py-2 text-right font-semibold">{rival}</th>
-            <th scope="col" className="px-4 py-2 text-right font-semibold">Difference</th>
+            <th scope="col" className="px-2 sm:px-4 py-2 font-semibold">Forecast</th>
+            <th scope="col" className="px-2 sm:px-4 py-2 text-right font-semibold">Stintcast</th>
+            <th scope="col" className="px-2 sm:px-4 py-2 text-right font-semibold">{rival}</th>
+            <th scope="col" className="px-2 sm:px-4 py-2 text-right font-semibold">Difference</th>
           </tr>
         </thead>
         <tbody>
@@ -112,10 +112,10 @@ function ScoreTable({ caption, rival, rows }: { caption: string; rival: string; 
             const g = better(r.model, r.rival);
             return (
               <tr key={r.event} className="border-b border-line/60 last:border-0">
-                <td className="px-4 py-2.5">{EVENT[r.event] ?? r.event}</td>
-                <td className="w-cond px-4 text-right text-base font-bold">{r.model.toFixed(4)}</td>
-                <td className="w-cond px-4 text-right text-base text-muted">{r.rival.toFixed(4)}</td>
-                <td className={g > 0 ? "px-4 text-right font-semibold text-flood" : "px-4 text-right text-muted"}>{g > 0 ? `${g}% lower` : g < 0 ? `${-g}% higher` : "even"}</td>
+                <td className="px-2 sm:px-4 py-2.5">{EVENT[r.event] ?? r.event}</td>
+                <td className="w-cond px-2 sm:px-4 text-right text-base font-bold">{r.model.toFixed(4)}</td>
+                <td className="w-cond px-2 sm:px-4 text-right text-base text-muted">{r.rival.toFixed(4)}</td>
+                <td className={g > 0 ? "whitespace-nowrap px-2 text-right font-semibold text-flood sm:px-4" : "whitespace-nowrap px-2 text-right text-muted sm:px-4"}>{g > 0 ? `${g}% lower` : g < 0 ? `${-g}% higher` : "even"}</td>
               </tr>
             );
           })}

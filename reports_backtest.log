@@ -1,107 +1,108 @@
-2023-01 Bahrain Grand Prix           history= 82 races       2s
-2023-02 Saudi Arabian Grand Prix     history= 83 races       2s
-2023-03 Australian Grand Prix        history= 84 races       3s
-2023-04 Azerbaijan Grand Prix        history= 85 races       4s
-2023-05 Miami Grand Prix             history= 86 races       4s
-2023-06 Monaco Grand Prix            history= 87 races       5s
-2023-07 Spanish Grand Prix           history= 88 races       6s
-2023-08 Canadian Grand Prix          history= 89 races       7s
-2023-09 Austrian Grand Prix          history= 90 races       8s
-2023-10 British Grand Prix           history= 91 races       8s
-2023-11 Hungarian Grand Prix         history= 92 races       9s
-2023-12 Belgian Grand Prix           history= 93 races      10s
-2023-13 Dutch Grand Prix             history= 94 races      11s
-2023-14 Italian Grand Prix           history= 95 races      11s
-2023-15 Singapore Grand Prix         history= 96 races      12s
-2023-16 Japanese Grand Prix          history= 97 races      13s
-2023-17 Qatar Grand Prix             history= 98 races      13s
-2023-18 United States Grand Prix     history= 99 races      14s
-2023-19 Mexico City Grand Prix       history=100 races      15s
-2023-20 São Paulo Grand Prix         history=101 races      16s
-2023-21 Las Vegas Grand Prix         history=102 races      16s
-2023-22 Abu Dhabi Grand Prix         history=103 races      17s
-2024-01 Bahrain Grand Prix           history=104 races      18s
-2024-02 Saudi Arabian Grand Prix     history=105 races      18s
-2024-03 Australian Grand Prix        history=106 races      19s
-2024-04 Japanese Grand Prix          history=107 races      20s
-2024-05 Chinese Grand Prix           history=108 races      20s
-2024-06 Miami Grand Prix             history=109 races      21s
-2024-07 Emilia Romagna Grand Prix    history=110 races      22s
-2024-08 Monaco Grand Prix            history=111 races      23s
-2024-09 Canadian Grand Prix          history=112 races      24s
-2024-10 Spanish Grand Prix           history=113 races      25s
-2024-11 Austrian Grand Prix          history=114 races      25s
-2024-12 British Grand Prix           history=115 races      26s
-2024-13 Hungarian Grand Prix         history=116 races      27s
-2024-14 Belgian Grand Prix           history=117 races      27s
-2024-15 Dutch Grand Prix             history=118 races      28s
-2024-16 Italian Grand Prix           history=119 races      29s
-2024-17 Azerbaijan Grand Prix        history=120 races      30s
-2024-18 Singapore Grand Prix         history=121 races      30s
-2024-19 United States Grand Prix     history=122 races      31s
-2024-20 Mexico City Grand Prix       history=123 races      32s
-2024-21 São Paulo Grand Prix         history=124 races      33s
-2024-22 Las Vegas Grand Prix         history=125 races      34s
-2024-23 Qatar Grand Prix             history=126 races      34s
-2024-24 Abu Dhabi Grand Prix         history=127 races      35s
-2025-01 Australian Grand Prix        history=128 races      36s
-2025-02 Chinese Grand Prix           history=129 races      37s
-2025-03 Japanese Grand Prix          history=130 races      37s
-2025-04 Bahrain Grand Prix           history=131 races      38s
-2025-05 Saudi Arabian Grand Prix     history=132 races      39s
-2025-06 Miami Grand Prix             history=133 races      39s
-2025-07 Emilia Romagna Grand Prix    history=134 races      40s
-2025-08 Monaco Grand Prix            history=135 races      41s
-2025-09 Spanish Grand Prix           history=136 races      42s
-2025-10 Canadian Grand Prix          history=137 races      43s
-2025-11 Austrian Grand Prix          history=138 races      44s
-2025-12 British Grand Prix           history=139 races      44s
-2025-13 Belgian Grand Prix           history=140 races      45s
-2025-14 Hungarian Grand Prix         history=141 races      46s
-2025-15 Dutch Grand Prix             history=142 races      47s
-2025-16 Italian Grand Prix           history=143 races      48s
-2025-17 Azerbaijan Grand Prix        history=144 races      48s
-2025-18 Singapore Grand Prix         history=145 races      49s
-2025-19 United States Grand Prix     history=146 races      50s
-2025-20 Mexico City Grand Prix       history=147 races      51s
-2025-21 São Paulo Grand Prix         history=148 races      52s
-2025-22 Las Vegas Grand Prix         history=149 races      52s
-2025-23 Qatar Grand Prix             history=150 races      53s
-2025-24 Abu Dhabi Grand Prix         history=151 races      54s
-2026-01 Australian Grand Prix        history=152 races      55s
-2026-02 Chinese Grand Prix           history=153 races      55s
-2026-03 Japanese Grand Prix          history=154 races      56s
-2026-04 Miami Grand Prix             history=155 races      57s
-2026-05 Canadian Grand Prix          history=156 races      58s
-2026-06 Monaco Grand Prix            history=157 races      59s
-2026-07 Barcelona Grand Prix         history=158 races      60s
-2026-08 Austrian Grand Prix          history=159 races      61s
-2026-09 British Grand Prix           history=160 races      62s
-2026-10 Belgian Grand Prix           history=161 races      62s
-2026-11 Hungarian Grand Prix         history=162 races      63s
-2026-12 Dutch Grand Prix             history=163 races      64s
-2026-13 Italian Grand Prix           history=164 races      65s
-2026-14 Spanish Grand Prix           history=165 races      66s
-2026-15 Azerbaijan Grand Prix        history=166 races      67s
-2026-16 Bahrain Grand Prix in Malaysia history=167 races      67s
-2026-17 Singapore Grand Prix         history=168 races      68s
-2026-18 United States Grand Prix     history=169 races      69s
-2026-19 Mexico City Grand Prix       history=170 races      70s
-2026-20 Brazilian Grand Prix         history=171 races      71s
-2026-21 Las Vegas Grand Prix         history=172 races      72s
-2026-22 Qatar Grand Prix             history=173 races      73s
+2023-01 Bahrain Grand Prix           history= 82 races       5s
+2023-02 Saudi Arabian Grand Prix     history= 83 races       6s
+2023-03 Australian Grand Prix        history= 84 races       8s
+2023-04 Azerbaijan Grand Prix        history= 85 races      10s
+2023-05 Miami Grand Prix             history= 86 races      12s
+2023-06 Monaco Grand Prix            history= 87 races      14s
+2023-07 Spanish Grand Prix           history= 88 races      16s
+2023-08 Canadian Grand Prix          history= 89 races      18s
+2023-09 Austrian Grand Prix          history= 90 races      20s
+2023-10 British Grand Prix           history= 91 races      22s
+2023-11 Hungarian Grand Prix         history= 92 races      24s
+2023-12 Belgian Grand Prix           history= 93 races      25s
+2023-13 Dutch Grand Prix             history= 94 races      28s
+2023-14 Italian Grand Prix           history= 95 races      29s
+2023-15 Singapore Grand Prix         history= 96 races      31s
+2023-16 Japanese Grand Prix          history= 97 races      33s
+2023-17 Qatar Grand Prix             history= 98 races      35s
+2023-18 United States Grand Prix     history= 99 races      37s
+2023-19 Mexico City Grand Prix       history=100 races      39s
+2023-20 São Paulo Grand Prix         history=101 races      41s
+2023-21 Las Vegas Grand Prix         history=102 races      43s
+2023-22 Abu Dhabi Grand Prix         history=103 races      45s
+2024-01 Bahrain Grand Prix           history=104 races      46s
+2024-02 Saudi Arabian Grand Prix     history=105 races      48s
+2024-03 Australian Grand Prix        history=106 races      50s
+2024-04 Japanese Grand Prix          history=107 races      52s
+2024-05 Chinese Grand Prix           history=108 races      54s
+2024-06 Miami Grand Prix             history=109 races      55s
+2024-07 Emilia Romagna Grand Prix    history=110 races      57s
+2024-08 Monaco Grand Prix            history=111 races      60s
+2024-09 Canadian Grand Prix          history=112 races      61s
+2024-10 Spanish Grand Prix           history=113 races      62s
+2024-11 Austrian Grand Prix          history=114 races      63s
+2024-12 British Grand Prix           history=115 races      64s
+2024-13 Hungarian Grand Prix         history=116 races      65s
+2024-14 Belgian Grand Prix           history=117 races      65s
+2024-15 Dutch Grand Prix             history=118 races      67s
+2024-16 Italian Grand Prix           history=119 races      68s
+2024-17 Azerbaijan Grand Prix        history=120 races      70s
+2024-18 Singapore Grand Prix         history=121 races      72s
+2024-19 United States Grand Prix     history=122 races      74s
+2024-20 Mexico City Grand Prix       history=123 races      76s
+2024-21 São Paulo Grand Prix         history=124 races      79s
+2024-22 Las Vegas Grand Prix         history=125 races      80s
+2024-23 Qatar Grand Prix             history=126 races      82s
+2024-24 Abu Dhabi Grand Prix         history=127 races      84s
+2025-01 Australian Grand Prix        history=128 races      86s
+2025-02 Chinese Grand Prix           history=129 races      88s
+2025-03 Japanese Grand Prix          history=130 races      90s
+2025-04 Bahrain Grand Prix           history=131 races      93s
+2025-05 Saudi Arabian Grand Prix     history=132 races      94s
+2025-06 Miami Grand Prix             history=133 races      97s
+2025-07 Emilia Romagna Grand Prix    history=134 races      99s
+2025-08 Monaco Grand Prix            history=135 races     101s
+2025-09 Spanish Grand Prix           history=136 races     104s
+2025-10 Canadian Grand Prix          history=137 races     106s
+2025-11 Austrian Grand Prix          history=138 races     109s
+2025-12 British Grand Prix           history=139 races     111s
+2025-13 Belgian Grand Prix           history=140 races     112s
+2025-14 Hungarian Grand Prix         history=141 races     115s
+2025-15 Dutch Grand Prix             history=142 races     117s
+2025-16 Italian Grand Prix           history=143 races     119s
+2025-17 Azerbaijan Grand Prix        history=144 races     121s
+2025-18 Singapore Grand Prix         history=145 races     124s
+2025-19 United States Grand Prix     history=146 races     126s
+2025-20 Mexico City Grand Prix       history=147 races     128s
+2025-21 São Paulo Grand Prix         history=148 races     130s
+2025-22 Las Vegas Grand Prix         history=149 races     132s
+2025-23 Qatar Grand Prix             history=150 races     134s
+2025-24 Abu Dhabi Grand Prix         history=151 races     136s
+2026-01 Australian Grand Prix        history=152 races     139s
+2026-02 Chinese Grand Prix           history=153 races     141s
+2026-03 Japanese Grand Prix          history=154 races     143s
+2026-04 Miami Grand Prix             history=155 races     145s
+2026-05 Canadian Grand Prix          history=156 races     148s
+2026-06 Monaco Grand Prix            history=157 races     151s
+2026-07 Barcelona Grand Prix         history=158 races     154s
+2026-08 Austrian Grand Prix          history=159 races     156s
+2026-09 British Grand Prix           history=160 races     158s
+2026-10 Belgian Grand Prix           history=161 races     160s
+2026-11 Hungarian Grand Prix         history=162 races     163s
+2026-12 Dutch Grand Prix             history=163 races     166s
+2026-13 Italian Grand Prix           history=164 races     168s
+2026-14 Spanish Grand Prix           history=165 races     170s
+2026-15 Azerbaijan Grand Prix        history=166 races     172s
+2026-16 Bahrain Grand Prix in Malaysia history=167 races     175s
+2026-17 Singapore Grand Prix         history=168 races     177s
+2026-18 United States Grand Prix     history=169 races     179s
+2026-19 Mexico City Grand Prix       history=170 races     182s
+2026-20 Brazilian Grand Prix         history=171 races     185s
+2026-21 Las Vegas Grand Prix         history=172 races     187s
+2026-22 Qatar Grand Prix             history=173 races     189s
+2026-23 Abu Dhabi Grand Prix         history=174 races     191s
 
-82 races
+83 races
 checkpoint   event |    blend   engine  history    order   (Brier, lower is better)
-      0.00  podium |   0.0656   0.0726   0.0679   0.0999
-      0.00  points |   0.1541   0.1544   0.1617   0.2140
-      0.00     win |   0.0271   0.0328   0.0296   0.0404
-      0.25  podium |   0.0553   0.0626   0.0629   0.0880
-      0.25  points |   0.1127   0.1251   0.1343   0.1843
-      0.25     win |   0.0236   0.0293   0.0282   0.0380
-      0.50  podium |   0.0424   0.0517   0.0473   0.0595
-      0.50  points |   0.0891   0.0985   0.1049   0.1427
-      0.50     win |   0.0149   0.0238   0.0216   0.0262
-      0.75  podium |   0.0344   0.0398   0.0375   0.0464
-      0.75  points |   0.0640   0.0688   0.0763   0.0975
-      0.75     win |   0.0089   0.0150   0.0145   0.0166
+      0.00  podium |   0.0658   0.0726   0.0682   0.1009
+      0.00  points |   0.1533   0.1537   0.1610   0.2136
+      0.00     win |   0.0274   0.0329   0.0300   0.0411
+      0.25  podium |   0.0553   0.0629   0.0629   0.0880
+      0.25  points |   0.1116   0.1240   0.1332   0.1819
+      0.25     win |   0.0241   0.0296   0.0285   0.0387
+      0.50  podium |   0.0428   0.0522   0.0474   0.0599
+      0.50  points |   0.0881   0.0975   0.1041   0.1420
+      0.50     win |   0.0157   0.0242   0.0222   0.0270
+      0.75  podium |   0.0349   0.0402   0.0379   0.0469
+      0.75  points |   0.0637   0.0685   0.0760   0.0974
+      0.75     win |   0.0097   0.0156   0.0153   0.0176

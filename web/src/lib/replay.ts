@@ -49,7 +49,7 @@ export function frameAt(r: Replay, lap: number): Frame {
   return best;
 }
 
-export const pct = (x: number) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
+export const pct = (x: number) => (x >= 0.995 ? ">99%" : x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
 
 const TEAM: Record<string, string> = { rb: "Racing Bulls", red_bull: "Red Bull", mclaren: "McLaren", aston_martin: "Aston Martin" };
 /** Display name for a team id ("red_bull" -> "Red Bull"); unknown ids are title-cased. */

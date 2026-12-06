@@ -17,7 +17,7 @@ export default async function Home() {
   const score = await load<Scorecard>("scorecard.json");
   const next = await load<Upcoming & { circuit?: Circuit }>("upcoming.json");
   const index = (await load<Record<string, { name: string }>>("replays/index.json")) ?? {};
-  const latest = Object.keys(index).sort().reverse()[0] ?? "2026-22";
+  const latest = Object.keys(index).sort().reverse()[0] ?? "2026-23";
   const gain = (c: number, e: string) => {
     const r = score?.by_checkpoint.find((x) => x.checkpoint === c && x.event === e);
     return r ? Math.round((1 - r.blend_brier / r.history_brier) * 100) : 0;
@@ -107,7 +107,7 @@ export default async function Home() {
               <Icon name="podium" draw className="h-10 w-10 text-flood" />
               <h2 id="next-title" className="w-wide mt-4 text-4xl font-black tracking-tight">Who wins the {next.race.name}?</h2>
               <p className="mt-4 text-muted">
-                Pole, Q3 and the win, forecast {next.stage} from {next.futures.toLocaleString()} simulated weekends using each driver&apos;s
+                Pole, Q3 and the win, {next.stage === "projected" ? "projected" : `forecast ${next.stage}`} from {next.futures.toLocaleString()} simulated weekends using each driver&apos;s
                 recent pace. It updates after qualifying and on every lap of the race.
               </p>
               <Link href="/next" className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-flood hover:underline">

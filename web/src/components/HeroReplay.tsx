@@ -68,7 +68,7 @@ export function HeroReplay({ raceKey }: { raceKey: string }) {
         </span>
         {frame.swings[d.id]?.[0] && (
           <span className="text-muted first-letter:uppercase">
-            {frame.swings[d.id][0].event}: {pct(frame.swings[d.id][0].if)} if it happens
+            {frame.swings[d.id][0].event.replaceAll("_", " ")}: {pct(frame.swings[d.id][0].if)} if it happens
           </span>
         )}
       </figcaption>

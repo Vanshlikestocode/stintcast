@@ -108,5 +108,10 @@
   "name": "Qatar Grand Prix",
   "date": "2026-11-29",
   "laps": 57
+ },
+ "2026-23": {
+  "name": "Abu Dhabi Grand Prix",
+  "date": "2026-12-06",
+  "laps": 58
  }
 }

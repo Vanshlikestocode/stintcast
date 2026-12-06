@@ -87,7 +87,7 @@ export function TimingTower({ rows, focus, onFocus, metricLabel, max = 1, limit 
               />
             </span>
             <span className={cn("w-cond w-12 text-right text-[15px] font-bold", isFocus ? "text-flood" : "text-fg")}>
-              <Glide value={r.value} format={pct} />
+              {r.out ? "0%" : <Glide value={r.value} format={pct} />}
             </span>
           </>
         );

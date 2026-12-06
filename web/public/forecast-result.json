@@ -1,0 +1,74 @@
+{
+ "late": 9.223748049704671e-05,
+ "race": "2026-23",
+ "name": "Abu Dhabi Grand Prix",
+ "year": 2026,
+ "published": "2026-12-01 11:23",
+ "stage": "before qualifying",
+ "favourite": {
+  "code": "ANT",
+  "win": 0.2797,
+  "finish": 3
+ },
+ "winner": {
+  "code": "VER",
+  "win": 0.1116,
+  "rank": 4
+ },
+ "podium": [
+  "VER",
+  "PIA",
+  "ANT"
+ ],
+ "pole": {
+  "code": "HAD",
+  "chance": 0.0843,
+  "rank": 6
+ },
+ "q3": {
+  "right": 9,
+  "of": 10
+ },
+ "q1out": {
+  "right": 6,
+  "of": 6
+ },
+ "by_event": [
+  {
+   "event": "win",
+   "model_brier": 0.042655803181818185,
+   "recent_brier": 0.025903285294720323,
+   "equal_brier": 0.04338842975206614
+  },
+  {
+   "event": "podium",
+   "model_brier": 0.06652649409090908,
+   "recent_brier": 0.04304692302438358,
+   "equal_brier": 0.11776859504132227
+  },
+  {
+   "event": "points",
+   "model_brier": 0.08856699818181818,
+   "recent_brier": 0.10516217166048811,
+   "equal_brier": 0.2479338842975206
+  },
+  {
+   "event": "pole",
+   "model_brier": 0.04541516545454544,
+   "recent_brier": 0.051713545579764576,
+   "equal_brier": 0.04338842975206614
+  },
+  {
+   "event": "q3",
+   "model_brier": 0.06006670409090909,
+   "recent_brier": 0.07034445696635779,
+   "equal_brier": 0.2479338842975206
+  },
+  {
+   "event": "q1out",
+   "model_brier": 0.0353793809090909,
+   "recent_brier": 0.07980632774021205,
+   "equal_brier": 0.19834710743801656
+  }
+ ]
+}
