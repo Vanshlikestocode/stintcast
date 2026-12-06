@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/next", label: "Next race" },
   { href: "/forecast/2027-01", label: "2027" },
   { href: "/scorecard", label: "Scorecard" },
+  { href: "/league", label: "Leagues" },
   { href: "/teams", label: "For teams" },
 ];
 

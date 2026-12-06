@@ -138,7 +138,7 @@ const METRICS = [
 ];
 
 /** Forecast bars that race in when scrolled into view; switching the question re-sorts them in place. */
-export function BarRace({ rows }: { rows: BarRow[] }) {
+export function BarRace({ rows, wide }: { rows: BarRow[]; wide?: boolean }) {
   const ref = useRef<HTMLOListElement>(null);
   const seen = useInView(ref, { once: true, margin: "-60px" });
   const [metric, setMetric] = useState("win");
@@ -151,8 +151,8 @@ export function BarRace({ rows }: { rows: BarRow[] }) {
       {hasQuali && <FluidTabs label="Forecast" value={metric} onChange={setMetric} tabs={METRICS.map(({ id, label }) => ({ id, label }))} className="mb-4 w-fit" />}
       <ol ref={ref} className="space-y-2.5" aria-label={`Chance: ${m.label.toLowerCase()}`}>
         {top.map((r, i) => (
-          <motion.li key={r.code} layout="position" transition={{ type: "spring", stiffness: 260, damping: 30 }} className="grid grid-cols-[3.2rem_minmax(0,1fr)_4.5rem] items-center gap-3">
-            <span className="w-cond text-lg font-black tracking-wide">{r.code}</span>
+          <motion.li key={r.code} layout="position" transition={{ type: "spring", stiffness: 260, damping: 30 }} className={cn("grid items-center gap-3", wide ? "grid-cols-[8.5rem_minmax(0,1fr)_3.5rem]" : "grid-cols-[3.2rem_minmax(0,1fr)_4.5rem]")}>
+            <span className="w-cond truncate text-lg font-black tracking-wide">{r.code}</span>
             <span className="relative h-9 overflow-hidden rounded-md bg-line/60">
               <motion.span
                 className={cn("absolute inset-y-0 left-0 flex items-center rounded-md pl-3 text-xs font-semibold", i === 0 ? "bg-flood text-ink" : "bg-muted text-ink")}
@@ -160,7 +160,7 @@ export function BarRace({ rows }: { rows: BarRow[] }) {
                 animate={{ width: seen ? `${Math.max(6, (m.get(r) / max) * 100)}%` : 0 }}
                 transition={{ duration: 0.9, delay: seen && metric === "win" ? 0.1 + i * 0.06 : 0, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span className="truncate">{teamName(r.team)}</span>
+                {m.get(r) / max > 0.15 && <span className="truncate">{teamName(r.team)}</span>}
               </motion.span>
             </span>
             <span className={cn("w-cond text-right text-xl font-black tabular-nums", i === 0 && "text-flood")}>

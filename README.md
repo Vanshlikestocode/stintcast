@@ -16,6 +16,14 @@ who wins, from recent form before qualifying, then with the real grid after it. 
 the qualifying order is re-simulated in the browser. Every round of the 2027 calendar can be looked up the
 same way, as a projection from today's form.
 
+**Race night for leagues** (`/league`): import a sim-racing league's results CSV and get a 1920x1080
+transparent stream overlay (`/overlay`), a Discord card image (`/api/card`) and the next race's chances, fitted
+to that league's own drivers, retirements and cautions, with a check against its own past races. On the demo
+league (the 2026 F1 season as a league file, 18 scored races) winner error is 0.0360 against 0.0385 for past
+win rates; podium is level (0.0818 vs 0.0814). Columns are matched by name, because no league tool publishes
+its export format. The live overlay re-reads a published timing sheet and is a simulation with the league's
+rates: in-race chances are only calibrated for the F1 replays.
+
 **Bring your race** (`/teams`): drop in a timing CSV from any series (sim-racing leagues, club and
 endurance racing) and get the same chances and what-ifs. The file is read and simulated in your browser;
 nothing is uploaded.
@@ -97,7 +105,7 @@ PYTHONPATH=engine .venv/bin/python -m stintcast.forecast season --calendar engin
 cd web && npm install && npm run dev
 ```
 
-Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/{sim,quali,byor}.test.ts`,
+Checks: `pytest`, `ruff check engine tests`, `node --experimental-strip-types web/src/lib/{sim,quali,byor,league,card}.test.ts`,
 `npm run build`, and `python tests/e2e/journey.py --web http://localhost:3101` against `next start -p 3101`.
 
 ## Data and limits

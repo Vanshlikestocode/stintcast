@@ -53,8 +53,8 @@ export default async function Home() {
                     <Icon name="futures" className="h-5 w-5" /> Open the live explorer
                   </Link>
                 </Magnet>
-                <Link href="/teams" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-edge px-6 font-bold hover:border-flood">
-                  <Icon name="upload" className="h-5 w-5 text-flood" /> Bring your own race
+                <Link href="/league" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-edge px-6 font-bold hover:border-flood">
+                  <Icon name="flag" className="h-5 w-5 text-flood" /> Race night for leagues
                 </Link>
               </div>
             </div>
@@ -157,18 +157,23 @@ export default async function Home() {
             <div className="grid gap-10 lg:grid-cols-2">
               <div>
                 <Icon name="lock" draw className="h-10 w-10 text-flood" />
-                <h2 id="teams-title" className="w-wide mt-4 text-4xl font-black tracking-tight">Your race. Your data. Your strategy engineer.</h2>
+                <h2 id="teams-title" className="w-wide mt-4 text-4xl font-black tracking-tight">Put the odds on your race-night stream.</h2>
                 <p className="mt-4 text-lg text-muted">
-                  Sim-racing leagues, club and endurance teams: drop in your own timing export and get the same explorer, forecasts and
-                  what-ifs. It runs in your browser, so your data never leaves your machine.
+                  Drop in your league&apos;s results from Racey, PitBot or a spreadsheet. Get a stream overlay and Discord cards with live
+                  chances fitted to your own drivers, retirements and cautions, checked against your own past races.
                 </p>
-                <Link href="/teams" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-flood px-6 font-bold text-ink hover:brightness-110">
-                  <Icon name="upload" className="h-5 w-5" /> Bring your own race
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <Link href="/league" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-flood px-6 font-bold text-ink hover:brightness-110">
+                    <Icon name="flag" className="h-5 w-5" /> Set up race night
+                  </Link>
+                  <Link href="/teams" className="inline-flex min-h-11 items-center font-bold hover:underline">
+                    Or bring one race&apos;s timing file
+                  </Link>
+                </div>
               </div>
               <ul className="space-y-5 self-center">
                 {[
-                  { icon: "flag" as const, t: "Sim-racing teams and leagues", d: "Pit windows, safety-car gambles and rival strategies for every league race." },
+                  { icon: "flag" as const, t: "Sim-racing leagues and streamers", d: "Win chances and pit calls on screen, a card in Discord before every race." },
                   { icon: "timer" as const, t: "Club, GT and endurance teams", d: "A strategy call when nobody on the pit wall is free to make one." },
                   { icon: "podium" as const, t: "Commentators and creators", d: "Live chances and the story behind them, for any series you cover." },
                 ].map((x) => (

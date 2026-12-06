@@ -145,9 +145,37 @@ def main() -> None:
         step(f"bring your race: sample estimated and simulated in the browser, {tower.get_by_role('button').count()} cars", t)
 
         t = time.time()
+        page.goto(f"{a.web}/league", wait_until="load")
+        expect(page.get_by_role("heading", name="Demo league: next race")).to_be_visible(timeout=15_000)
+        results = "Event;Pos;Name;Status;Cautions\n" + "".join(
+            f"R{r};{p};{n};{'Disconnected' if p == 4 else 'Running'};2\n" for r in range(1, 8) for p, n in enumerate(("Ana", "Bo", "Cy", "Di"), 1))
+        page.get_by_label("Choose a league results CSV").set_input_files({"name": "Tuesday GT3.csv", "mimeType": "text/csv", "buffer": results.encode()})
+        expect(page.get_by_role("heading", name="Tuesday GT3: next race")).to_be_visible()
+        overlay = page.get_by_label("Before the race: overlay link").input_value()
+        card = page.request.get(page.get_by_label("Discord card link").input_value())
+        assert card.ok and card.headers["content-type"] == "image/png", f"Discord card: {card.status}"
+        assert page.request.get(f"{a.web}/api/card?d=junk!").status == 404, "a damaged card must be refused"
+        step("league: demo, own CSV imported, Discord card is a PNG", t)
+
+        t = time.time()
+        tv = browser.new_page(viewport={"width": 1920, "height": 1080})
+        tv.on("console", lambda m: m.type == "error" and errors.append(m.text[:200]))
+        tv.goto(overlay, wait_until="load")
+        expect(tv.get_by_role("heading", name="Tuesday GT3: next race")).to_be_visible()
+        tv.goto(f"{a.web}/overlay?race=2026-09&lap=30", wait_until="load")
+        pit = tv.get_by_role("region", name="Pit call for ANT")
+        expect(pit).to_be_visible(timeout=20_000)
+        row = tv.get_by_role("listitem").filter(has_text="ANT").inner_text()
+        usual = re.search(r"Usual call\s+(\S+%)", pit.inner_text()).group(1)
+        assert usual in row, f"the pit card's usual call ({usual}) must match the board ({row!r})"
+        assert tv.evaluate("getComputedStyle(document.body).backgroundColor + getComputedStyle(document.documentElement).backgroundColor") == "rgba(0, 0, 0, 0)" * 2, "overlay must be transparent"
+        tv.close()
+        step("overlay at 1920x1080: transparent, league card, pit call agrees with the board", t)
+
+        t = time.time()
         mobile = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True)
         mobile.on("console", lambda m: m.type == "error" and errors.append(m.text[:200]))
-        for path in ("/", f"/race/{current}", "/scorecard", "/next", "/forecast/2027-01", "/teams"):
+        for path in ("/", f"/race/{current}", "/scorecard", "/next", "/forecast/2027-01", "/teams", "/league"):
             mobile.goto(a.web + path, wait_until="load")
             mobile.wait_for_timeout(1200)
             no_overflow(mobile, 375)

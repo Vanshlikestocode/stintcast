@@ -153,6 +153,12 @@ body {
   }
 }
 
+/* stream overlay: nothing but the panels */
+html:has(.overlay-root),
+html:has(.overlay-root) body {
+  background: transparent !important;
+}
+
 @keyframes flash-gain {
   0% { background-color: color-mix(in oklab, var(--color-flood) 38%, transparent); }
   100% { background-color: transparent; }

@@ -1,0 +1,485 @@
+round,race,date,track,position,driver,team,grid,laps,status,cautions
+1,Australian Grand Prix,2026-03-08,albert_park,1,Russell,mercedes,1,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,2,Antonelli,mercedes,2,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,3,Leclerc,ferrari,4,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,4,Hamilton,ferrari,7,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,5,Norris,mclaren,6,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,6,Max Verstappen,red_bull,20,58,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,7,Bearman,haas,12,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,8,Arvid Lindblad,rb,9,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,9,Bortoleto,audi,10,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,10,Gasly,alpine,14,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,11,Ocon,haas,13,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,12,Albon,williams,15,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,13,Lawson,rb,8,57,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,14,Colapinto,alpine,16,56,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,15,Sainz,williams,21,56,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,16,Perez,cadillac,18,55,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Stroll,aston_martin,22,43,Finished,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Alonso,aston_martin,17,21,DNF,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Bottas,cadillac,19,15,DNF,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Hadjar,red_bull,3,10,DNF,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Piastri,mclaren,5,0,DNF,3
+1,Australian Grand Prix,2026-03-08,albert_park,,Hulkenberg,audi,11,0,DNF,3
+2,Chinese Grand Prix,2026-03-15,shanghai,1,Antonelli,mercedes,1,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,2,Russell,mercedes,2,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,3,Hamilton,ferrari,3,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,4,Leclerc,ferrari,4,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,5,Bearman,haas,10,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,6,Gasly,alpine,7,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,7,Lawson,rb,14,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,8,Hadjar,red_bull,9,56,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,9,Sainz,williams,17,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,10,Colapinto,alpine,12,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,11,Hulkenberg,audi,11,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,12,Arvid Lindblad,rb,15,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,13,Bottas,cadillac,19,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,14,Ocon,haas,13,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,15,Perez,cadillac,21,55,Finished,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Max Verstappen,red_bull,8,45,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Alonso,aston_martin,18,32,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Stroll,aston_martin,20,9,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Piastri,mclaren,5,0,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Norris,mclaren,6,0,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Bortoleto,audi,16,0,DNF,1
+2,Chinese Grand Prix,2026-03-15,shanghai,,Albon,williams,22,0,DNF,1
+3,Japanese Grand Prix,2026-03-29,suzuka,1,Antonelli,mercedes,1,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,2,Piastri,mclaren,3,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,3,Leclerc,ferrari,4,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,4,Russell,mercedes,2,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,5,Norris,mclaren,5,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,6,Hamilton,ferrari,6,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,7,Gasly,alpine,7,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,8,Max Verstappen,red_bull,11,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,9,Lawson,rb,14,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,10,Ocon,haas,12,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,11,Hulkenberg,audi,13,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,12,Hadjar,red_bull,8,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,13,Bortoleto,audi,9,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,14,Arvid Lindblad,rb,10,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,15,Sainz,williams,16,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,16,Colapinto,alpine,15,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,17,Perez,cadillac,19,53,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,18,Alonso,aston_martin,21,52,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,19,Bottas,cadillac,20,52,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,20,Albon,williams,17,51,Finished,1
+3,Japanese Grand Prix,2026-03-29,suzuka,,Stroll,aston_martin,22,30,DNF,1
+3,Japanese Grand Prix,2026-03-29,suzuka,,Bearman,haas,18,20,DNF,1
+4,Miami Grand Prix,2026-05-03,miami,1,Antonelli,mercedes,1,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,2,Norris,mclaren,4,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,3,Piastri,mclaren,7,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,4,Russell,mercedes,5,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,5,Max Verstappen,red_bull,2,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,6,Hamilton,ferrari,6,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,7,Colapinto,alpine,8,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,8,Leclerc,ferrari,3,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,9,Sainz,williams,13,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,10,Albon,williams,15,57,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,11,Bearman,haas,12,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,12,Bortoleto,audi,21,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,13,Ocon,haas,14,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,14,Arvid Lindblad,rb,16,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,15,Alonso,aston_martin,17,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,16,Perez,cadillac,20,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,17,Stroll,aston_martin,18,56,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,18,Bottas,cadillac,19,55,Finished,1
+4,Miami Grand Prix,2026-05-03,miami,,Hulkenberg,audi,10,7,DNF,1
+4,Miami Grand Prix,2026-05-03,miami,,Lawson,rb,11,6,DNF,1
+4,Miami Grand Prix,2026-05-03,miami,,Gasly,alpine,9,4,DNF,1
+4,Miami Grand Prix,2026-05-03,miami,,Hadjar,red_bull,22,4,DNF,1
+5,Canadian Grand Prix,2026-05-24,villeneuve,1,Antonelli,mercedes,2,68,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,2,Hamilton,ferrari,5,68,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,3,Max Verstappen,red_bull,6,68,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,4,Leclerc,ferrari,8,68,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,5,Hadjar,red_bull,7,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,6,Colapinto,alpine,10,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,7,Lawson,rb,12,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,8,Gasly,alpine,14,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,9,Sainz,williams,15,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,10,Bearman,haas,16,67,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,11,Piastri,mclaren,4,66,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,12,Hulkenberg,audi,11,66,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,13,Bortoleto,audi,13,66,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,14,Ocon,haas,17,66,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,15,Stroll,aston_martin,22,64,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,16,Bottas,cadillac,21,64,Finished,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Perez,cadillac,20,39,DNF,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Norris,mclaren,3,38,DNF,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Russell,mercedes,1,29,DNF,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Alonso,aston_martin,19,23,DNF,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Albon,williams,18,11,DNF,3
+5,Canadian Grand Prix,2026-05-24,villeneuve,,Arvid Lindblad,rb,9,0,DNF,3
+6,Monaco Grand Prix,2026-06-07,monaco,1,Antonelli,mercedes,1,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,2,Hamilton,ferrari,3,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,3,Hadjar,red_bull,5,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,4,Piastri,mclaren,7,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,5,Lawson,rb,10,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,6,Arvid Lindblad,rb,15,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,7,Gasly,alpine,9,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,8,Albon,williams,11,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,9,Ocon,haas,17,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,10,Alonso,aston_martin,21,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,11,Bortoleto,audi,16,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,12,Russell,mercedes,6,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,13,Hulkenberg,audi,13,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,14,Colapinto,alpine,14,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,15,Perez,cadillac,18,78,Finished,2
+6,Monaco Grand Prix,2026-06-07,monaco,16,Sainz,williams,12,70,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Leclerc,ferrari,4,64,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Stroll,aston_martin,22,56,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Norris,mclaren,8,43,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Bearman,haas,19,27,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Bottas,cadillac,20,15,DNF,2
+6,Monaco Grand Prix,2026-06-07,monaco,,Max Verstappen,red_bull,2,0,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,1,Hamilton,ferrari,2,66,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,2,Russell,mercedes,1,66,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,3,Norris,mclaren,4,66,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,4,Max Verstappen,red_bull,5,66,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,5,Piastri,mclaren,7,66,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,6,Hadjar,red_bull,6,65,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,7,Gasly,alpine,14,65,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,8,Lawson,rb,8,65,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,9,Arvid Lindblad,rb,11,65,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,10,Colapinto,alpine,13,65,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,11,Bortoleto,audi,12,64,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,12,Sainz,williams,16,64,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,13,Ocon,haas,17,64,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,14,Perez,cadillac,19,63,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,15,Leclerc,ferrari,10,62,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,16,Antonelli,mercedes,3,61,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,17,Bearman,haas,15,60,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,,Albon,williams,18,55,Finished,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,,Alonso,aston_martin,22,37,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,,Hulkenberg,audi,9,29,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,,Bottas,cadillac,20,15,DNF,2
+7,Barcelona Grand Prix,2026-06-14,catalunya,,Stroll,aston_martin,21,5,DNF,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,1,Russell,mercedes,1,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,2,Max Verstappen,red_bull,5,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,3,Antonelli,mercedes,4,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,4,Piastri,mclaren,7,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,5,Hamilton,ferrari,3,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,6,Hadjar,red_bull,8,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,7,Norris,mclaren,6,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,8,Leclerc,ferrari,2,71,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,9,Lawson,rb,9,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,10,Arvid Lindblad,rb,10,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,11,Bortoleto,audi,12,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,12,Hulkenberg,audi,14,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,13,Gasly,alpine,11,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,14,Bearman,haas,13,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,15,Colapinto,alpine,16,70,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,16,Ocon,haas,15,69,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,17,Albon,williams,18,69,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,18,Alonso,aston_martin,21,68,Finished,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,,Stroll,aston_martin,22,45,DNF,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,,Sainz,williams,17,23,DNF,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,,Perez,cadillac,19,4,DNF,2
+8,Austrian Grand Prix,2026-06-28,red_bull_ring,,Bottas,cadillac,20,2,DNF,2
+9,British Grand Prix,2026-07-05,silverstone,1,Leclerc,ferrari,2,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,2,Russell,mercedes,4,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,3,Hamilton,ferrari,3,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,4,Norris,mclaren,6,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,5,Hadjar,red_bull,5,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,6,Lawson,rb,10,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,7,Arvid Lindblad,rb,9,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,8,Bortoleto,audi,11,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,9,Colapinto,alpine,19,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,10,Gasly,alpine,15,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,11,Piastri,mclaren,8,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,12,Bearman,haas,13,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,13,Ocon,haas,17,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,14,Perez,cadillac,20,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,15,Antonelli,mercedes,1,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,16,Bottas,cadillac,18,52,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,17,Sainz,williams,14,51,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,18,Alonso,aston_martin,21,51,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,19,Stroll,aston_martin,22,51,Finished,3
+9,British Grand Prix,2026-07-05,silverstone,20,Max Verstappen,red_bull,7,46,DNF,3
+9,British Grand Prix,2026-07-05,silverstone,,Albon,williams,16,43,DNF,3
+9,British Grand Prix,2026-07-05,silverstone,,Hulkenberg,audi,12,36,DNF,3
+10,Belgian Grand Prix,2026-07-19,spa,1,Antonelli,mercedes,1,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,2,Leclerc,ferrari,4,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,3,Max Verstappen,red_bull,2,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,4,Hamilton,ferrari,5,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,5,Piastri,mclaren,6,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,6,Hadjar,red_bull,21,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,7,Norris,mclaren,13,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,8,Bortoleto,audi,8,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,9,Arvid Lindblad,rb,7,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,10,Colapinto,alpine,11,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,11,Gasly,alpine,10,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,12,Lawson,rb,9,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,13,Hulkenberg,audi,12,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,14,Bearman,haas,14,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,15,Albon,williams,15,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,16,Sainz,williams,19,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,17,Ocon,haas,16,44,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,18,Bottas,cadillac,17,43,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,19,Alonso,aston_martin,22,42,Finished,3
+10,Belgian Grand Prix,2026-07-19,spa,,Stroll,aston_martin,20,25,DNF,3
+10,Belgian Grand Prix,2026-07-19,spa,,Perez,cadillac,18,13,DNF,3
+10,Belgian Grand Prix,2026-07-19,spa,,Russell,mercedes,3,0,DNF,3
+11,Hungarian Grand Prix,2026-07-26,hungaroring,1,Norris,mclaren,1,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,2,Max Verstappen,red_bull,4,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,3,Antonelli,mercedes,7,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,4,Leclerc,ferrari,2,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,5,Hamilton,ferrari,5,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,6,Hadjar,red_bull,8,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,7,Russell,mercedes,6,70,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,8,Lawson,rb,11,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,9,Hulkenberg,audi,10,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,10,Arvid Lindblad,rb,9,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,11,Bortoleto,audi,14,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,12,Gasly,alpine,12,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,13,Stroll,aston_martin,20,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,14,Alonso,aston_martin,16,69,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,15,Colapinto,alpine,13,68,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,16,Ocon,haas,15,68,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,17,Albon,williams,19,68,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,18,Sainz,williams,18,68,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,19,Bearman,haas,17,68,Finished,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,,Piastri,mclaren,3,55,DNF,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,,Perez,cadillac,22,48,DNF,1
+11,Hungarian Grand Prix,2026-07-26,hungaroring,,Bottas,cadillac,21,13,DNF,1
+12,Dutch Grand Prix,2026-08-23,zandvoort,1,Norris,mclaren,1,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,2,Antonelli,mercedes,3,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,3,Russell,mercedes,2,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,4,Hamilton,ferrari,5,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,5,Leclerc,ferrari,6,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,6,Piastri,mclaren,4,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,7,Lawson,red_bull,8,72,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,8,Hulkenberg,audi,13,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,9,Alonso,aston_martin,18,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,10,Gasly,alpine,11,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,11,Tsunoda,rb,12,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,12,Arvid Lindblad,rb,10,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,13,Bortoleto,audi,9,71,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,14,Colapinto,alpine,14,70,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,15,Perez,cadillac,22,70,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,16,Sainz,williams,17,70,Finished,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,17,Albon,williams,16,66,DNF,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,,Bottas,cadillac,21,61,DNF,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,,Ocon,haas,15,52,DNF,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,,Stroll,aston_martin,19,45,DNF,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,,Bearman,haas,20,2,DNF,2
+12,Dutch Grand Prix,2026-08-23,zandvoort,,Max Verstappen,red_bull,7,0,DNF,2
+13,Italian Grand Prix,2026-09-06,monza,1,Antonelli,mercedes,19,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,2,Russell,mercedes,2,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,3,Max Verstappen,red_bull,5,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,4,Norris,mclaren,8,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,5,Piastri,mclaren,6,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,6,Hamilton,ferrari,4,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,7,Gasly,alpine,1,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,8,Arvid Lindblad,rb,9,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,9,Colapinto,alpine,7,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,10,Tsunoda,rb,15,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,11,Bortoleto,audi,10,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,12,Hulkenberg,audi,12,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,13,Sainz,williams,13,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,14,Lawson,red_bull,22,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,15,Bearman,haas,11,53,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,16,Ocon,haas,14,52,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,17,Albon,williams,20,52,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,18,Perez,cadillac,17,52,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,19,Bottas,cadillac,16,51,Finished,2
+13,Italian Grand Prix,2026-09-06,monza,,Stroll,aston_martin,18,26,DNF,2
+13,Italian Grand Prix,2026-09-06,monza,,Alonso,aston_martin,21,23,DNF,2
+13,Italian Grand Prix,2026-09-06,monza,,Leclerc,ferrari,3,1,DNF,2
+14,Spanish Grand Prix,2026-09-13,madring,1,Antonelli,mercedes,2,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,2,Max Verstappen,red_bull,3,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,3,Norris,mclaren,1,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,4,Leclerc,ferrari,5,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,5,Russell,mercedes,6,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,6,Lawson,red_bull,8,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,7,Colapinto,alpine,9,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,8,Piastri,mclaren,7,57,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,9,Arvid Lindblad,rb,10,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,10,Hulkenberg,audi,11,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,11,Ocon,haas,13,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,12,Gasly,alpine,14,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,13,Bortoleto,audi,12,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,14,Tsunoda,rb,15,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,15,Albon,williams,16,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,16,Bearman,haas,22,56,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,17,Alonso,aston_martin,17,55,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,18,Bottas,cadillac,19,54,Finished,1
+14,Spanish Grand Prix,2026-09-13,madring,,Sainz,williams,20,43,DNF,1
+14,Spanish Grand Prix,2026-09-13,madring,,Perez,cadillac,18,31,DNF,1
+14,Spanish Grand Prix,2026-09-13,madring,,Stroll,aston_martin,21,12,DNF,1
+14,Spanish Grand Prix,2026-09-13,madring,,Hamilton,ferrari,4,6,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,1,Russell,mercedes,1,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,2,Max Verstappen,red_bull,8,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,3,Hadjar,red_bull,4,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,4,Leclerc,ferrari,2,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,5,Antonelli,mercedes,16,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,6,Hamilton,ferrari,6,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,7,Arvid Lindblad,rb,15,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,8,Ocon,haas,13,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,9,Bearman,haas,10,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,10,Sainz,williams,14,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,11,Hulkenberg,audi,18,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,12,Lawson,rb,11,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,13,Piastri,mclaren,3,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,14,Perez,cadillac,20,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,15,Bortoleto,audi,17,51,Finished,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,16,Bottas,cadillac,19,49,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Colapinto,alpine,9,36,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Gasly,alpine,7,35,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Norris,mclaren,5,35,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Albon,williams,12,29,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Alonso,aston_martin,21,20,DNF,1
+15,Azerbaijan Grand Prix,2026-09-26,baku,,Stroll,aston_martin,22,7,DNF,1
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,1,Max Verstappen,red_bull,1,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,2,Antonelli,mercedes,3,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,3,Hamilton,ferrari,2,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,4,Leclerc,ferrari,4,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,5,Hadjar,red_bull,8,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,6,Piastri,mclaren,6,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,7,Lawson,rb,11,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,8,Alonso,aston_martin,12,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,9,Norris,mclaren,5,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,10,Arvid Lindblad,rb,22,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,11,Hulkenberg,audi,15,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,12,Stroll,aston_martin,14,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,13,Colapinto,alpine,21,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,14,Bearman,haas,16,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,15,Ocon,haas,17,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,16,Gasly,alpine,9,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,17,Sainz,williams,13,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,18,Bortoleto,audi,10,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,19,Perez,cadillac,20,55,Finished,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,20,Russell,mercedes,7,49,DNF,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,,Albon,williams,18,41,DNF,4
+16,Bahrain Grand Prix in Malaysia,2026-10-04,sepang,,Bottas,cadillac,19,7,DNF,4
+17,Singapore Grand Prix,2026-10-11,marina_bay,1,Max Verstappen,red_bull,1,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,2,Leclerc,ferrari,2,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,3,Antonelli,mercedes,4,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,4,Norris,mclaren,5,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,5,Piastri,mclaren,6,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,6,Hamilton,ferrari,3,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,7,Lawson,rb,8,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,8,Hulkenberg,audi,10,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,9,Russell,mercedes,19,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,10,Hadjar,red_bull,22,62,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,11,Gasly,alpine,7,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,12,Bearman,haas,11,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,13,Ocon,haas,12,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,14,Sainz,williams,13,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,15,Arvid Lindblad,rb,9,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,16,Alonso,aston_martin,20,61,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,17,Perez,cadillac,17,60,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,18,Albon,williams,16,59,DNF,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,19,Bottas,cadillac,18,59,Finished,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,,Stroll,aston_martin,21,36,DNF,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,,Colapinto,alpine,15,29,DNF,2
+17,Singapore Grand Prix,2026-10-11,marina_bay,,Bortoleto,audi,14,7,DNF,2
+18,United States Grand Prix,2026-10-25,americas,1,Antonelli,mercedes,1,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,2,Leclerc,ferrari,4,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,3,Max Verstappen,red_bull,2,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,4,Hamilton,ferrari,5,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,5,Norris,mclaren,8,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,6,Hadjar,red_bull,3,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,7,Piastri,mclaren,7,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,8,Russell,mercedes,6,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,9,Lawson,rb,9,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,10,Gasly,alpine,10,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,11,Hulkenberg,audi,11,56,Finished,2
+18,United States Grand Prix,2026-10-25,americas,12,Arvid Lindblad,rb,14,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,13,Bortoleto,audi,21,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,14,Ocon,haas,15,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,15,Stroll,aston_martin,22,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,16,Alonso,aston_martin,12,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,17,Albon,williams,17,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,18,Sainz,williams,16,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,19,Perez,cadillac,18,55,Finished,2
+18,United States Grand Prix,2026-10-25,americas,,Bottas,cadillac,19,48,DNF,2
+18,United States Grand Prix,2026-10-25,americas,,Colapinto,alpine,20,35,DNF,2
+18,United States Grand Prix,2026-10-25,americas,,Bearman,haas,13,24,DNF,2
+19,Mexico City Grand Prix,2026-11-01,rodriguez,1,Max Verstappen,red_bull,5,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,2,Hamilton,ferrari,1,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,3,Antonelli,mercedes,4,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,4,Leclerc,ferrari,3,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,5,Norris,mclaren,6,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,6,Russell,mercedes,2,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,7,Lawson,rb,22,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,8,Bortoleto,audi,13,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,9,Hadjar,red_bull,7,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,10,Ryo Hirakawa,haas,18,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,11,Albon,williams,16,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,12,Sainz,williams,15,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,13,Piastri,mclaren,12,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,14,Hulkenberg,audi,10,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,15,Colapinto,alpine,11,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,16,Perez,cadillac,20,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,17,Gasly,alpine,9,71,Finished,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,,Arvid Lindblad,rb,8,58,DNF,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,,Bearman,haas,14,47,DNF,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,,Bottas,cadillac,21,42,DNF,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,,Stroll,aston_martin,19,5,DNF,3
+19,Mexico City Grand Prix,2026-11-01,rodriguez,,Alonso,aston_martin,17,5,DNF,3
+20,Brazilian Grand Prix,2026-11-08,interlagos,1,Norris,mclaren,1,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,2,Max Verstappen,red_bull,21,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,3,Hadjar,red_bull,5,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,4,Russell,mercedes,7,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,5,Antonelli,mercedes,2,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,6,Piastri,mclaren,10,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,7,Lawson,rb,3,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,8,Leclerc,ferrari,14,71,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,9,Hamilton,ferrari,20,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,10,Hulkenberg,audi,4,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,11,Arvid Lindblad,rb,18,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,12,Alonso,aston_martin,8,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,13,Colapinto,alpine,13,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,14,Gasly,alpine,15,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,15,Albon,williams,9,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,16,Bortoleto,audi,19,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,17,Bearman,haas,6,70,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,18,Perez,cadillac,22,69,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,19,Sainz,williams,12,69,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,20,Rafael Camara,haas,11,69,Finished,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,,Stroll,aston_martin,16,30,DNF,0
+20,Brazilian Grand Prix,2026-11-08,interlagos,,Bottas,cadillac,17,0,DNF,0
+21,Las Vegas Grand Prix,2026-11-22,vegas,1,Max Verstappen,red_bull,1,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,2,Norris,mclaren,3,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,3,Piastri,mclaren,17,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,4,Antonelli,mercedes,6,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,5,Gasly,alpine,8,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,6,Colapinto,alpine,9,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,7,Hamilton,ferrari,11,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,8,Sainz,williams,20,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,9,Russell,mercedes,2,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,10,Leclerc,ferrari,10,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,11,Hulkenberg,audi,12,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,12,Bortoleto,audi,13,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,13,Bearman,haas,22,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,14,Lawson,rb,7,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,15,Hadjar,red_bull,4,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,16,Rafael Camara,haas,15,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,17,Stroll,aston_martin,21,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,18,Bottas,cadillac,19,50,Finished,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,19,Alonso,aston_martin,18,49,DNF,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,,Arvid Lindblad,rb,5,19,DNF,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,,Perez,cadillac,16,17,DNF,1
+21,Las Vegas Grand Prix,2026-11-22,vegas,,Albon,williams,14,0,DNF,1
+22,Qatar Grand Prix,2026-11-29,losail,1,Antonelli,mercedes,2,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,2,Russell,mercedes,1,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,3,Piastri,mclaren,4,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,4,Max Verstappen,red_bull,6,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,5,Norris,mclaren,3,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,6,Hamilton,ferrari,9,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,7,Leclerc,ferrari,7,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,8,Hadjar,red_bull,5,57,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,9,Lawson,rb,10,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,10,Bortoleto,audi,13,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,11,Bearman,haas,11,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,12,Hulkenberg,audi,15,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,13,Colapinto,alpine,14,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,14,Gasly,alpine,12,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,15,Sainz,williams,16,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,16,Rafael Camara,haas,18,56,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,17,Albon,williams,17,55,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,18,Perez,cadillac,22,55,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,19,Bottas,cadillac,21,54,Finished,1
+22,Qatar Grand Prix,2026-11-29,losail,,Alonso,aston_martin,19,34,DNF,1
+22,Qatar Grand Prix,2026-11-29,losail,,Stroll,aston_martin,20,25,DNF,1
+22,Qatar Grand Prix,2026-11-29,losail,,Arvid Lindblad,rb,8,12,DNF,1
