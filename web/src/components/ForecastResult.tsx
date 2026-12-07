@@ -13,6 +13,7 @@ export type Result = {
   podium: string[];
   pole: { code: string; chance: number; rank: number };
   late: number | null; // the live engine's chance for the eventual winner with a quarter of the race left
+  note?: string; // what was done about it
   q3: { right: number; of: number };
   q1out: { right: number; of: number };
   by_event: { event: string; model_brier: number; recent_brier: number }[];
@@ -37,8 +38,7 @@ export function ForecastResult({ r }: { r: Result }) {
         </p>
         {r.late !== null && r.late < 0.05 && (
           <p className="mt-3">
-            Live, it did worse: with a quarter of the race left it gave {r.winner.code} {r.late < 0.001 ? "less than 0.1%" : pct(r.late)}. It rules drivers out
-            too confidently; the scorecard lists the worst cases.
+            Live, it did worse: with a quarter of the race left it gave {r.winner.code} {r.late < 0.001 ? "less than 0.1%" : pct(r.late)}. {r.note}
           </p>
         )}
         <p className="mt-3 text-sm text-faint">One race says little on its own; the scorecard has them all.</p>

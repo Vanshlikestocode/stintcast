@@ -70,5 +70,6 @@
    "recent_brier": 0.07980632774021205,
    "equal_brier": 0.19834710743801656
   }
- ]
+ ],
+ "note": "That exposed a fault: it ruled drivers out too confidently. Fixed on 7 December; replayed now, it gives just under 1%."
 }

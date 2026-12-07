@@ -22,7 +22,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import brentq, minimize
+from scipy.special import expit
 
 from .data import Race, all_races
 from .fetch import CACHE
@@ -31,6 +32,7 @@ from .sim import simulate
 
 CHECKPOINTS = (0.0, 0.25, 0.5, 0.75)
 HIST_STEP = 0.05  # history table resolution in race distance (checkpoints fall on this grid)
+SIM_SHARE = 0.15  # of the published chance that is the simulation's own: chosen on 2023-24, checked on 2025-26
 WARMUP = 10  # races before the blend has enough history to be fitted
 EVENTS = {"win": 1, "podium": 3, "points": 10}
 OUT = Path(__file__).resolve().parents[2] / "reports"
@@ -101,14 +103,19 @@ class Blend:
         return minimize(nll, np.array([0.0, 0.5, 0.5, 0.0, 0.0]), method="L-BFGS-B").x
 
     def predict(self, frac: float, event: str, engine, history) -> np.ndarray:
-        """Blended probabilities for one race moment; rescaled so the expected number of top-k finishers is k."""
-        p = 1 / (1 + np.exp(-(self._x(frac, engine, history) @ self.coef[event])))
-        k = min(EVENTS[event], len(p))
-        return np.clip(p * (k / p.sum()), 0, 1)
+        """Blended probabilities for one race moment; odds shifted so the expected number of top-k finishers is k.
+
+        Engine and history mostly see the same thing (who is in front), so adding their log-odds counts it twice and
+        rules drivers out too confidently. Keeping a share of the simulation's own chance puts the long shots back.
+        """
+        z = self._x(frac, engine, history) @ self.coef[event]
+        k = min(EVENTS[event], len(z) - 1e-6)
+        c = brentq(lambda c: expit(z + c).sum() - k, -60, 60)
+        return (1 - SIM_SHARE) * expit(z + c) + SIM_SHARE * np.asarray(engine, float)
 
 
 def score(p: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    q = np.clip(p, 0.01, 0.99)
+    q = np.clip(p, 1e-4, 1 - 1e-4)  # a tight clip: a wider one hid that near-zero chances were too low
     return float(np.mean((p - y) ** 2)), float(-np.mean(y * np.log(q) + (1 - y) * np.log(1 - q)))
 
 
@@ -189,6 +196,9 @@ def summarise(df: pd.DataFrame) -> dict:
         b = np.clip(np.digitize(df[m], bins) - 1, 0, 9)
         cal = df.assign(b=b).groupby("b").agg(pred=(m, "mean"), obs=("y", "mean"), n=("y", "size")).reset_index()
         out["calibration"][m] = cal.to_dict("records")
+    # long shots: drivers given under 1% to win, counted at every stage
+    long = df[(df["event"] == "win") & (df["blend"] < 0.01)]
+    out["longshots"] = {"n": len(long), "expected": float(long["blend"].sum()), "won": int(long["y"].sum())}
     out["races"] = sorted(df["race"].unique().tolist())
     out["generated"] = time.strftime("%Y-%m-%d %H:%M")
     # biggest misses: winners given the lowest published chance from half distance on

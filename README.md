@@ -44,15 +44,15 @@ historically won / reached the podium / scored.
 
 | Stage | Forecast | Stintcast | Simulation alone | History | Order holds | vs history |
 |---|---|---|---|---|---|---|
-| Grid | Winner | 0.0274 | 0.0329 | 0.0300 | 0.0411 | 8% better |
-| Grid | Podium | 0.0658 | 0.0726 | 0.0682 | 0.1009 | 4% better |
-| ¼ distance | Winner | 0.0241 | 0.0296 | 0.0285 | 0.0387 | 15% better |
-| ½ distance | Winner | 0.0157 | 0.0242 | 0.0222 | 0.0270 | 29% better |
-| ½ distance | Points | 0.0881 | 0.0975 | 0.1041 | 0.1420 | 15% better |
-| ¾ distance | Winner | 0.0097 | 0.0156 | 0.0153 | 0.0176 | 37% better |
+| Grid | Winner | 0.0278 | 0.0329 | 0.0300 | 0.0411 | 7% better |
+| Grid | Podium | 0.0659 | 0.0726 | 0.0682 | 0.1009 | 3% better |
+| ¼ distance | Winner | 0.0243 | 0.0296 | 0.0285 | 0.0387 | 15% better |
+| ½ distance | Winner | 0.0156 | 0.0242 | 0.0222 | 0.0270 | 30% better |
+| ½ distance | Points | 0.0883 | 0.0975 | 0.1041 | 0.1420 | 15% better |
+| ¾ distance | Winner | 0.0096 | 0.0156 | 0.0153 | 0.0176 | 37% better |
 
 The published chance is a logistic combination of the simulation and the history baseline, fitted only on
-earlier races. The simulation alone loses to history on the winner; combined, they beat it everywhere.
+earlier races, plus a 15% share of the simulation's own number. The simulation alone loses to history on the winner; combined, they beat it everywhere.
 Full tables, calibration curves and the biggest misses are on the scorecard page.
 
 **Before the race** (71 races, 2024–2026): forecasts from recent form beat a "recent results" rival
@@ -80,9 +80,12 @@ driver's last five races did better on the win (0.0427 vs 0.0259) and podium (0.
 on points (0.0886 vs 0.1052), pole (0.0454 vs 0.0517), Q3 (0.0601 vs 0.0703) and Q1 (0.0354 vs 0.0798). It named 9 of the 10 cars in
 Q3 and all 6 out in Q1. The planned update after qualifying was not published.
 
-The live engine did worse: with a quarter of the race left it gave Verstappen less than 0.1%. That is a pattern, not
-just luck. Over the 83 scored races and four stages, drivers given under 0.2% should have won about 0.4 times and
-won 8. The engine rules drivers out too confidently, and the site no longer prints 0% for a car still racing.
+The live engine did worse: with a quarter of the race left it gave Verstappen less than 0.1%. That was a fault, not just
+luck. Drivers given under 0.2% should have won about 0.4 times over the 83 scored races and four stages, and won 8.
+The simulation itself had said 4%. Combining it with history added their log-odds, and since both mostly see the same
+running order, that counted the same evidence twice. Fixed on 7 December by keeping a 15% share of the simulation's own
+number (chosen on 2023-24, checked on 2025-26). Drivers under 0.2% now should have won 1.0 times and won 2; under 1%,
+4.7 and 8. The Brier scores barely moved. Verstappen's chance at that point is now 0.6%: still a big miss.
 
 ## How it works
 

@@ -26,8 +26,17 @@ def test_blend_keeps_expected_count_of_finishers():
     eng = np.linspace(0.01, 0.6, 20)
     hist = np.full(20, 0.15)
     for e, k in (("win", 1), ("podium", 3), ("points", 10)):
-        p = b.predict(0.5, e, eng, hist)
-        assert abs(p.sum() - k) < 0.2 and (p >= 0).all() and (p <= 1).all()
+        p = b.predict(0.5, e, eng * k / eng.sum(), hist)  # simulated chances always add up to k
+        assert abs(p.sum() - k) < 1e-6 and (p >= 0).all() and (p <= 1).all()
+
+
+def test_long_shots_are_not_ruled_out():
+    """Abu Dhabi 2026: the simulation said 4%, history 0.05%, and adding their log-odds published 0.01%. He won."""
+    b = Blend(synthetic())
+    b.coef["win"] = np.array([0.0, 1.0, 1.0, 0.0, 0.0])  # both inputs trusted in full: the same evidence twice
+    eng = np.array([0.60, 0.30, 0.0425] + [0.0575 / 17] * 17)
+    p = b.predict(0.75, "win", eng, np.array([0.70, 0.20, 0.0005] + [0.0005] * 17))
+    assert p[2] > 0.005 and p[0] > p[1] > p[2]
 
 
 def test_history_bins_hit_checkpoints():

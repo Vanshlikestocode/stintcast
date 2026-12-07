@@ -9,7 +9,7 @@ import { SiteFooter, SiteNav } from "@/components/SiteNav";
 type Row = ScoreRow & { n: number };
 type Bin = { pred: number; obs: number; n: number };
 type Miss = { race: string; name: string; checkpoint: number; driver: string; blend: number; engine: number; y: number };
-type Scorecard = { n_races: number; generated: string; by_checkpoint: Row[]; calibration: { blend: Bin[]; engine: Bin[]; history: Bin[] }; misses: Miss[] };
+type Scorecard = { n_races: number; generated: string; by_checkpoint: Row[]; calibration: { blend: Bin[]; engine: Bin[]; history: Bin[] }; misses: Miss[]; longshots?: { n: number; expected: number; won: number } };
 
 export const metadata = { title: "Scorecard: how accurate Stintcast is" };
 
@@ -117,6 +117,8 @@ export default async function ScorecardPage() {
               <p className="mt-2 max-w-3xl text-muted">
                 Race winners Stintcast gave the lowest chances to, from half distance onward. Every forecaster has these; hiding them would
                 make the rest meaningless. Open one to see the race lap by lap.
+                {s.longshots &&
+                  ` Drivers given under 1% should have won ${s.longshots.expected.toFixed(1)} times in all, counting each stage. They won ${s.longshots.won}.`}
               </p>
               <div className="panel mt-4 overflow-x-auto">
                 <table className="w-full min-w-[560px] text-sm">
