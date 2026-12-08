@@ -1,5 +1,11 @@
 # Stintcast
 
+**[Try it live](https://stintcast.vercel.app)**: no sign-up needed.
+
+[![Stintcast home page](docs/images/home.jpg)](https://stintcast.vercel.app)
+
+![Stintcast in use](docs/images/in-use.jpg)
+
 **Every way a Formula 1 race could still go: and how much to trust each number.**
 
 Live: https://stintcast.vercel.app. Next race: https://stintcast.vercel.app/next. Accuracy: https://stintcast.vercel.app/scorecard.
